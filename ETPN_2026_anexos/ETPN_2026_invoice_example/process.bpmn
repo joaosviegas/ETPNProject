@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_Invoice" targetNamespace="http://example.org/invoice" exporter="hand-built from Exhibit 10" exporterVersion="1.0">
+ <dataStore id="Store_Suppliers" name="Suppliers"/>
+ <dataStore id="Store_Invoices" name="Invoices"/>
+ <collaboration id="Collab_Invoice"><participant id="Pool_Invoice" name="Invoice approval" processRef="Process_InvoiceApproval"/></collaboration>
+ <process id="Process_InvoiceApproval" name="Invoice approval" isExecutable="true">
+  <laneSet id="LaneSet_1">
+   <lane id="Lane_Agents" name="AI agents and systems"><flowNodeRef>Start_InvoiceReceived</flowNodeRef><flowNodeRef>Task_ExtractData</flowNodeRef><flowNodeRef>Task_GetSupplier</flowNodeRef><flowNodeRef>Task_ValidateInvoice</flowNodeRef><flowNodeRef>Gateway_NeedsReview</flowNodeRef><flowNodeRef>Gateway_MergeReview</flowNodeRef><flowNodeRef>Gateway_Amount</flowNodeRef><flowNodeRef>Gateway_MergeApproval</flowNodeRef><flowNodeRef>Task_ClassifyPriority</flowNodeRef><flowNodeRef>Gateway_Urgent</flowNodeRef><flowNodeRef>Task_AdvancePayment</flowNodeRef><flowNodeRef>Gateway_MergeUrgent</flowNodeRef><flowNodeRef>Task_PostToERP</flowNodeRef><flowNodeRef>Task_ReceivePayment</flowNodeRef><flowNodeRef>End_InvoicePaid</flowNodeRef></lane>
+   <lane id="Lane_Clerks" name="Accounts payable clerks"><flowNodeRef>Task_ReviewValidation</flowNodeRef></lane>
+   <lane id="Lane_Director" name="Finance director"><flowNodeRef>Task_ApproveInvoice</flowNodeRef></lane>
+  </laneSet>
+  <dataObject id="DataObject_Invoice" name="Invoice"/>
+  <dataObjectReference id="DO_Invoice_file" name="Invoice [received by e-mail]" dataObjectRef="DataObject_Invoice"><dataState id="DO_Invoice_file_state" name="received by e-mail"/></dataObjectReference>
+  <dataObjectReference id="DO_Invoice_received" name="Invoice [received]" dataObjectRef="DataObject_Invoice"><dataState id="DO_Invoice_received_state" name="received"/></dataObjectReference>
+  <dataStoreReference id="DS_Suppliers" name="Suppliers" dataStoreRef="Store_Suppliers"/>
+  <dataObjectReference id="DO_Invoice_identified" name="Invoice [identified]" dataObjectRef="DataObject_Invoice"><dataState id="DO_Invoice_identified_state" name="identified"/></dataObjectReference>
+  <dataObjectReference id="DO_Invoice_validated" name="Invoice [validated]" dataObjectRef="DataObject_Invoice"><dataState id="DO_Invoice_validated_state" name="validated"/></dataObjectReference>
+  <dataObjectReference id="DO_Invoice_reviewed" name="Invoice [validated]" dataObjectRef="DataObject_Invoice"><dataState id="DO_Invoice_reviewed_state" name="validated"/></dataObjectReference>
+  <dataObjectReference id="DO_Invoice_approved" name="Invoice [approved]" dataObjectRef="DataObject_Invoice"><dataState id="DO_Invoice_approved_state" name="approved"/></dataObjectReference>
+  <dataObjectReference id="DO_Invoice_classified" name="Invoice [classified]" dataObjectRef="DataObject_Invoice"><dataState id="DO_Invoice_classified_state" name="classified"/></dataObjectReference>
+  <dataStoreReference id="DS_Invoices" name="Invoices" dataStoreRef="Store_Invoices"/>
+  <dataObjectReference id="DO_Invoice_posted" name="Invoice [posted]" dataObjectRef="DataObject_Invoice"><dataState id="DO_Invoice_posted_state" name="posted"/></dataObjectReference>
+  <dataObject id="DataObject_Payment" name="Payment"/>
+  <dataObjectReference id="DO_Payment" name="Payment [confirmed]" dataObjectRef="DataObject_Payment"><dataState id="DO_Payment_state" name="confirmed"/></dataObjectReference>
+  <dataObjectReference id="DO_Invoice_paid" name="Invoice [paid]" dataObjectRef="DataObject_Invoice"><dataState id="DO_Invoice_paid_state" name="paid"/></dataObjectReference>
+  <startEvent id="Start_InvoiceReceived" name="Invoice received"><outgoing>Flow_01</outgoing><messageEventDefinition id="Start_msg" messageRef="Msg_Invoice"/></startEvent>
+  <scriptTask id="Task_ExtractData" name="Extract invoice data"><incoming>Flow_01</incoming><outgoing>Flow_02</outgoing><ioSpecification id="Task_ExtractData_io"><dataInput id="Task_ExtractData_in0"/><dataOutput id="Task_ExtractData_out0"/><inputSet><dataInputRefs>Task_ExtractData_in0</dataInputRefs></inputSet><outputSet><dataOutputRefs>Task_ExtractData_out0</dataOutputRefs></outputSet></ioSpecification><dataInputAssociation id="Task_ExtractData_dia0"><sourceRef>DO_Invoice_file</sourceRef><targetRef>Task_ExtractData_in0</targetRef></dataInputAssociation><dataOutputAssociation id="Task_ExtractData_doa0"><sourceRef>Task_ExtractData_out0</sourceRef><targetRef>DO_Invoice_received</targetRef></dataOutputAssociation></scriptTask>
+  <serviceTask id="Task_GetSupplier" name="Get supplier from ERP"><incoming>Flow_02</incoming><outgoing>Flow_03</outgoing><ioSpecification id="Task_GetSupplier_io"><dataInput id="Task_GetSupplier_in0"/><dataInput id="Task_GetSupplier_in1"/><dataOutput id="Task_GetSupplier_out0"/><inputSet><dataInputRefs>Task_GetSupplier_in0</dataInputRefs><dataInputRefs>Task_GetSupplier_in1</dataInputRefs></inputSet><outputSet><dataOutputRefs>Task_GetSupplier_out0</dataOutputRefs></outputSet></ioSpecification><dataInputAssociation id="Task_GetSupplier_dia0"><sourceRef>DO_Invoice_received</sourceRef><targetRef>Task_GetSupplier_in0</targetRef></dataInputAssociation><dataInputAssociation id="Task_GetSupplier_dia1"><sourceRef>DS_Suppliers</sourceRef><targetRef>Task_GetSupplier_in1</targetRef></dataInputAssociation><dataOutputAssociation id="Task_GetSupplier_doa0"><sourceRef>Task_GetSupplier_out0</sourceRef><targetRef>DO_Invoice_identified</targetRef></dataOutputAssociation></serviceTask>
+  <scriptTask id="Task_ValidateInvoice" name="Validate invoice"><incoming>Flow_03</incoming><outgoing>Flow_04</outgoing><ioSpecification id="Task_ValidateInvoice_io"><dataInput id="Task_ValidateInvoice_in0"/><dataOutput id="Task_ValidateInvoice_out0"/><inputSet><dataInputRefs>Task_ValidateInvoice_in0</dataInputRefs></inputSet><outputSet><dataOutputRefs>Task_ValidateInvoice_out0</dataOutputRefs></outputSet></ioSpecification><dataInputAssociation id="Task_ValidateInvoice_dia0"><sourceRef>DO_Invoice_identified</sourceRef><targetRef>Task_ValidateInvoice_in0</targetRef></dataInputAssociation><dataOutputAssociation id="Task_ValidateInvoice_doa0"><sourceRef>Task_ValidateInvoice_out0</sourceRef><targetRef>DO_Invoice_validated</targetRef></dataOutputAssociation></scriptTask>
+  <exclusiveGateway id="Gateway_NeedsReview" name="Needs review?" default="Flow_06"><incoming>Flow_04</incoming><outgoing>Flow_05</outgoing><outgoing>Flow_06</outgoing></exclusiveGateway>
+  <userTask id="Task_ReviewValidation" name="Review validation"><incoming>Flow_05</incoming><outgoing>Flow_07</outgoing><ioSpecification id="Task_ReviewValidation_io"><dataInput id="Task_ReviewValidation_in0"/><dataOutput id="Task_ReviewValidation_out0"/><inputSet><dataInputRefs>Task_ReviewValidation_in0</dataInputRefs></inputSet><outputSet><dataOutputRefs>Task_ReviewValidation_out0</dataOutputRefs></outputSet></ioSpecification><dataInputAssociation id="Task_ReviewValidation_dia0"><sourceRef>DO_Invoice_validated</sourceRef><targetRef>Task_ReviewValidation_in0</targetRef></dataInputAssociation><dataOutputAssociation id="Task_ReviewValidation_doa0"><sourceRef>Task_ReviewValidation_out0</sourceRef><targetRef>DO_Invoice_reviewed</targetRef></dataOutputAssociation></userTask>
+  <exclusiveGateway id="Gateway_MergeReview" name=""><incoming>Flow_06</incoming><incoming>Flow_07</incoming><outgoing>Flow_08</outgoing></exclusiveGateway>
+  <exclusiveGateway id="Gateway_Amount" name="Amount &gt; €5,000?" default="Flow_10"><incoming>Flow_08</incoming><outgoing>Flow_09</outgoing><outgoing>Flow_10</outgoing></exclusiveGateway>
+  <userTask id="Task_ApproveInvoice" name="Approve invoice"><incoming>Flow_09</incoming><outgoing>Flow_11</outgoing><ioSpecification id="Task_ApproveInvoice_io"><dataInput id="Task_ApproveInvoice_in0"/><dataOutput id="Task_ApproveInvoice_out0"/><inputSet><dataInputRefs>Task_ApproveInvoice_in0</dataInputRefs></inputSet><outputSet><dataOutputRefs>Task_ApproveInvoice_out0</dataOutputRefs></outputSet></ioSpecification><dataInputAssociation id="Task_ApproveInvoice_dia0"><sourceRef>DO_Invoice_validated</sourceRef><targetRef>Task_ApproveInvoice_in0</targetRef></dataInputAssociation><dataOutputAssociation id="Task_ApproveInvoice_doa0"><sourceRef>Task_ApproveInvoice_out0</sourceRef><targetRef>DO_Invoice_approved</targetRef></dataOutputAssociation></userTask>
+  <exclusiveGateway id="Gateway_MergeApproval" name=""><incoming>Flow_10</incoming><incoming>Flow_11</incoming><outgoing>Flow_12</outgoing></exclusiveGateway>
+  <scriptTask id="Task_ClassifyPriority" name="Classify priority"><incoming>Flow_12</incoming><outgoing>Flow_13</outgoing><ioSpecification id="Task_ClassifyPriority_io"><dataInput id="Task_ClassifyPriority_in0"/><dataInput id="Task_ClassifyPriority_in1"/><dataOutput id="Task_ClassifyPriority_out0"/><inputSet><dataInputRefs>Task_ClassifyPriority_in0</dataInputRefs><dataInputRefs>Task_ClassifyPriority_in1</dataInputRefs></inputSet><outputSet><dataOutputRefs>Task_ClassifyPriority_out0</dataOutputRefs></outputSet></ioSpecification><dataInputAssociation id="Task_ClassifyPriority_dia0"><sourceRef>DO_Invoice_validated</sourceRef><targetRef>Task_ClassifyPriority_in0</targetRef></dataInputAssociation><dataInputAssociation id="Task_ClassifyPriority_dia1"><sourceRef>DS_Suppliers</sourceRef><targetRef>Task_ClassifyPriority_in1</targetRef></dataInputAssociation><dataOutputAssociation id="Task_ClassifyPriority_doa0"><sourceRef>Task_ClassifyPriority_out0</sourceRef><targetRef>DO_Invoice_classified</targetRef></dataOutputAssociation></scriptTask>
+  <exclusiveGateway id="Gateway_Urgent" name="Urgent?" default="Flow_15"><incoming>Flow_13</incoming><outgoing>Flow_14</outgoing><outgoing>Flow_15</outgoing></exclusiveGateway>
+  <serviceTask id="Task_AdvancePayment" name="Advance payment"><incoming>Flow_14</incoming><outgoing>Flow_16</outgoing><ioSpecification id="Task_AdvancePayment_io"><dataInput id="Task_AdvancePayment_in0"/><inputSet><dataInputRefs>Task_AdvancePayment_in0</dataInputRefs></inputSet><outputSet/></ioSpecification><dataInputAssociation id="Task_AdvancePayment_dia0"><sourceRef>DO_Invoice_classified</sourceRef><targetRef>Task_AdvancePayment_in0</targetRef></dataInputAssociation></serviceTask>
+  <exclusiveGateway id="Gateway_MergeUrgent" name=""><incoming>Flow_15</incoming><incoming>Flow_16</incoming><outgoing>Flow_17</outgoing></exclusiveGateway>
+  <serviceTask id="Task_PostToERP" name="Post invoice to ERP"><incoming>Flow_17</incoming><outgoing>Flow_18</outgoing><ioSpecification id="Task_PostToERP_io"><dataInput id="Task_PostToERP_in0"/><dataOutput id="Task_PostToERP_out0"/><dataOutput id="Task_PostToERP_out1"/><inputSet><dataInputRefs>Task_PostToERP_in0</dataInputRefs></inputSet><outputSet><dataOutputRefs>Task_PostToERP_out0</dataOutputRefs><dataOutputRefs>Task_PostToERP_out1</dataOutputRefs></outputSet></ioSpecification><dataInputAssociation id="Task_PostToERP_dia0"><sourceRef>DO_Invoice_classified</sourceRef><targetRef>Task_PostToERP_in0</targetRef></dataInputAssociation><dataOutputAssociation id="Task_PostToERP_doa0"><sourceRef>Task_PostToERP_out0</sourceRef><targetRef>DS_Invoices</targetRef></dataOutputAssociation><dataOutputAssociation id="Task_PostToERP_doa1"><sourceRef>Task_PostToERP_out1</sourceRef><targetRef>DO_Invoice_posted</targetRef></dataOutputAssociation></serviceTask>
+  <receiveTask id="Task_ReceivePayment" name="Receive payment" messageRef="Msg_Payment"><incoming>Flow_18</incoming><outgoing>Flow_19</outgoing><ioSpecification id="Task_ReceivePayment_io"><dataOutput id="Task_ReceivePayment_out0"/><dataOutput id="Task_ReceivePayment_out1"/><inputSet/><outputSet><dataOutputRefs>Task_ReceivePayment_out0</dataOutputRefs><dataOutputRefs>Task_ReceivePayment_out1</dataOutputRefs></outputSet></ioSpecification><dataOutputAssociation id="Task_ReceivePayment_doa0"><sourceRef>Task_ReceivePayment_out0</sourceRef><targetRef>DO_Payment</targetRef></dataOutputAssociation><dataOutputAssociation id="Task_ReceivePayment_doa1"><sourceRef>Task_ReceivePayment_out1</sourceRef><targetRef>DO_Invoice_paid</targetRef></dataOutputAssociation></receiveTask>
+  <endEvent id="End_InvoicePaid" name="Invoice paid"><incoming>Flow_19</incoming></endEvent>
+  <sequenceFlow id="Flow_01" name="" sourceRef="Start_InvoiceReceived" targetRef="Task_ExtractData"/>
+  <sequenceFlow id="Flow_02" name="" sourceRef="Task_ExtractData" targetRef="Task_GetSupplier"/>
+  <sequenceFlow id="Flow_03" name="" sourceRef="Task_GetSupplier" targetRef="Task_ValidateInvoice"/>
+  <sequenceFlow id="Flow_04" name="" sourceRef="Task_ValidateInvoice" targetRef="Gateway_NeedsReview"/>
+  <sequenceFlow id="Flow_05" name="yes" sourceRef="Gateway_NeedsReview" targetRef="Task_ReviewValidation"><conditionExpression xsi:type="tFormalExpression">${Invoice.needsReview == true}</conditionExpression></sequenceFlow>
+  <sequenceFlow id="Flow_06" name="no" sourceRef="Gateway_NeedsReview" targetRef="Gateway_MergeReview"/>
+  <sequenceFlow id="Flow_07" name="" sourceRef="Task_ReviewValidation" targetRef="Gateway_MergeReview"/>
+  <sequenceFlow id="Flow_08" name="" sourceRef="Gateway_MergeReview" targetRef="Gateway_Amount"/>
+  <sequenceFlow id="Flow_09" name="yes" sourceRef="Gateway_Amount" targetRef="Task_ApproveInvoice"><conditionExpression xsi:type="tFormalExpression">${Invoice.amount &gt; 5000}</conditionExpression></sequenceFlow>
+  <sequenceFlow id="Flow_10" name="no" sourceRef="Gateway_Amount" targetRef="Gateway_MergeApproval"/>
+  <sequenceFlow id="Flow_11" name="" sourceRef="Task_ApproveInvoice" targetRef="Gateway_MergeApproval"/>
+  <sequenceFlow id="Flow_12" name="" sourceRef="Gateway_MergeApproval" targetRef="Task_ClassifyPriority"/>
+  <sequenceFlow id="Flow_13" name="" sourceRef="Task_ClassifyPriority" targetRef="Gateway_Urgent"/>
+  <sequenceFlow id="Flow_14" name="yes" sourceRef="Gateway_Urgent" targetRef="Task_AdvancePayment"><conditionExpression xsi:type="tFormalExpression">${Invoice.priority == 'urgent'}</conditionExpression></sequenceFlow>
+  <sequenceFlow id="Flow_15" name="no" sourceRef="Gateway_Urgent" targetRef="Gateway_MergeUrgent"/>
+  <sequenceFlow id="Flow_16" name="" sourceRef="Task_AdvancePayment" targetRef="Gateway_MergeUrgent"/>
+  <sequenceFlow id="Flow_17" name="" sourceRef="Gateway_MergeUrgent" targetRef="Task_PostToERP"/>
+  <sequenceFlow id="Flow_18" name="" sourceRef="Task_PostToERP" targetRef="Task_ReceivePayment"/>
+  <sequenceFlow id="Flow_19" name="" sourceRef="Task_ReceivePayment" targetRef="End_InvoicePaid"/>
+ </process>
+ <message id="Msg_Invoice" name="Invoice e-mail"/><message id="Msg_Payment" name="Bank payment confirmation"/>
+ <bpmndi:BPMNDiagram id="Diagram_1"><bpmndi:BPMNPlane id="Plane_1" bpmnElement="Collab_Invoice">
+  <bpmndi:BPMNShape id="Pool_Invoice_di" bpmnElement="Pool_Invoice" isHorizontal="true"><dc:Bounds x="100" y="0" width="2120" height="540"/></bpmndi:BPMNShape>
+  <bpmndi:BPMNShape id="Lane_Agents_di" bpmnElement="Lane_Agents" isHorizontal="true"><dc:Bounds x="130" y="0" width="2090" height="240"/></bpmndi:BPMNShape>
+  <bpmndi:BPMNShape id="Lane_Clerks_di" bpmnElement="Lane_Clerks" isHorizontal="true"><dc:Bounds x="130" y="240" width="2090" height="150"/></bpmndi:BPMNShape>
+  <bpmndi:BPMNShape id="Lane_Director_di" bpmnElement="Lane_Director" isHorizontal="true"><dc:Bounds x="130" y="390" width="2090" height="150"/></bpmndi:BPMNShape>
+  <bpmndi:BPMNShape id="Start_InvoiceReceived_di" bpmnElement="Start_InvoiceReceived"><dc:Bounds x="220" y="72" width="36" height="36"/></bpmndi:BPMNShape>
+  <bpmndi:BPMNShape id="Task_ExtractData_di" bpmnElement="Task_ExtractData"><dc:Bounds x="300" y="50" width="110" height="80"/></bpmndi:BPMNShape>
+  <bpmndi:BPMNShape id="Task_GetSupplier_di" bpmnElement="Task_GetSupplier"><dc:Bounds x="450" y="50" width="110" height="80"/></bpmndi:BPMNShape>
+  <bpmndi:BPMNShape id="Task_ValidateInvoice_di" bpmnElement="Task_ValidateInvoice"><dc:Bounds x="600" y="50" width="110" height="80"/></bpmndi:BPMNShape>
+  <bpmndi:BPMNShape id="Gateway_NeedsReview_di" bpmnElement="Gateway_NeedsReview" isMarkerVisible="true"><dc:Bounds x="750" y="65" width="50" height="50"/></bpmndi:BPMNShape>
+  <bpmndi:BPMNShape id="Task_ReviewValidation_di" bpmnElement="Task_ReviewValidation"><dc:Bounds x="830" y="275" width="110" height="80"/></bpmndi:BPMNShape>
+  <bpmndi:BPMNShape id="Gateway_MergeReview_di" bpmnElement="Gateway_MergeReview" isMarkerVisible="true"><dc:Bounds x="980" y="65" width="50" height="50"/></bpmndi:BPMNShape>
+  <bpmndi:BPMNShape id="Gateway_Amount_di" bpmnElement="Gateway_Amount" isMarkerVisible="true"><dc:Bounds x="1060" y="65" width="50" height="50"/></bpmndi:BPMNShape>
+  <bpmndi:BPMNShape id="Task_ApproveInvoice_di" bpmnElement="Task_ApproveInvoice"><dc:Bounds x="1140" y="425" width="110" height="80"/></bpmndi:BPMNShape>
+  <bpmndi:BPMNShape id="Gateway_MergeApproval_di" bpmnElement="Gateway_MergeApproval" isMarkerVisible="true"><dc:Bounds x="1290" y="65" width="50" height="50"/></bpmndi:BPMNShape>
+  <bpmndi:BPMNShape id="Task_ClassifyPriority_di" bpmnElement="Task_ClassifyPriority"><dc:Bounds x="1370" y="50" width="110" height="80"/></bpmndi:BPMNShape>
+  <bpmndi:BPMNShape id="Gateway_Urgent_di" bpmnElement="Gateway_Urgent" isMarkerVisible="true"><dc:Bounds x="1520" y="65" width="50" height="50"/></bpmndi:BPMNShape>
+  <bpmndi:BPMNShape id="Task_AdvancePayment_di" bpmnElement="Task_AdvancePayment"><dc:Bounds x="1600" y="160" width="110" height="80"/></bpmndi:BPMNShape>
+  <bpmndi:BPMNShape id="Gateway_MergeUrgent_di" bpmnElement="Gateway_MergeUrgent" isMarkerVisible="true"><dc:Bounds x="1750" y="65" width="50" height="50"/></bpmndi:BPMNShape>
+  <bpmndi:BPMNShape id="Task_PostToERP_di" bpmnElement="Task_PostToERP"><dc:Bounds x="1830" y="50" width="110" height="80"/></bpmndi:BPMNShape>
+  <bpmndi:BPMNShape id="Task_ReceivePayment_di" bpmnElement="Task_ReceivePayment"><dc:Bounds x="1980" y="50" width="110" height="80"/></bpmndi:BPMNShape>
+  <bpmndi:BPMNShape id="End_InvoicePaid_di" bpmnElement="End_InvoicePaid"><dc:Bounds x="2130" y="72" width="36" height="36"/></bpmndi:BPMNShape>
+  <bpmndi:BPMNShape id="DO_Invoice_file_di" bpmnElement="DO_Invoice_file"><dc:Bounds x="300" y="-120" width="36" height="50"/></bpmndi:BPMNShape>
+  <bpmndi:BPMNShape id="DO_Invoice_received_di" bpmnElement="DO_Invoice_received"><dc:Bounds x="375" y="-120" width="36" height="50"/></bpmndi:BPMNShape>
+  <bpmndi:BPMNShape id="DS_Suppliers_di" bpmnElement="DS_Suppliers"><dc:Bounds x="490" y="-120" width="50" height="50"/></bpmndi:BPMNShape>
+  <bpmndi:BPMNShape id="DO_Invoice_identified_di" bpmnElement="DO_Invoice_identified"><dc:Bounds x="560" y="-120" width="36" height="50"/></bpmndi:BPMNShape>
+  <bpmndi:BPMNShape id="DO_Invoice_validated_di" bpmnElement="DO_Invoice_validated"><dc:Bounds x="680" y="-120" width="36" height="50"/></bpmndi:BPMNShape>
+  <bpmndi:BPMNShape id="DO_Invoice_reviewed_di" bpmnElement="DO_Invoice_reviewed"><dc:Bounds x="890" y="-120" width="36" height="50"/></bpmndi:BPMNShape>
+  <bpmndi:BPMNShape id="DO_Invoice_approved_di" bpmnElement="DO_Invoice_approved"><dc:Bounds x="1200" y="-120" width="36" height="50"/></bpmndi:BPMNShape>
+  <bpmndi:BPMNShape id="DO_Invoice_classified_di" bpmnElement="DO_Invoice_classified"><dc:Bounds x="1450" y="-120" width="36" height="50"/></bpmndi:BPMNShape>
+  <bpmndi:BPMNShape id="DS_Invoices_di" bpmnElement="DS_Invoices"><dc:Bounds x="1860" y="-120" width="50" height="50"/></bpmndi:BPMNShape>
+  <bpmndi:BPMNShape id="DO_Invoice_posted_di" bpmnElement="DO_Invoice_posted"><dc:Bounds x="1930" y="-120" width="36" height="50"/></bpmndi:BPMNShape>
+  <bpmndi:BPMNShape id="DO_Payment_di" bpmnElement="DO_Payment"><dc:Bounds x="2040" y="-120" width="36" height="50"/></bpmndi:BPMNShape>
+  <bpmndi:BPMNShape id="DO_Invoice_paid_di" bpmnElement="DO_Invoice_paid"><dc:Bounds x="2100" y="-120" width="36" height="50"/></bpmndi:BPMNShape>
+  <bpmndi:BPMNEdge id="Flow_01_di" bpmnElement="Flow_01"><di:waypoint x="256" y="90"/><di:waypoint x="300" y="90"/></bpmndi:BPMNEdge>
+  <bpmndi:BPMNEdge id="Flow_02_di" bpmnElement="Flow_02"><di:waypoint x="410" y="90"/><di:waypoint x="450" y="90"/></bpmndi:BPMNEdge>
+  <bpmndi:BPMNEdge id="Flow_03_di" bpmnElement="Flow_03"><di:waypoint x="560" y="90"/><di:waypoint x="600" y="90"/></bpmndi:BPMNEdge>
+  <bpmndi:BPMNEdge id="Flow_04_di" bpmnElement="Flow_04"><di:waypoint x="710" y="90"/><di:waypoint x="750" y="90"/></bpmndi:BPMNEdge>
+  <bpmndi:BPMNEdge id="Flow_05_di" bpmnElement="Flow_05"><di:waypoint x="775" y="115"/><di:waypoint x="775" y="315"/><di:waypoint x="830" y="315"/></bpmndi:BPMNEdge>
+  <bpmndi:BPMNEdge id="Flow_06_di" bpmnElement="Flow_06"><di:waypoint x="800" y="90"/><di:waypoint x="980" y="90"/></bpmndi:BPMNEdge>
+  <bpmndi:BPMNEdge id="Flow_07_di" bpmnElement="Flow_07"><di:waypoint x="940" y="315"/><di:waypoint x="1005" y="315"/><di:waypoint x="1005" y="115"/></bpmndi:BPMNEdge>
+  <bpmndi:BPMNEdge id="Flow_08_di" bpmnElement="Flow_08"><di:waypoint x="1030" y="90"/><di:waypoint x="1060" y="90"/></bpmndi:BPMNEdge>
+  <bpmndi:BPMNEdge id="Flow_09_di" bpmnElement="Flow_09"><di:waypoint x="1085" y="115"/><di:waypoint x="1085" y="465"/><di:waypoint x="1140" y="465"/></bpmndi:BPMNEdge>
+  <bpmndi:BPMNEdge id="Flow_10_di" bpmnElement="Flow_10"><di:waypoint x="1110" y="90"/><di:waypoint x="1290" y="90"/></bpmndi:BPMNEdge>
+  <bpmndi:BPMNEdge id="Flow_11_di" bpmnElement="Flow_11"><di:waypoint x="1250" y="465"/><di:waypoint x="1315" y="465"/><di:waypoint x="1315" y="115"/></bpmndi:BPMNEdge>
+  <bpmndi:BPMNEdge id="Flow_12_di" bpmnElement="Flow_12"><di:waypoint x="1340" y="90"/><di:waypoint x="1370" y="90"/></bpmndi:BPMNEdge>
+  <bpmndi:BPMNEdge id="Flow_13_di" bpmnElement="Flow_13"><di:waypoint x="1480" y="90"/><di:waypoint x="1520" y="90"/></bpmndi:BPMNEdge>
+  <bpmndi:BPMNEdge id="Flow_14_di" bpmnElement="Flow_14"><di:waypoint x="1545" y="115"/><di:waypoint x="1545" y="200"/><di:waypoint x="1600" y="200"/></bpmndi:BPMNEdge>
+  <bpmndi:BPMNEdge id="Flow_15_di" bpmnElement="Flow_15"><di:waypoint x="1570" y="90"/><di:waypoint x="1750" y="90"/></bpmndi:BPMNEdge>
+  <bpmndi:BPMNEdge id="Flow_16_di" bpmnElement="Flow_16"><di:waypoint x="1710" y="200"/><di:waypoint x="1775" y="200"/><di:waypoint x="1775" y="115"/></bpmndi:BPMNEdge>
+  <bpmndi:BPMNEdge id="Flow_17_di" bpmnElement="Flow_17"><di:waypoint x="1800" y="90"/><di:waypoint x="1830" y="90"/></bpmndi:BPMNEdge>
+  <bpmndi:BPMNEdge id="Flow_18_di" bpmnElement="Flow_18"><di:waypoint x="1940" y="90"/><di:waypoint x="1980" y="90"/></bpmndi:BPMNEdge>
+  <bpmndi:BPMNEdge id="Flow_19_di" bpmnElement="Flow_19"><di:waypoint x="2090" y="90"/><di:waypoint x="2130" y="90"/></bpmndi:BPMNEdge>
+  <bpmndi:BPMNEdge id="Task_ExtractData_dia0_di" bpmnElement="Task_ExtractData_dia0"><di:waypoint x="318" y="-70"/><di:waypoint x="345" y="50"/></bpmndi:BPMNEdge>
+  <bpmndi:BPMNEdge id="Task_ExtractData_doa0_di" bpmnElement="Task_ExtractData_doa0"><di:waypoint x="365" y="50"/><di:waypoint x="393" y="-70"/></bpmndi:BPMNEdge>
+  <bpmndi:BPMNEdge id="Task_GetSupplier_dia0_di" bpmnElement="Task_GetSupplier_dia0"><di:waypoint x="393" y="-70"/><di:waypoint x="495" y="50"/></bpmndi:BPMNEdge>
+  <bpmndi:BPMNEdge id="Task_GetSupplier_dia1_di" bpmnElement="Task_GetSupplier_dia1"><di:waypoint x="515" y="-70"/><di:waypoint x="495" y="50"/></bpmndi:BPMNEdge>
+  <bpmndi:BPMNEdge id="Task_GetSupplier_doa0_di" bpmnElement="Task_GetSupplier_doa0"><di:waypoint x="515" y="50"/><di:waypoint x="578" y="-70"/></bpmndi:BPMNEdge>
+  <bpmndi:BPMNEdge id="Task_ValidateInvoice_dia0_di" bpmnElement="Task_ValidateInvoice_dia0"><di:waypoint x="578" y="-70"/><di:waypoint x="645" y="50"/></bpmndi:BPMNEdge>
+  <bpmndi:BPMNEdge id="Task_ValidateInvoice_doa0_di" bpmnElement="Task_ValidateInvoice_doa0"><di:waypoint x="665" y="50"/><di:waypoint x="698" y="-70"/></bpmndi:BPMNEdge>
+  <bpmndi:BPMNEdge id="Task_ReviewValidation_dia0_di" bpmnElement="Task_ReviewValidation_dia0"><di:waypoint x="698" y="-70"/><di:waypoint x="875" y="275"/></bpmndi:BPMNEdge>
+  <bpmndi:BPMNEdge id="Task_ReviewValidation_doa0_di" bpmnElement="Task_ReviewValidation_doa0"><di:waypoint x="895" y="275"/><di:waypoint x="908" y="-70"/></bpmndi:BPMNEdge>
+  <bpmndi:BPMNEdge id="Task_ApproveInvoice_dia0_di" bpmnElement="Task_ApproveInvoice_dia0"><di:waypoint x="698" y="-70"/><di:waypoint x="1185" y="425"/></bpmndi:BPMNEdge>
+  <bpmndi:BPMNEdge id="Task_ApproveInvoice_doa0_di" bpmnElement="Task_ApproveInvoice_doa0"><di:waypoint x="1205" y="425"/><di:waypoint x="1218" y="-70"/></bpmndi:BPMNEdge>
+  <bpmndi:BPMNEdge id="Task_ClassifyPriority_dia0_di" bpmnElement="Task_ClassifyPriority_dia0"><di:waypoint x="698" y="-70"/><di:waypoint x="1415" y="50"/></bpmndi:BPMNEdge>
+  <bpmndi:BPMNEdge id="Task_ClassifyPriority_dia1_di" bpmnElement="Task_ClassifyPriority_dia1"><di:waypoint x="515" y="-70"/><di:waypoint x="1415" y="50"/></bpmndi:BPMNEdge>
+  <bpmndi:BPMNEdge id="Task_ClassifyPriority_doa0_di" bpmnElement="Task_ClassifyPriority_doa0"><di:waypoint x="1435" y="50"/><di:waypoint x="1468" y="-70"/></bpmndi:BPMNEdge>
+  <bpmndi:BPMNEdge id="Task_AdvancePayment_dia0_di" bpmnElement="Task_AdvancePayment_dia0"><di:waypoint x="1468" y="-70"/><di:waypoint x="1645" y="160"/></bpmndi:BPMNEdge>
+  <bpmndi:BPMNEdge id="Task_PostToERP_dia0_di" bpmnElement="Task_PostToERP_dia0"><di:waypoint x="1468" y="-70"/><di:waypoint x="1875" y="50"/></bpmndi:BPMNEdge>
+  <bpmndi:BPMNEdge id="Task_PostToERP_doa0_di" bpmnElement="Task_PostToERP_doa0"><di:waypoint x="1895" y="50"/><di:waypoint x="1885" y="-70"/></bpmndi:BPMNEdge>
+  <bpmndi:BPMNEdge id="Task_PostToERP_doa1_di" bpmnElement="Task_PostToERP_doa1"><di:waypoint x="1895" y="50"/><di:waypoint x="1948" y="-70"/></bpmndi:BPMNEdge>
+  <bpmndi:BPMNEdge id="Task_ReceivePayment_doa0_di" bpmnElement="Task_ReceivePayment_doa0"><di:waypoint x="2045" y="50"/><di:waypoint x="2058" y="-70"/></bpmndi:BPMNEdge>
+  <bpmndi:BPMNEdge id="Task_ReceivePayment_doa1_di" bpmnElement="Task_ReceivePayment_doa1"><di:waypoint x="2045" y="50"/><di:waypoint x="2118" y="-70"/></bpmndi:BPMNEdge>
+ </bpmndi:BPMNPlane></bpmndi:BPMNDiagram>
+</definitions>

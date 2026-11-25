@@ -1,0 +1,120 @@
+﻿business_service,category,service_family,subcategory,service_template,description,who_may_request
+Implementation & Configuration Services,Cloud subscription,Cloud (public and private),Create,New cloud or public-cloud subscription,Request for a new cloud or a new subscription with a public-cloud provider.,Project manager; User
+Implementation & Configuration Services,Cloud subscription,Cloud (public and private),Delete,Remove a cloud or public-cloud subscription,Request to decommission a cloud or a subscription with a public-cloud provider.,Project manager; User
+Implementation & Configuration Services,Data migration,Data and backup management,Data Migration,Data migration,Moves data.,Project manager
+Implementation & Configuration Services,Database,Data and backup management,Backups,Database backup,Request to back up a database.,Project manager; User
+Implementation & Configuration Services,Database,Data and backup management,Restores,Database restore,Request to restore a database backup.,Project manager; User
+Implementation & Configuration Services,Server,Hardware,Install,Server installation,Installs a server.,Project manager
+Implementation & Configuration Services,Storage,Hardware,Configuration,Storage configuration,Configures drivers.,Technical lead
+Implementation & Configuration Services,Storage,Hardware,Connectivity,Storage loss of connectivity,Diagnoses a loss of network connectivity.,Technical lead
+Implementation & Configuration Services,Storage,Hardware,Diagnostic,Storage controller fault,Diagnoses a controller fault.,Technical lead
+Implementation & Configuration Services,Storage,Hardware,Firmware Update,Storage firmware update,Updates the firmware.,Technical lead
+Implementation & Configuration Services,Storage,Hardware,Hard Drive Failure,Storage hard-drive failure,Diagnoses a hard-drive failure.,Technical lead
+Implementation & Configuration Services,Virtual machine,Cloud (public and private),Delete/Archive VM,Delete or archive a virtual machine,Request to remove or archive a virtual machine.,Project manager; User
+Implementation & Configuration Services,Virtual machine,Cloud (public and private),Host VM,Host a virtual machine,Request to host a virtual machine.,Project manager; User
+Implementation & Configuration Services,Virtual machine,Cloud (public and private),New VM,New virtual machine,Request to create a new virtual machine.,Project manager; User
+Implementation & Configuration Services,Virtual machine,Data and backup management,Backups,Virtual machine backup,Request for a backup of a virtual machine.,Project manager; User
+Implementation & Configuration Services,Virtual machine,Data and backup management,Copy,Virtual machine copy,Request for a copy of a virtual machine.,Project manager; User
+Implementation & Configuration Services,Virtual machine,Data and backup management,Replication,Virtual machine replication,Request to replicate a virtual machine.,Project manager; User
+Implementation & Configuration Services,Virtual machine,Data and backup management,Restores,Virtual machine restore,Request to restore an earlier backup of a virtual machine.,Project manager; User
+Implementation & Configuration Services,Virtual machine,Data and backup management,SnapShot,Virtual machine snapshot,Request for a snapshot of a virtual machine.,Project manager; User
+Network & Security Services,Cabling,Networking,Request,New or replacement network cable,Request for a new network cable or to replace a damaged one.,Anyone
+Network & Security Services,Client VPN,Networking,External VPN Connection,"Client VPN connection, or support and diagnosis of a client VPN connection","Request for a VPN connection, or support and diagnosis of a client VPN connection.",Anyone
+Network & Security Services,Domain,Networking,Configuration,Domain registration or change,Request to register a new domain or change an existing one.,Project manager
+Network & Security Services,E-mail,Networking,Service Diagnostic,E-mail service failure,Diagnoses a failure of e-mail services.,Anyone
+Network & Security Services,Firewall,Networking,Diagnostic,Site-to-site VPN connection problems,Diagnoses a VPN connection to a client.,Project manager; Technical lead; User
+Network & Security Services,Firewall,Networking,Remote Connection,Connection to a client's remote infrastructure,Request to connect to a client's remote infrastructure (access to a specific IP address and port).,Project manager; Technical lead; User
+Network & Security Services,Firewall,Security,Configuration,Change a firewall or anti-virus rule,Request to change existing firewall rules.,Project manager
+Network & Security Services,Firewall,Security,Diagnostic,Check or support a firewall,Request to diagnose a firewall.,Project manager
+Network & Security Services,Firewall,Security,Install,Install or configure a firewall,Request to install and configure a firewall.,Project manager
+Network & Security Services,Network outlet,Networking,Diagnostic,Check a network outlet,Diagnoses a network outlet.,Anyone
+Network & Security Services,Network outlet,Networking,Install,New network outlet,Request to install an additional network outlet.,Project manager; Technical lead; User
+Network & Security Services,Printer,Networking,Service Diagnostic,Printing service failure,Request to diagnose the printing service.,Anyone
+Network & Security Services,Services,Security,Failure,Security services failure,Diagnoses security services.,Anyone
+Network & Security Services,Software (anti-virus),Security,Diagnostic,Check or support the security solution (anti-virus),Request to check the security solution (anti-virus).,Anyone
+Network & Security Services,Software (anti-virus),Security,Install,Install or configure endpoint security (anti-virus) on workstations,Request to install security software (anti-virus) on workstations.,Anyone
+Network & Security Services,Software (anti-virus),Security,Install,Install or configure security (anti-virus) on central infrastructure,Request to install security software on central infrastructure.,Project manager
+Network & Security Services,Switch,Networking,Configuration,Switch configuration change,Request to change the configuration of a switch.,Project manager
+Network & Security Services,Switch,Networking,Diagnostic,Switch fault or diagnosis,Request to diagnose a switch.,Anyone
+Network & Security Services,Switch,Networking,Install,Switch installation or configuration,Request to install and configure a switch.,Project manager
+Network & Security Services,Video conference,Networking,Diagnostic,Video-conference equipment support (remote connectivity and operation),Support for video-conference equipment (connectivity and operation).,Anyone
+Support & Maintenance Services,Connection,Wi-Fi,Diagnostic,Wi-Fi connection problems,Request to diagnose Wi-Fi connection problems.,Anyone
+Support & Maintenance Services,Corporate system,Corporate systems,Access Failure,"Corporate platform access failure (ERP, project management, intranet, etc.)",Request to diagnose a failure to access a corporate platform.,Anyone
+Support & Maintenance Services,Corporate system,Corporate systems,New access,"Access to a corporate platform (ERP, project management, intranet, etc.)",Request for access to a corporate platform.,Anyone
+Support & Maintenance Services,Distribution list,E-mail: Microsoft 365,Add member,Add a user or contact to a distribution or security list,Adds a user or contact to an e-mail distribution list or security list.,HR department; Project manager
+Support & Maintenance Services,Distribution list,E-mail: Microsoft 365,Delete,Remove a distribution list,Cancels an e-mail distribution list.,Project manager
+Support & Maintenance Services,Distribution list,E-mail: Microsoft 365,New,New distribution list,Request to create an e-mail distribution list.,Project manager
+Support & Maintenance Services,Distribution list,E-mail: Microsoft 365,Remove member,Remove a user from a distribution or security list,Removes a user or contact from an e-mail distribution list or security list.,HR department; Project manager
+Support & Maintenance Services,Document,Documentation,Procedure,"Procedure or configuration manual (e-mail, webmail, FTP, VPN, etc.)",Request for documentation or a procedure.,Anyone
+Support & Maintenance Services,IP phone,Hardware,Diagnostic,Diagnose VoIP phone equipment,Request to diagnose VoIP phone equipment.,Anyone
+Support & Maintenance Services,Meeting,General support,Support,Meeting or event support,Support for equipment or peripherals at a corporate meeting or event.,Office assistant; Project manager
+Support & Maintenance Services,New request,Other,Service Diagnostic,New service request,Other requests not in the catalogue.,Anyone
+Support & Maintenance Services,Operating system,Software,Configuration,Operating system configuration,Request to configure an operating system.,Anyone
+Support & Maintenance Services,Operating system,Software,Install,Operating system installation,Request to install an operating system.,Anyone
+Support & Maintenance Services,Peripheral,Hardware,Loan,"Equipment loan (laptop, monitor, dock, cable, adapter, etc.)",Request for a peripheral.,Anyone
+Support & Maintenance Services,Peripheral,Hardware,Move,"Install hardware at a given location (TV, projector, printer, etc.)",Physically installs a peripheral at a given location.,Office assistant
+Support & Maintenance Services,Printer,Hardware,Component Install,"Replace printer consumables (toner, fuser, etc.)",Request to replace printer consumables.,Office assistant
+Support & Maintenance Services,Printer,Hardware,Diagnostic,"Diagnose a printer (printing errors, paper jams, etc.)",Request to diagnose a malfunctioning printer.,Office assistant
+Support & Maintenance Services,Range,Wi-Fi,Failure,Wi-Fi coverage failure,Request to check Wi-Fi coverage.,Anyone
+Support & Maintenance Services,Request,Wi-Fi,New Access,Guest access to the Wi-Fi network,Request for guest access to the Wi-Fi network.,Anyone
+Support & Maintenance Services,Shared mailbox,E-mail: Microsoft 365,Delete Account,Remove a shared mailbox,Request to remove a shared mailbox.,Project manager
+Support & Maintenance Services,Shared mailbox,E-mail: Microsoft 365,New Account,New shared mailbox,Request to create a shared mailbox.,Project manager
+Support & Maintenance Services,Shared mailbox,E-mail: Microsoft 365,Request Access,Access to a shared mailbox,Request for access to a shared mailbox.,Project manager
+Support & Maintenance Services,Site,Internet,Connection,Internet access failure,Diagnoses a failure of corporate internet access.,Anyone
+Support & Maintenance Services,Site,Internet,FTP,Access to an ftp:// site,Request for access to an ftp:// site.,Project manager; Technical lead; User
+Support & Maintenance Services,Site,Internet,HTTP,Access to an http:// site,Request for access to an http:// site.,Project manager; Technical lead; User
+Support & Maintenance Services,Site,Internet,Update,Website content update,Updates the content of a corporate website.,Project manager
+Support & Maintenance Services,Software,Software,Diagnostic,Software diagnosis,Request to diagnose software.,Anyone
+Support & Maintenance Services,Software,Software,Install,Software installation (workstation or server),Request to install additional software.,Anyone
+Support & Maintenance Services,Software,Software,Licence,Software licence,Request for a software licence.,Anyone
+Support & Maintenance Services,Software,Software,Remove,Software removal,Request to remove software.,Anyone
+Support & Maintenance Services,Software,Software,Update,Software update,Request to update software.,Anyone
+Support & Maintenance Services,Telephone,Communication: telephony,Cancel,Cancel a VoIP extension,Cancels an assigned VoIP extension.,Office assistant
+Support & Maintenance Services,Telephone,Communication: telephony,Change,Change or correct an assigned VoIP extension number,Changes or corrects a phone extension.,Office assistant
+Support & Maintenance Services,Telephone,Communication: telephony,Configuration,"Change the settings of an existing VoIP extension (access code, call forwarding, etc.)",Changes the settings of an assigned extension.,Office assistant; User
+Support & Maintenance Services,Telephone,Communication: telephony,Diagnose,"Diagnose a VoIP line or extension (noise, dropped calls, etc.)",Diagnoses a phone line and isolates the fault.,Office assistant; User
+Support & Maintenance Services,Telephone,Communication: telephony,Request external,New extension with direct dial-in and VoIP phone,"Request for a new extension and/or VoIP phone, or an external number.",Office assistant; Project manager
+Support & Maintenance Services,Telephone,Communication: telephony,Request internal,New internal extension and/or VoIP phone,Request for a new internal extension and/or VoIP phone.,Office assistant; Project manager
+Support & Maintenance Services,UPS,Hardware,Diagnostic,"UPS check, test or fault diagnosis",Checks or diagnoses a UPS.,Technical lead
+Support & Maintenance Services,User administration,Application login,Account Failure,Domain login failure,The user cannot log on to the domain.,HR department; Line manager; User
+Support & Maintenance Services,User administration,Application login,Cancel Account,"User account cancellation (access removal, out-of-office message set-up)",Cancels a domain user account.,HR department
+Support & Maintenance Services,User administration,Application login,Full New Account,"New user onboarding (account creation, equipment assignment, access set-up)",Creates the account for a new user and grants the corresponding access; installs and configures the assigned equipment.,HR department
+Support & Maintenance Services,User administration,Application login,New Account,Domain user account creation,Creates an account for a domain user.,HR department
+Support & Maintenance Services,User administration,Application login,Password Reset,Password reset or new password,Changes or resets the domain access password.,HR department; Line manager; User
+Support & Maintenance Services,User administration,Application login,Update Account,User account change or update,Changes the data of a user account.,HR department
+Support & Maintenance Services,User administration,Cloud (public and private),Account Failure,"Cloud platform access failure (Azure, AWS, etc.)",The user cannot access the cloud platform.,Project manager; User
+Support & Maintenance Services,User administration,Cloud (public and private),Cancel Account,"Cloud access account removal (Azure, AWS, etc.)",Cancels a cloud user account.,Project manager; User
+Support & Maintenance Services,User administration,Cloud (public and private),Password Reset,"Cloud access account password reset (Azure, AWS, etc.)",Changes or resets the cloud access password.,Project manager; User
+Support & Maintenance Services,User administration,Cloud (public and private),User Access,"Cloud access account request (Azure, AWS, etc.)",Creates an account for a cloud user.,Project manager; User
+Support & Maintenance Services,User administration,E-mail: Microsoft 365,Account Access Request,Access to an e-mail account,Access to an e-mail account other than the user's own.,HR department; Project manager
+Support & Maintenance Services,User administration,E-mail: Microsoft 365,Delete Account,E-mail account removal or deactivation,Removes or deactivates an e-mail account on Microsoft 365.,HR department; Project manager
+Support & Maintenance Services,User administration,E-mail: Microsoft 365,Diagnostic,Diagnose a malfunctioning mailbox,Diagnoses a mailbox on Microsoft 365.,Anyone
+Support & Maintenance Services,User administration,E-mail: Microsoft 365,New Account,E-mail account creation,Creates an e-mail account on Microsoft 365.,HR department; Project manager
+Support & Maintenance Services,User administration,E-mail: Microsoft 365,Password Reset,E-mail account password reset,Resets the password of an e-mail account on Microsoft 365.,HR department
+Support & Maintenance Services,Workstation,Hardware,Connection,"Problems connecting a laptop to a monitor, projector or TV",Diagnoses problems connecting a laptop to peripherals.,Anyone
+Support & Maintenance Services,Workstation,Hardware,Diagnostic,Hardware diagnosis,Request to diagnose a hardware fault.,User
+Support & Maintenance Services,Workstation,Hardware,Equipment Inventory,"Return a laptop to inventory, stock or recycling","Hands in a laptop for inventory, stock or recycling.",Project manager
+Support & Maintenance Services,Workstation,Hardware,Hard Drive,Hard-drive upgrade,Request for a larger hard drive in a laptop or desktop.,Project manager; Technical lead
+Support & Maintenance Services,Workstation,Hardware,Move,Replace or move a printer,Request to replace or physically move a printer.,Office assistant
+Support & Maintenance Services,Workstation,Hardware,New Equipment,New laptop or desktop,Request for a new laptop or desktop computer.,Project manager; User
+Support & Maintenance Services,Workstation,Hardware,RAM,RAM upgrade,Request for more RAM in a laptop or desktop.,Project manager; Technical lead
+Support & Maintenance Services,Workstation,Hardware,Repair,"Repair of physical damage (dead battery, damaged screen or keyboard, etc.)",Request to diagnose or repair physical damage.,User
+Support & Maintenance Services,Workstation,Hardware,Wired connection,Wired network connection problems,Diagnoses a wired network connection failure.,Anyone
+Tessera Internal Services,Communication operator,Tessera internal systems,Failure,Problem with Tessera's communications operators,Request to diagnose a problem with a communications operator.,Anyone
+Tessera Internal Services,Leads,Tessera internal activities,Client,Client lead,Records an opportunity at a client.,All Tessera staff
+Tessera Internal Services,Maintenance,Tessera internal activities,Customer,Client maintenance,One-off maintenance of a client's systems.,Tessera engineers
+Tessera Internal Services,Maintenance,Tessera internal activities,Internal,Internal maintenance,One-off maintenance of internal systems.,Tessera engineers
+Tessera Internal Services,Maintenance,Tessera internal activities,Periodic,Periodic maintenance,Periodic maintenance of systems.,Tessera engineers
+Tessera Internal Services,Maintenance,Tessera internal activities,Report,Maintenance report,Maintenance reports.,Tessera engineers
+Tessera Internal Services,Meeting,Tessera internal activities,Administration,Administrative meeting,Administrative meeting.,All Tessera staff
+Tessera Internal Services,Meeting,Tessera internal activities,External,External meeting,External meeting.,Tessera engineers
+Tessera Internal Services,Meeting,Tessera internal activities,General,Meeting,General meeting.,All Tessera staff
+Tessera Internal Services,Meeting,Tessera internal activities,Internal,Internal meeting,Internal meeting.,Tessera engineers
+Tessera Internal Services,Meeting,Tessera internal activities,Technical,Technical meeting,Technical meeting.,Tessera engineers
+Tessera Internal Services,Power operator,Tessera internal systems,Failure,Power supply problem,Request to diagnose the power supply.,Anyone
+Tessera Internal Services,Pre-sales,Tessera internal activities,Activity,Pre-sales activity or proof of concept,Pre-sales activity or proof of concept (POC).,Tessera engineers
+Tessera Internal Services,Production,Tessera internal systems,Access Diagnostic,"Failure or unavailability of a production corporate service (printing, ERP, Microsoft 365, intranet, etc.)",Request to diagnose the unavailability of production platforms or corporate services.,Anyone
+Tessera Internal Services,Quality,Tessera internal systems,Service Diagnostic,Failure or unavailability of quality-management corporate services,Request to diagnose the unavailability of quality services.,Technical lead
+Tessera Internal Services,Training,Tessera internal activities,External,External training,External training.,Tessera engineers
+Tessera Internal Services,Training,Tessera internal activities,Internal,Internal training,Internal training.,Tessera engineers
+Tessera Internal Services,Training,Tessera internal activities,Pre-sales,Pre-sales training,Pre-sales training.,All Tessera staff

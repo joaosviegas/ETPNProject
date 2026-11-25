@@ -1,0 +1,18 @@
+﻿service_family,Tessera staff,Project manager,User,Technical lead,Director,HR department,Office assistant
+Application login,yes,yes,yes,yes,no,yes,no
+Cloud (public and private),yes,yes,yes,no,no,no,no
+Communication: telephony,yes,no,yes,no,no,no,yes
+Data and backup management,yes,yes,yes,no,no,no,no
+Corporate systems,yes,yes,yes,yes,yes,yes,yes
+Documentation,yes,yes,yes,yes,yes,yes,yes
+E-mail: Microsoft 365,yes,yes,yes,yes,yes,yes,yes
+General support,yes,no,no,no,no,no,yes
+Hardware,yes,yes,yes,yes,yes,yes,yes
+Internet,yes,yes,yes,yes,yes,yes,yes
+Tessera internal systems,yes,yes,yes,yes,yes,yes,yes
+Tessera internal activities,yes,no,no,no,no,no,no
+Networking,yes,yes,yes,yes,yes,yes,yes
+Security,yes,yes,yes,yes,yes,yes,yes
+Software,yes,yes,yes,yes,yes,yes,yes
+Wi-Fi,yes,yes,yes,yes,yes,yes,yes
+Other,yes,no,no,no,no,no,no
