@@ -16,7 +16,7 @@
     <bpmn:messageFlow id="m10" name="information request" sourceRef="t_hold_l3" targetRef="p_client" />
     <bpmn:messageFlow id="m11" name="reply" sourceRef="p_client" targetRef="ice_cl3" />
     <bpmn:messageFlow id="m12" name="quote" sourceRef="t_quote" targetRef="p_client" />
-    <bpmn:messageFlow id="m13" sourceRef="p_client" targetRef="ice_q_acc" />
+    <bpmn:messageFlow id="m13" name="acceptance" sourceRef="p_client" targetRef="ice_q_acc" />
     <bpmn:messageFlow id="m14" name="rejection" sourceRef="p_client" targetRef="ice_q_rej" />
     <bpmn:messageFlow id="m15" name="survey answer" sourceRef="p_client" targetRef="ice_survey" />
     <bpmn:messageFlow id="mf_fx17" name="information request" sourceRef="t_hold_l1" targetRef="p_client" />
@@ -94,7 +94,7 @@
         <bpmn:flowNodeRef>Activity_0hz0uik</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>ice_vendor_l2</bpmn:flowNodeRef>
         <bpmn:childLaneSet id="LaneSet_0miz7ok">
-          <bpmn:lane id="Lane_1we5t6e" name="Second Line (L2)">
+          <bpmn:lane id="Lane_1we5t6e" name="L2">
             <bpmn:flowNodeRef>ice_cl2</bpmn:flowNodeRef>
             <bpmn:flowNodeRef>t_hold_l2</bpmn:flowNodeRef>
             <bpmn:flowNodeRef>Gateway_0hugah1</bpmn:flowNodeRef>
@@ -121,7 +121,7 @@
             <bpmn:flowNodeRef>t_resolve</bpmn:flowNodeRef>
             <bpmn:flowNodeRef>ice_vendor_l2</bpmn:flowNodeRef>
           </bpmn:lane>
-          <bpmn:lane id="Lane_1pj62iw" name="On-Call Engineer">
+          <bpmn:lane id="Lane_1pj62iw" name="On-call Engineer">
             <bpmn:flowNodeRef>Gateway_0b1cvvf</bpmn:flowNodeRef>
             <bpmn:flowNodeRef>Activity_06hequs</bpmn:flowNodeRef>
             <bpmn:flowNodeRef>t_oncall</bpmn:flowNodeRef>
@@ -398,7 +398,7 @@
       </bpmn:conditionalEventDefinition>
     </bpmn:startEvent>
     <bpmn:exclusiveGateway id="g_alarm">
-      <bpmn:documentation>About 50% of monitoring alarms clear by themselves within 5-60 minutes (Exhibit 8). Portal tickets always continue.</bpmn:documentation>
+      <bpmn:documentation>About 50% of monitoring alarms clear by themselves within 5-60 minutes (Exhibit 7). Portal tickets always continue.</bpmn:documentation>
       <bpmn:incoming>proc_infra_f4</bpmn:incoming>
       <bpmn:outgoing>proc_infra_f5</bpmn:outgoing>
       <bpmn:outgoing>sf_fx4</bpmn:outgoing>
@@ -732,7 +732,7 @@ DC in 40%. Quick 75% Tri(5, 15, 45), medium 20% Tri(20, 45,
       <bpmn:messageEventDefinition id="ice_cl2_def" />
     </bpmn:intermediateCatchEvent>
     <bpmn:sendTask id="t_hold_l2" name="Put On Hold (L2)">
-      <bpmn:documentation>Waiting for the client ('on hold') or a third party ('pending'). No document says whether the SLA clock stops.</bpmn:documentation>
+      <bpmn:documentation>Waiting for the client ('on hold'). No document says whether the SLA clock stops..</bpmn:documentation>
       <bpmn:incoming>proc_infra_f36</bpmn:incoming>
       <bpmn:outgoing>proc_infra_f39</bpmn:outgoing>
     </bpmn:sendTask>
@@ -752,7 +752,7 @@ DC in 40%. Quick 75% Tri(5, 15, 45), medium 20% Tri(20, 45,
       <bpmn:outgoing>Flow_0z8tl0t</bpmn:outgoing>
     </bpmn:userTask>
     <bpmn:userTask id="t_implement" name="Implement Change">
-      <bpmn:documentation>Changes for 24x7 clients are usually implemented in the evening (after 20:00h). Tri(30, 90, 240) min.</bpmn:documentation>
+      <bpmn:documentation>Changes for 24x7 clients are implemented in the evening (after 20:00h). Tri(30, 90, 240) min.</bpmn:documentation>
       <bpmn:incoming>sf_fx40</bpmn:incoming>
       <bpmn:incoming>Flow_1i2d17q</bpmn:incoming>
       <bpmn:outgoing>proc_infra_f49</bpmn:outgoing>
@@ -843,7 +843,7 @@ DC in 40%. Quick 75% Tri(5, 15, 45), medium 20% Tri(20, 45,
       <bpmn:incoming>Flow_07xsuxp</bpmn:incoming>
       <bpmn:outgoing>Flow_17vxan5</bpmn:outgoing>
       <bpmn:timerEventDefinition id="TimerEventDefinition_1f5rvy4">
-        <bpmn:timeDate xsi:type="bpmn:tFormalExpression">P7D</bpmn:timeDate>
+        <bpmn:timeDuration xsi:type="bpmn:tFormalExpression">P7D</bpmn:timeDuration>
       </bpmn:timerEventDefinition>
     </bpmn:intermediateCatchEvent>
     <bpmn:eventBasedGateway id="Gateway_1xhhuq4">
@@ -924,7 +924,7 @@ DC in 40%. Quick 75% Tri(5, 15, 45), medium 20% Tri(20, 45,
     <bpmn:sequenceFlow id="proc_infra_f89" sourceRef="ice_reject" targetRef="t_reopen" />
     <bpmn:sequenceFlow id="proc_infra_f86" sourceRef="evg_accept" targetRef="ice_accept" />
     <bpmn:sequenceFlow id="Flow_1yx98j5" sourceRef="Activity_0hz0uik" targetRef="Gateway_02teyx8" />
-    <bpmn:userTask id="Activity_0hz0uik" name="Resolve Ticket (On-Call)">
+    <bpmn:userTask id="Activity_0hz0uik" name="Resolve Ticket (On-call)">
       <bpmn:documentation>The engineer marks the ticket as resolved.</bpmn:documentation>
       <bpmn:incoming>Flow_12o6oci</bpmn:incoming>
       <bpmn:outgoing>Flow_1yx98j5</bpmn:outgoing>
@@ -2448,7 +2448,7 @@ DC in 40%. Quick 75% Tri(5, 15, 45), medium 20% Tri(20, 45,
         <di:waypoint x="2520" y="3115" />
         <di:waypoint x="2520" y="2353" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="3831" y="3033" width="57" height="14" />
+          <dc:Bounds x="2507" y="2731" width="57" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="m14_di" bpmnElement="m14">
