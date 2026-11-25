@@ -343,16 +343,17 @@
       <bpmn:outgoing>proc_infra_f44</bpmn:outgoing>
     </bpmn:userTask>
     <bpmn:userTask id="t_verify" name="Verify Service (L2)">
-      <bpmn:documentation>The engineer who did the work ( L2) verifies and tests the result. Tri(2, 5, 15) min.</bpmn:documentation>
+      <bpmn:documentation>The engineer who did the work (L2) verifies and tests the result. Tri(2, 5, 15) min.</bpmn:documentation>
       <bpmn:incoming>proc_infra_f33</bpmn:incoming>
       <bpmn:outgoing>proc_infra_f81</bpmn:outgoing>
     </bpmn:userTask>
     <bpmn:userTask id="t_vendor_l2" name="Open Vendor Case (L2)">
+      <bpmn:documentation>6% of hardware tickets Tri(10, 20, 40) min.</bpmn:documentation>
       <bpmn:incoming>sf_fx27</bpmn:incoming>
       <bpmn:outgoing>sf_fx28</bpmn:outgoing>
     </bpmn:userTask>
     <bpmn:userTask id="t_sec" name="Analyse Security Alert">
-      <bpmn:documentation>The engineer who receives the alert classifies it by impact and urgency: event or weakness, medium incident or high incident. Tri(30, 60, 180) min.</bpmn:documentation>
+      <bpmn:documentation>The network and security specialist (L3-NET) Tri(30, 60, 180) min.</bpmn:documentation>
       <bpmn:incoming>proc_infra_f14</bpmn:incoming>
       <bpmn:outgoing>proc_infra_f62</bpmn:outgoing>
     </bpmn:userTask>
@@ -366,7 +367,7 @@
       <bpmn:outgoing>sf_fx44</bpmn:outgoing>
     </bpmn:userTask>
     <bpmn:userTask id="t_vendor" name="Open Vendor Case (L3)">
-      <bpmn:documentation>18% of L3 tickets (and 6% of L2 hardware tickets). Tri(10, 20, 40) min.</bpmn:documentation>
+      <bpmn:documentation>18% of L3 tickets Tri(10, 20, 40) min.</bpmn:documentation>
       <bpmn:incoming>proc_infra_f57</bpmn:incoming>
       <bpmn:outgoing>proc_infra_f60</bpmn:outgoing>
     </bpmn:userTask>
@@ -483,7 +484,7 @@
       <bpmn:outgoing>proc_infra_f38</bpmn:outgoing>
     </bpmn:task>
     <bpmn:exclusiveGateway id="g_verified">
-      <bpmn:documentation>4% not verified: re-sent to the enginner who worked on it.</bpmn:documentation>
+      <bpmn:documentation>4% not verified: back to the same L2 engineer.</bpmn:documentation>
       <bpmn:incoming>proc_infra_f81</bpmn:incoming>
       <bpmn:outgoing>sf_fx30</bpmn:outgoing>
       <bpmn:outgoing>sf_fx31</bpmn:outgoing>
@@ -604,7 +605,12 @@
       <bpmn:outgoing>proc_infra_f20</bpmn:outgoing>
     </bpmn:userTask>
     <bpmn:userTask id="t_work_l2" name="Work on Ticket (L2)">
-      <bpmn:documentation>Operating systems, servers, cloud and Microsoft 365, telephony, hardware. Quick 60% Tri(5, 15, 45), medium 32% Tri(20, 45, 120), long 8% Tri(60, 150, 360) min.</bpmn:documentation>
+      <bpmn:documentation>Network/security tickets go
+straight to L3-NET in 65% of
+cases; data-centre tickets to L3-
+DC in 40%. Quick 75% Tri(5, 15, 45), medium 20% Tri(20, 45,
+120), long 5% Tri(60, 150,
+360)</bpmn:documentation>
       <bpmn:incoming>proc_infra_f31</bpmn:incoming>
       <bpmn:outgoing>proc_infra_f32</bpmn:outgoing>
     </bpmn:userTask>
@@ -746,7 +752,7 @@
       <bpmn:outgoing>Flow_0z8tl0t</bpmn:outgoing>
     </bpmn:userTask>
     <bpmn:userTask id="t_implement" name="Implement Change">
-      <bpmn:documentation>Changes for 24x7 clients are usually implemented in the evening. Tri(30, 90, 240) min.</bpmn:documentation>
+      <bpmn:documentation>Changes for 24x7 clients are usually implemented in the evening (after 20:00h). Tri(30, 90, 240) min.</bpmn:documentation>
       <bpmn:incoming>sf_fx40</bpmn:incoming>
       <bpmn:incoming>Flow_1i2d17q</bpmn:incoming>
       <bpmn:outgoing>proc_infra_f49</bpmn:outgoing>
@@ -938,7 +944,7 @@
     <bpmn:textAnnotation id="ann_report">
       <bpmn:text>Monthly, outside the ticket's life cycle: the service manager compiles a report for every client with a formal contract, and the indicators are reviewed at the quality meeting (red &lt;= 85%, green &gt; 90%).</bpmn:text>
     </bpmn:textAnnotation>
-    <bpmn:association id="ann_report_assoc" sourceRef="t_approve_sm" targetRef="ann_report" />
+    <bpmn:association id="ann_report_assoc" sourceRef="esp_report" targetRef="ann_report" />
   </bpmn:process>
   <bpmndi:BPMNDiagram id="diagram_tessera">
     <bpmndi:BPMNPlane id="plane_tessera" bpmnElement="collab_tessera">
@@ -2176,8 +2182,8 @@
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="ann_report_assoc_di" bpmnElement="ann_report_assoc">
-        <di:waypoint x="3920" y="1985" />
-        <di:waypoint x="3920" y="2023" />
+        <di:waypoint x="4300" y="1960" />
+        <di:waypoint x="4068" y="2023" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="proc_infra_f39_di" bpmnElement="proc_infra_f39">
         <di:waypoint x="2850" y="1640" />
