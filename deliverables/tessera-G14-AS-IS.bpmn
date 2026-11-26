@@ -137,7 +137,6 @@
         <bpmn:flowNodeRef>t_assign</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>ice_round</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>g_route</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>g_sm_in</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>t_approve_sm</bpmn:flowNodeRef>
       </bpmn:lane>
       <bpmn:lane id="l_am" name="Account management">
@@ -197,18 +196,18 @@
     <bpmn:sequenceFlow id="proc_infra_f8" sourceRef="se_email" targetRef="g_l1_in" />
     <bpmn:sequenceFlow id="proc_infra_f9" sourceRef="se_phone" targetRef="g_l1_in" />
     <bpmn:sequenceFlow id="proc_infra_f14" name="security alert" sourceRef="g_type" targetRef="t_sec" />
-    <bpmn:sequenceFlow id="proc_infra_f90" sourceRef="t_reopen" targetRef="g_sm_in" />
+    <bpmn:sequenceFlow id="proc_infra_f90" sourceRef="t_reopen" targetRef="g_urg" />
     <bpmn:sequenceFlow id="proc_infra_f21" name="out of scope, forward to commercial" sourceRef="g_route" targetRef="t_quote" />
     <bpmn:sequenceFlow id="proc_infra_f24" name="change request" sourceRef="g_route" targetRef="g_chg_rqst" />
     <bpmn:sequenceFlow id="proc_infra_f26" sourceRef="t_quote" targetRef="evg_quote" />
-    <bpmn:sequenceFlow id="proc_infra_f29" sourceRef="ice_q_acc" targetRef="g_sm_in" />
+    <bpmn:sequenceFlow id="proc_infra_f29" sourceRef="ice_q_acc" targetRef="g_urg" />
     <bpmn:sequenceFlow id="proc_infra_f27" sourceRef="evg_quote" targetRef="ice_q_acc" />
     <bpmn:sequenceFlow id="proc_infra_f28" sourceRef="evg_quote" targetRef="ice_q_rej" />
     <bpmn:sequenceFlow id="proc_infra_f22" name="second line" sourceRef="g_route" targetRef="g_l2_in" />
     <bpmn:sequenceFlow id="Flow_003nbs0" name="needs change" sourceRef="g_l2_out" targetRef="g_chg_rqst" />
     <bpmn:sequenceFlow id="proc_infra_f33" name="resolved" sourceRef="g_l2_out" targetRef="t_verify" />
     <bpmn:sequenceFlow id="sf_fx27" name="needs vendor" sourceRef="g_l2_out" targetRef="t_vendor_l2" />
-    <bpmn:sequenceFlow id="proc_infra_f37" sourceRef="t_reassign" targetRef="g_sm_in" />
+    <bpmn:sequenceFlow id="proc_infra_f37" sourceRef="t_reassign" targetRef="g_urg" />
     <bpmn:sequenceFlow id="proc_infra_f35" name="needs L3" sourceRef="g_l2_out" targetRef="t_escalate" />
     <bpmn:sequenceFlow id="proc_infra_f40" sourceRef="ice_cl2" targetRef="g_l2_in" />
     <bpmn:sequenceFlow id="proc_infra_f42" name="minor impact and low/medium risk" sourceRef="g_chg" targetRef="t_approve_sm" />
@@ -261,7 +260,7 @@
     <bpmn:sequenceFlow id="sf_fx3" sourceRef="t_create_portal" targetRef="g_cls_in" />
     <bpmn:sequenceFlow id="sf_fx9" sourceRef="g_l1w_in" targetRef="t_work_l1" />
     <bpmn:sequenceFlow id="sf_fx8" name="no security alert" sourceRef="g_type" targetRef="g_l1w_in" />
-    <bpmn:sequenceFlow id="sf_fx19" name="cannot solve" sourceRef="g_l1_out" targetRef="g_sm_in" />
+    <bpmn:sequenceFlow id="sf_fx19" name="cannot solve" sourceRef="g_l1_out" targetRef="g_urg" />
     <bpmn:sequenceFlow id="sf_fx11" name="resolved" sourceRef="g_l1_out" targetRef="t_verify_l1" />
     <bpmn:sequenceFlow id="sf_fx12" name="waiting for client" sourceRef="g_l1_out" targetRef="t_hold_l1" />
     <bpmn:sequenceFlow id="sf_fx10" sourceRef="t_work_l1" targetRef="g_l1_out" />
@@ -271,7 +270,6 @@
     <bpmn:sequenceFlow id="sf_fx14" sourceRef="ice_cl1" targetRef="g_l1w_in" />
     <bpmn:sequenceFlow id="sf_fx13" sourceRef="t_hold_l1" targetRef="ice_cl1" />
     <bpmn:sequenceFlow id="sf_fx21" name="not urgent" sourceRef="g_urg" targetRef="ice_round" />
-    <bpmn:sequenceFlow id="sf_fx20" sourceRef="g_sm_in" targetRef="g_urg" />
     <bpmn:sequenceFlow id="sf_fx24" sourceRef="g_asg_in" targetRef="t_assign" />
     <bpmn:sequenceFlow id="sf_fx23" sourceRef="ice_round" targetRef="g_asg_in" />
     <bpmn:sequenceFlow id="sf_fx22" name="urgent (phoned through)" sourceRef="g_urg" targetRef="g_asg_in" />
@@ -425,13 +423,6 @@
       <bpmn:incoming>sf_fx7</bpmn:incoming>
       <bpmn:outgoing>proc_infra_f14</bpmn:outgoing>
       <bpmn:outgoing>sf_fx8</bpmn:outgoing>
-    </bpmn:exclusiveGateway>
-    <bpmn:exclusiveGateway id="g_sm_in" name="">
-      <bpmn:incoming>proc_infra_f29</bpmn:incoming>
-      <bpmn:incoming>proc_infra_f37</bpmn:incoming>
-      <bpmn:incoming>proc_infra_f90</bpmn:incoming>
-      <bpmn:incoming>sf_fx19</bpmn:incoming>
-      <bpmn:outgoing>sf_fx20</bpmn:outgoing>
     </bpmn:exclusiveGateway>
     <bpmn:exclusiveGateway id="g_route">
       <bpmn:documentation>No document defines escalation criteria or time limits. Network/security tickets go straight to the network specialist in 65% of cases, data-centre tickets to the data-centre specialist in 40%.</bpmn:documentation>
@@ -671,7 +662,10 @@ DC in 40%. Quick 75% Tri(5, 15, 45), medium 20% Tri(20, 45,
       <bpmn:messageEventDefinition id="ice_cl1_ed" />
     </bpmn:intermediateCatchEvent>
     <bpmn:exclusiveGateway id="g_urg">
-      <bpmn:incoming>sf_fx20</bpmn:incoming>
+      <bpmn:incoming>proc_infra_f29</bpmn:incoming>
+      <bpmn:incoming>proc_infra_f90</bpmn:incoming>
+      <bpmn:incoming>sf_fx19</bpmn:incoming>
+      <bpmn:incoming>proc_infra_f37</bpmn:incoming>
       <bpmn:outgoing>sf_fx21</bpmn:outgoing>
       <bpmn:outgoing>sf_fx22</bpmn:outgoing>
     </bpmn:exclusiveGateway>
@@ -1428,12 +1422,6 @@ DC in 40%. Quick 75% Tri(5, 15, 45), medium 20% Tri(20, 45,
           <dc:Bounds x="1936" y="1974" width="48" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="g_sm_in_di" bpmnElement="g_sm_in" isMarkerVisible="true">
-        <dc:Bounds x="1430" y="1920" width="50" height="50" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="1400" y="1974" width="110" height="40" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="g_type_di" bpmnElement="g_type" isMarkerVisible="true">
         <dc:Bounds x="1375" y="2460" width="50" height="50" />
         <bpmndi:BPMNLabel>
@@ -1572,12 +1560,12 @@ DC in 40%. Quick 75% Tri(5, 15, 45), medium 20% Tri(20, 45,
         <di:waypoint x="2772" y="1555" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="sf_fx22_di" bpmnElement="sf_fx22">
-        <di:waypoint x="1540" y="1920" />
-        <di:waypoint x="1540" y="1895" />
-        <di:waypoint x="1705" y="1895" />
-        <di:waypoint x="1705" y="1920" />
+        <di:waypoint x="1552" y="1932" />
+        <di:waypoint x="1570" y="1910" />
+        <di:waypoint x="1670" y="1910" />
+        <di:waypoint x="1693" y="1933" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1569" y="1876" width="75" height="27" />
+          <dc:Bounds x="1582" y="1876" width="75" height="27" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="sf_fx33_di" bpmnElement="sf_fx33">
@@ -2039,35 +2027,31 @@ DC in 40%. Quick 75% Tri(5, 15, 45), medium 20% Tri(20, 45,
         <di:waypoint x="1870" y="1945" />
         <di:waypoint x="1935" y="1945" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="sf_fx20_di" bpmnElement="sf_fx20">
-        <di:waypoint x="1480" y="1945" />
-        <di:waypoint x="1515" y="1945" />
-      </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="sf_fx19_di" bpmnElement="sf_fx19">
         <di:waypoint x="1960" y="2460" />
-        <di:waypoint x="1960" y="2005" />
-        <di:waypoint x="1455" y="2005" />
-        <di:waypoint x="1455" y="1970" />
+        <di:waypoint x="1960" y="2110" />
+        <di:waypoint x="1540" y="2110" />
+        <di:waypoint x="1540" y="1970" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1972" y="2423" width="62" height="14" />
+          <dc:Bounds x="1972" y="2430" width="62" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="proc_infra_f90_di" bpmnElement="proc_infra_f90">
         <di:waypoint x="4240" y="2970" />
         <di:waypoint x="4240" y="2933" />
-        <di:waypoint x="1455" y="2933" />
-        <di:waypoint x="1455" y="1970" />
+        <di:waypoint x="1540" y="2933" />
+        <di:waypoint x="1540" y="1970" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="proc_infra_f37_di" bpmnElement="proc_infra_f37">
         <di:waypoint x="2520" y="1595" />
-        <di:waypoint x="2520" y="1612" />
-        <di:waypoint x="1455" y="1612" />
-        <di:waypoint x="1455" y="1920" />
+        <di:waypoint x="2520" y="1610" />
+        <di:waypoint x="1540" y="1610" />
+        <di:waypoint x="1540" y="1920" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="proc_infra_f29_di" bpmnElement="proc_infra_f29">
         <di:waypoint x="2502" y="2335" />
-        <di:waypoint x="1455" y="2335" />
-        <di:waypoint x="1455" y="1970" />
+        <di:waypoint x="1540" y="2335" />
+        <di:waypoint x="1540" y="1970" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="sf_fx8_di" bpmnElement="sf_fx8">
         <di:waypoint x="1425" y="2485" />
