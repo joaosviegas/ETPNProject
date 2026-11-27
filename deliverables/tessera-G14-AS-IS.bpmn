@@ -821,7 +821,7 @@ DC in 40%. Quick 75% Tri(5, 15, 45), medium 20% Tri(20, 45,
         <bpmn:incoming>Flow_1x1nr5u</bpmn:incoming>
         <bpmn:outgoing>Flow_0anmgic</bpmn:outgoing>
       </bpmn:userTask>
-      <bpmn:startEvent id="Event_10qllbg" name="Incident recurred 5 or more times and known solutions did not solve it">
+      <bpmn:startEvent id="Event_10qllbg" name="Incident recurred 5 or more times and known solutions did not solve it" isInterrupting="false">
         <bpmn:outgoing>Flow_1x1nr5u</bpmn:outgoing>
         <bpmn:conditionalEventDefinition id="ConditionalEventDefinition_14b3y55" camunda:variableName="Incident recurred 5 or more times and known solutions did not solve it." />
       </bpmn:startEvent>
@@ -842,7 +842,7 @@ DC in 40%. Quick 75% Tri(5, 15, 45), medium 20% Tri(20, 45,
         <bpmn:incoming>Flow_1y5xe2k</bpmn:incoming>
         <bpmn:outgoing>Flow_1564zkp</bpmn:outgoing>
       </bpmn:userTask>
-      <bpmn:startEvent id="Event_0mbzgca" name="First working day of the month">
+      <bpmn:startEvent id="Event_0mbzgca" name="First working day of the month" isInterrupting="false">
         <bpmn:outgoing>Flow_1y5xe2k</bpmn:outgoing>
         <bpmn:timerEventDefinition id="TimerEventDefinition_0e8pole">
           <bpmn:timeCycle xsi:type="bpmn:tFormalExpression">R/P1M</bpmn:timeCycle>
@@ -2446,6 +2446,10 @@ DC in 40%. Quick 75% Tri(5, 15, 45), medium 20% Tri(20, 45,
         <dc:Bounds x="4660" y="1630" width="140" height="40" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ann_report_di" bpmnElement="ann_report">
+        <dc:Bounds x="4830" y="1990" width="329.99419279907085" height="79.99419279907085" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="m9_di" bpmnElement="m9">
         <di:waypoint x="2940" y="3340" />
         <di:waypoint x="2940" y="1698" />
@@ -2565,10 +2569,6 @@ DC in 40%. Quick 75% Tri(5, 15, 45), medium 20% Tri(20, 45,
           <dc:Bounds x="3709" y="3208" width="81" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNShape id="ann_report_di" bpmnElement="ann_report">
-        <dc:Bounds x="4830" y="1990" width="329.99419279907085" height="79.99419279907085" />
-        <bpmndi:BPMNLabel />
-      </bpmndi:BPMNShape>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>
 </bpmn:definitions>
