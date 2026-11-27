@@ -951,10 +951,23 @@ DC in 40%. Quick 75% Tri(5, 15, 45), medium 20% Tri(20, 45,
     <bpmn:sequenceFlow id="Flow_1mfhpha" sourceRef="Activity_0a1r8bt" targetRef="Activity_0d85ptm" />
   </bpmn:process>
   <bpmn:process id="Process_1b6s9je" isExecutable="false">
-    <bpmn:laneSet id="LaneSet_0lt4wim" />
-    <bpmn:endEvent id="Event_0hgos93" name="Indicators reviewed">
-      <bpmn:incoming>Flow_0mcholm</bpmn:incoming>
-    </bpmn:endEvent>
+    <bpmn:laneSet id="LaneSet_0lt4wim">
+      <bpmn:lane id="Lane_0pfjhl3" name="Service Manager">
+        <bpmn:flowNodeRef>Event_0hgos93</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Event_1ocecta</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_1aczk4a</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_0act2vb</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:userTask id="Activity_0act2vb" name="Review Indicators at Quality Meeting">
+      <bpmn:incoming>Flow_1q3v5qh</bpmn:incoming>
+      <bpmn:outgoing>Flow_0mcholm</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Activity_1aczk4a" name="Compile Monthly Client Reports">
+      <bpmn:incoming>Flow_1owy1mm</bpmn:incoming>
+      <bpmn:outgoing>Flow_1q3v5qh</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:sequenceFlow id="Flow_1q3v5qh" sourceRef="Activity_1aczk4a" targetRef="Activity_0act2vb" />
     <bpmn:startEvent id="Event_1ocecta" name="First working day of the month">
       <bpmn:outgoing>Flow_1owy1mm</bpmn:outgoing>
       <bpmn:timerEventDefinition id="TimerEventDefinition_0n7k85r">
@@ -962,16 +975,10 @@ DC in 40%. Quick 75% Tri(5, 15, 45), medium 20% Tri(20, 45,
       </bpmn:timerEventDefinition>
     </bpmn:startEvent>
     <bpmn:sequenceFlow id="Flow_1owy1mm" sourceRef="Event_1ocecta" targetRef="Activity_1aczk4a" />
-    <bpmn:sequenceFlow id="Flow_1q3v5qh" sourceRef="Activity_1aczk4a" targetRef="Activity_0act2vb" />
+    <bpmn:endEvent id="Event_0hgos93" name="Indicators reviewed">
+      <bpmn:incoming>Flow_0mcholm</bpmn:incoming>
+    </bpmn:endEvent>
     <bpmn:sequenceFlow id="Flow_0mcholm" sourceRef="Activity_0act2vb" targetRef="Event_0hgos93" />
-    <bpmn:userTask id="Activity_1aczk4a" name="Compile Monthly Client Reports">
-      <bpmn:incoming>Flow_1owy1mm</bpmn:incoming>
-      <bpmn:outgoing>Flow_1q3v5qh</bpmn:outgoing>
-    </bpmn:userTask>
-    <bpmn:userTask id="Activity_0act2vb" name="Review Indicators at Quality Meeting">
-      <bpmn:incoming>Flow_1q3v5qh</bpmn:incoming>
-      <bpmn:outgoing>Flow_0mcholm</bpmn:outgoing>
-    </bpmn:userTask>
   </bpmn:process>
   <bpmndi:BPMNDiagram id="diagram_tessera">
     <bpmndi:BPMNPlane id="plane_tessera" bpmnElement="collab_tessera">
@@ -2389,7 +2396,11 @@ DC in 40%. Quick 75% Tri(5, 15, 45), medium 20% Tri(20, 45,
         <di:waypoint x="630" y="300" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNShape id="Participant_1e5ppn6_di" bpmnElement="Participant_1e5ppn6" isHorizontal="true">
-        <dc:Bounds x="1040" y="180" width="570" height="250" />
+        <dc:Bounds x="1020" y="180" width="590" height="250" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_0pfjhl3_di" bpmnElement="Lane_0pfjhl3" isHorizontal="true">
+        <dc:Bounds x="1050" y="180" width="560" height="250" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="BPMNShape_1uf19ok" bpmnElement="Event_0hgos93">
