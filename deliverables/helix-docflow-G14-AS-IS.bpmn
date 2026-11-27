@@ -22,10 +22,6 @@
     <bpmn:messageFlow id="mf_fx27" name="time-pool report" sourceRef="tr_send" targetRef="p_client" />
     <bpmn:messageFlow id="Flow_02gww7w" name="vendor response" sourceRef="Participant_1ylb2ij" targetRef="ica_vendor" />
     <bpmn:messageFlow id="Flow_147sdqi" name="vendor case" sourceRef="ta_vendor" targetRef="Participant_1ylb2ij" />
-    <bpmn:textAnnotation id="ann_apps">
-      <bpmn:text>Monthly report with a five-day review window. In 2025 the SLA indicator had no value (link to a tool report).</bpmn:text>
-    </bpmn:textAnnotation>
-    <bpmn:association id="ann_apps_assoc" sourceRef="ta_triage" targetRef="ann_apps" />
   </bpmn:collaboration>
   <bpmn:process id="proc_apps" name="Helix Consulting, DocFlow Customer Care: Applications Service Process (AS-IS, as described in the case)" isExecutable="false">
     <bpmn:documentation>Modelled from the section "The Applications Service Process" and Exhibits 4 and 8 of case BPM-2026-02. The SLA clock starts at registration and stops while waiting for the client or third parties. Service tiers Basic, Basic Plus, Silver and Bronze (Exhibit 4).</bpmn:documentation>
@@ -40,9 +36,6 @@
       <bpmn:lane id="la_bc" name="Business consultants (triage, operational managers)">
         <bpmn:flowNodeRef>sa_email</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>ga_in</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>ga_form</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>ica_reply</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>ga_pool</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>sa_phone_bh</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>ga_reg_in</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>ea_rej</bpmn:flowNodeRef>
@@ -53,14 +46,14 @@
         <bpmn:flowNodeRef>eva_appr</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>esp_tpr</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>ta_register</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>ta_triage</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>ta_missing</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>ta_approval</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Gateway_1coigpj</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>ga_pool2</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>ta_debit</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>ga_close_in</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Gateway_0px5l3v</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ga_pool</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_1yb89tc</bpmn:flowNodeRef>
       </bpmn:lane>
       <bpmn:lane id="la_eng" name="Engineers (App L2)">
         <bpmn:flowNodeRef>ga_2d</bpmn:flowNodeRef>
@@ -132,12 +125,6 @@
     <bpmn:sequenceFlow id="proc_apps_f13" sourceRef="ta_estimate" targetRef="ga_2d" />
     <bpmn:sequenceFlow id="proc_apps_f12" name="fixed-fee contract" sourceRef="ga_pool" targetRef="ga_work_in" />
     <bpmn:sequenceFlow id="proc_apps_f11" name="Time-pool contract" sourceRef="ga_pool" targetRef="ta_estimate" />
-    <bpmn:sequenceFlow id="proc_apps_f8" sourceRef="ta_missing" targetRef="ica_reply" />
-    <bpmn:sequenceFlow id="proc_apps_f10" name="Standard form complete" sourceRef="ga_form" targetRef="ga_pool" />
-    <bpmn:sequenceFlow id="proc_apps_f7" name="Standard form incomplete" sourceRef="ga_form" targetRef="ta_missing" />
-    <bpmn:sequenceFlow id="proc_apps_f6" sourceRef="ta_triage" targetRef="ga_form" />
-    <bpmn:sequenceFlow id="proc_apps_f5" sourceRef="ga_in" targetRef="ta_triage" />
-    <bpmn:sequenceFlow id="proc_apps_f9" sourceRef="ica_reply" targetRef="ga_in" />
     <bpmn:sequenceFlow id="proc_apps_f4" sourceRef="ta_register" targetRef="ga_in" />
     <bpmn:sequenceFlow id="proc_apps_f2" sourceRef="ta_create" targetRef="ga_in" />
     <bpmn:sequenceFlow id="sf_fx1" sourceRef="sa_email" targetRef="ga_reg_in" />
@@ -179,8 +166,8 @@
       <bpmn:incoming>proc_apps_f35</bpmn:incoming>
       <bpmn:outgoing>proc_apps_f36</bpmn:outgoing>
     </bpmn:userTask>
-    <bpmn:userTask id="ta_deploy" name="Deploy Hotfix">
-      <bpmn:documentation>Full managed only. Tri(10, 15, 40) min.</bpmn:documentation>
+    <bpmn:userTask id="ta_deploy" name="Implement Fix or Change">
+      <bpmn:documentation>Full managed only. Tri(10, 15, 40) min. Also implements approved changes and other full managed fixes and service requests.</bpmn:documentation>
       <bpmn:incoming>sf_fx19</bpmn:incoming>
       <bpmn:outgoing>proc_apps_f34</bpmn:outgoing>
     </bpmn:userTask>
@@ -314,27 +301,9 @@
       <bpmn:outgoing>proc_apps_f14</bpmn:outgoing>
       <bpmn:outgoing>proc_apps_f15</bpmn:outgoing>
     </bpmn:exclusiveGateway>
-    <bpmn:exclusiveGateway id="ga_pool">
-      <bpmn:incoming>proc_apps_f10</bpmn:incoming>
-      <bpmn:outgoing>proc_apps_f11</bpmn:outgoing>
-      <bpmn:outgoing>proc_apps_f12</bpmn:outgoing>
-    </bpmn:exclusiveGateway>
-    <bpmn:intermediateCatchEvent id="ica_reply" name="Customer Responds">
-      <bpmn:documentation>SLA clock stopped while waiting for the client. U(0.5, 5) days.</bpmn:documentation>
-      <bpmn:incoming>proc_apps_f8</bpmn:incoming>
-      <bpmn:outgoing>proc_apps_f9</bpmn:outgoing>
-      <bpmn:messageEventDefinition id="ica_reply_def" />
-    </bpmn:intermediateCatchEvent>
-    <bpmn:exclusiveGateway id="ga_form">
-      <bpmn:documentation>Steps to reproduce, context, inputs, outputs, error messages. 30% incomplete.</bpmn:documentation>
-      <bpmn:incoming>proc_apps_f6</bpmn:incoming>
-      <bpmn:outgoing>proc_apps_f7</bpmn:outgoing>
-      <bpmn:outgoing>proc_apps_f10</bpmn:outgoing>
-    </bpmn:exclusiveGateway>
     <bpmn:exclusiveGateway id="ga_in" name="">
       <bpmn:incoming>proc_apps_f2</bpmn:incoming>
       <bpmn:incoming>proc_apps_f4</bpmn:incoming>
-      <bpmn:incoming>proc_apps_f9</bpmn:incoming>
       <bpmn:outgoing>proc_apps_f5</bpmn:outgoing>
     </bpmn:exclusiveGateway>
     <bpmn:startEvent id="sa_email" name="Request received by e-mail">
@@ -355,15 +324,6 @@
       <bpmn:documentation>E-mails are accepted and registered by the team.</bpmn:documentation>
       <bpmn:incoming>sf_fx3</bpmn:incoming>
       <bpmn:outgoing>proc_apps_f4</bpmn:outgoing>
-    </bpmn:userTask>
-    <bpmn:userTask id="ta_triage" name="Triage Issue">
-      <bpmn:documentation>Business consultant: issue type (incident Sev, service request or technical question, problem, change from the catalogue). Tri(5, 10, 20) min.</bpmn:documentation>
-      <bpmn:incoming>proc_apps_f5</bpmn:incoming>
-      <bpmn:outgoing>proc_apps_f6</bpmn:outgoing>
-    </bpmn:userTask>
-    <bpmn:userTask id="ta_missing" name="Request Missing Information">
-      <bpmn:incoming>proc_apps_f7</bpmn:incoming>
-      <bpmn:outgoing>proc_apps_f8</bpmn:outgoing>
     </bpmn:userTask>
     <bpmn:userTask id="ta_approval" name="Request Approval of Estimate">
       <bpmn:incoming>proc_apps_f14</bpmn:incoming>
@@ -420,6 +380,56 @@
       <bpmn:incoming>proc_apps_f26</bpmn:incoming>
       <bpmn:outgoing>sf_fx11</bpmn:outgoing>
     </bpmn:userTask>
+    <bpmn:exclusiveGateway id="ga_pool">
+      <bpmn:incoming>Flow_1kth3u2</bpmn:incoming>
+      <bpmn:outgoing>proc_apps_f11</bpmn:outgoing>
+      <bpmn:outgoing>proc_apps_f12</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sequenceFlow id="proc_apps_f5" sourceRef="ga_in" targetRef="Activity_1yb89tc" />
+    <bpmn:subProcess id="Activity_1yb89tc" name="Triage and Complete Request">
+      <bpmn:incoming>proc_apps_f5</bpmn:incoming>
+      <bpmn:outgoing>Flow_1kth3u2</bpmn:outgoing>
+      <bpmn:userTask id="ta_triage" name="Triage Issue">
+        <bpmn:documentation>Business consultant: issue type (incident Sev, service request or technical question, problem, change from the catalogue). Tri(5, 10, 20) min.</bpmn:documentation>
+        <bpmn:incoming>Flow_13b29vc</bpmn:incoming>
+        <bpmn:outgoing>proc_apps_f6</bpmn:outgoing>
+      </bpmn:userTask>
+      <bpmn:exclusiveGateway id="ga_form">
+        <bpmn:documentation>Steps to reproduce, context, inputs, outputs, error messages. 30% incomplete.</bpmn:documentation>
+        <bpmn:incoming>proc_apps_f6</bpmn:incoming>
+        <bpmn:outgoing>proc_apps_f7</bpmn:outgoing>
+        <bpmn:outgoing>Flow_0t30lj8</bpmn:outgoing>
+      </bpmn:exclusiveGateway>
+      <bpmn:userTask id="ta_missing" name="Request Missing Information">
+        <bpmn:incoming>proc_apps_f7</bpmn:incoming>
+        <bpmn:outgoing>proc_apps_f8</bpmn:outgoing>
+      </bpmn:userTask>
+      <bpmn:intermediateCatchEvent id="ica_reply" name="Customer Responds">
+        <bpmn:documentation>SLA clock stopped while waiting for the client. U(0.5, 5) days.</bpmn:documentation>
+        <bpmn:incoming>proc_apps_f8</bpmn:incoming>
+        <bpmn:outgoing>Flow_12gbjuk</bpmn:outgoing>
+        <bpmn:messageEventDefinition id="ica_reply_def" />
+      </bpmn:intermediateCatchEvent>
+      <bpmn:sequenceFlow id="proc_apps_f6" sourceRef="ta_triage" targetRef="ga_form" />
+      <bpmn:sequenceFlow id="proc_apps_f7" name="Standard form incomplete" sourceRef="ga_form" targetRef="ta_missing" />
+      <bpmn:sequenceFlow id="proc_apps_f8" sourceRef="ta_missing" targetRef="ica_reply" />
+      <bpmn:startEvent id="Event_0oqsev8">
+        <bpmn:outgoing>Flow_10mqwxl</bpmn:outgoing>
+      </bpmn:startEvent>
+      <bpmn:sequenceFlow id="Flow_10mqwxl" sourceRef="Event_0oqsev8" targetRef="Gateway_16zhqd4" />
+      <bpmn:sequenceFlow id="Flow_12gbjuk" sourceRef="ica_reply" targetRef="Gateway_16zhqd4" />
+      <bpmn:endEvent id="Event_1du9z6o">
+        <bpmn:incoming>Flow_0t30lj8</bpmn:incoming>
+      </bpmn:endEvent>
+      <bpmn:sequenceFlow id="Flow_0t30lj8" name="Standard form complete" sourceRef="ga_form" targetRef="Event_1du9z6o" />
+      <bpmn:exclusiveGateway id="Gateway_16zhqd4">
+        <bpmn:incoming>Flow_12gbjuk</bpmn:incoming>
+        <bpmn:incoming>Flow_10mqwxl</bpmn:incoming>
+        <bpmn:outgoing>Flow_13b29vc</bpmn:outgoing>
+      </bpmn:exclusiveGateway>
+      <bpmn:sequenceFlow id="Flow_13b29vc" sourceRef="Gateway_16zhqd4" targetRef="ta_triage" />
+    </bpmn:subProcess>
+    <bpmn:sequenceFlow id="Flow_1kth3u2" sourceRef="Activity_1yb89tc" targetRef="ga_pool" />
   </bpmn:process>
   <bpmndi:BPMNDiagram id="diagram_tessera">
     <bpmndi:BPMNPlane id="plane_tessera" bpmnElement="collab_tessera">
@@ -458,24 +468,6 @@
         <dc:Bounds x="815" y="355" width="50" height="50" />
         <bpmndi:BPMNLabel>
           <dc:Bounds x="785" y="409" width="110" height="40" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="ga_form_di" bpmnElement="ga_form" isMarkerVisible="true">
-        <dc:Bounds x="1095" y="355" width="50" height="50" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="1065" y="409" width="110" height="40" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="ica_reply_di" bpmnElement="ica_reply">
-        <dc:Bounds x="1522" y="482" width="36" height="36" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="1515" y="522" width="51" height="27" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="ga_pool_di" bpmnElement="ga_pool" isMarkerVisible="true">
-        <dc:Bounds x="1375" y="355" width="50" height="50" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="1345" y="409" width="110" height="40" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="ga_2d_di" bpmnElement="ga_2d" isMarkerVisible="true">
@@ -632,12 +624,6 @@
       <bpmndi:BPMNShape id="Activity_0n03btq_di" bpmnElement="ta_register">
         <dc:Bounds x="650" y="340" width="100" height="80" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Activity_1r4f54o_di" bpmnElement="ta_triage">
-        <dc:Bounds x="930" y="340" width="100" height="80" />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Activity_1x8sdgm_di" bpmnElement="ta_missing">
-        <dc:Bounds x="1210" y="460" width="100" height="80" />
-      </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Activity_0xkr0by_di" bpmnElement="ta_approval">
         <dc:Bounds x="1770" y="410" width="100" height="80" />
       </bpmndi:BPMNShape>
@@ -673,6 +659,12 @@
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Activity_000fetz_di" bpmnElement="ta_prod">
         <dc:Bounds x="2370" y="1240" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ga_pool_di" bpmnElement="ga_pool" isMarkerVisible="true">
+        <dc:Bounds x="1585" y="355" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1345" y="409" width="110" height="40" />
+        </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="esp_tpr_di" bpmnElement="esp_tpr" isExpanded="true" bioc:stroke="#0d4372" bioc:fill="#bbdefb" color:background-color="#bbdefb" color:border-color="#0d4372">
         <dc:Bounds x="2450" y="330" width="430" height="134" />
@@ -710,6 +702,75 @@
         <di:waypoint x="2748" y="397" />
         <di:waypoint x="2812" y="397" />
       </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Activity_1yb89tc_di" bpmnElement="Activity_1yb89tc" isExpanded="true" bioc:stroke="#0d4372" bioc:fill="#bbdefb" color:background-color="#bbdefb" color:border-color="#0d4372">
+        <dc:Bounds x="790" y="430" width="620" height="245" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_0oqsev8_di" bpmnElement="Event_0oqsev8">
+        <dc:Bounds x="822" y="537" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1r4f54o_di" bpmnElement="ta_triage">
+        <dc:Bounds x="920" y="460" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ica_reply_di" bpmnElement="ica_reply">
+        <dc:Bounds x="1312" y="602" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1357.5" y="606" width="51" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ga_form_di" bpmnElement="ga_form" isMarkerVisible="true">
+        <dc:Bounds x="1075" y="475" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1065" y="409" width="110" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_1du9z6o_di" bpmnElement="Event_1du9z6o">
+        <dc:Bounds x="1262" y="482" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1x8sdgm_di" bpmnElement="ta_missing">
+        <dc:Bounds x="1140" y="530" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_16zhqd4_di" bpmnElement="Gateway_16zhqd4" isMarkerVisible="true">
+        <dc:Bounds x="945" y="605" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="proc_apps_f6_di" bpmnElement="proc_apps_f6">
+        <di:waypoint x="1020" y="500" />
+        <di:waypoint x="1075" y="500" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="proc_apps_f7_di" bpmnElement="proc_apps_f7">
+        <di:waypoint x="1100" y="525" />
+        <di:waypoint x="1100" y="570" />
+        <di:waypoint x="1140" y="570" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1065" y="576" width="70" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="proc_apps_f8_di" bpmnElement="proc_apps_f8">
+        <di:waypoint x="1240" y="570" />
+        <di:waypoint x="1276" y="570" />
+        <di:waypoint x="1276" y="620" />
+        <di:waypoint x="1312" y="620" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_10mqwxl_di" bpmnElement="Flow_10mqwxl">
+        <di:waypoint x="840" y="573" />
+        <di:waypoint x="840" y="630" />
+        <di:waypoint x="945" y="630" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_12gbjuk_di" bpmnElement="Flow_12gbjuk">
+        <di:waypoint x="1315" y="630" />
+        <di:waypoint x="995" y="630" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0t30lj8_di" bpmnElement="Flow_0t30lj8">
+        <di:waypoint x="1125" y="500" />
+        <di:waypoint x="1262" y="500" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1115" y="470" width="70" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_13b29vc_di" bpmnElement="Flow_13b29vc">
+        <di:waypoint x="970" y="605" />
+        <di:waypoint x="970" y="540" />
+      </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="proc_apps_f1_di" bpmnElement="proc_apps_f1">
         <di:waypoint x="298" y="230" />
         <di:waypoint x="370" y="230" />
@@ -724,53 +785,23 @@
         <di:waypoint x="815" y="380" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="proc_apps_f5_di" bpmnElement="proc_apps_f5">
-        <di:waypoint x="865" y="380" />
-        <di:waypoint x="930" y="380" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="proc_apps_f6_di" bpmnElement="proc_apps_f6">
-        <di:waypoint x="1030" y="380" />
-        <di:waypoint x="1095" y="380" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="proc_apps_f7_di" bpmnElement="proc_apps_f7">
-        <di:waypoint x="1120" y="405" />
-        <di:waypoint x="1120" y="500" />
-        <di:waypoint x="1210" y="500" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="1125" y="506" width="70" height="27" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="proc_apps_f8_di" bpmnElement="proc_apps_f8">
-        <di:waypoint x="1310" y="500" />
-        <di:waypoint x="1522" y="500" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="proc_apps_f9_di" bpmnElement="proc_apps_f9">
-        <di:waypoint x="1540" y="482" />
-        <di:waypoint x="1540" y="440" />
-        <di:waypoint x="840" y="440" />
         <di:waypoint x="840" y="405" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="proc_apps_f10_di" bpmnElement="proc_apps_f10">
-        <di:waypoint x="1145" y="380" />
-        <di:waypoint x="1375" y="380" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="1291" y="346" width="70" height="27" />
-        </bpmndi:BPMNLabel>
+        <di:waypoint x="840" y="425" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="proc_apps_f11_di" bpmnElement="proc_apps_f11">
-        <di:waypoint x="1400" y="405" />
-        <di:waypoint x="1400" y="890" />
-        <di:waypoint x="1490" y="890" />
+        <di:waypoint x="1585" y="380" />
+        <di:waypoint x="1540" y="380" />
+        <di:waypoint x="1540" y="850" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1405" y="414" width="49" height="27" />
+          <dc:Bounds x="1545" y="388" width="49" height="27" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="proc_apps_f12_di" bpmnElement="proc_apps_f12">
-        <di:waypoint x="1425" y="380" />
-        <di:waypoint x="1610" y="380" />
+        <di:waypoint x="1610" y="405" />
         <di:waypoint x="1610" y="770" />
         <di:waypoint x="2355" y="770" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1427" y="353" width="85" height="14" />
+          <dc:Bounds x="1587" y="487" width="85" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="proc_apps_f13_di" bpmnElement="proc_apps_f13">
@@ -1024,14 +1055,17 @@
         <di:waypoint x="4480" y="355" />
         <di:waypoint x="4480" y="248" />
       </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1kth3u2_di" bpmnElement="Flow_1kth3u2">
+        <di:waypoint x="1410" y="552" />
+        <di:waypoint x="1488" y="552" />
+        <di:waypoint x="1488" y="320" />
+        <di:waypoint x="1610" y="320" />
+        <di:waypoint x="1610" y="355" />
+      </bpmndi:BPMNEdge>
       <bpmndi:BPMNShape id="Participant_1uqo9mj_di" bpmnElement="Participant_1ylb2ij" isHorizontal="true">
         <dc:Bounds x="2650" y="1380" width="600" height="60" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNEdge id="ann_apps_assoc_di" bpmnElement="ann_apps_assoc">
-        <di:waypoint x="987" y="340" />
-        <di:waypoint x="1001" y="268" />
-      </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="m21_di" bpmnElement="m21">
         <di:waypoint x="280" y="110" />
         <di:waypoint x="280" y="212" />
@@ -1054,17 +1088,17 @@
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="m24_di" bpmnElement="m24">
-        <di:waypoint x="1240" y="460" />
-        <di:waypoint x="1240" y="110" />
+        <di:waypoint x="1190" y="530" />
+        <di:waypoint x="1190" y="110" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1224" y="275" width="62" height="14" />
+          <dc:Bounds x="1174" y="309" width="62" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="m25_di" bpmnElement="m25">
-        <di:waypoint x="1540" y="110" />
-        <di:waypoint x="1540" y="482" />
+        <di:waypoint x="1330" y="110" />
+        <di:waypoint x="1330" y="602" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1543" y="286" width="25" height="14" />
+          <dc:Bounds x="1333" y="345" width="25" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="m26_di" bpmnElement="m26">
@@ -1151,10 +1185,6 @@
           <dc:Bounds x="2785" y="1272" width="60" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNShape id="ann_apps_di" bpmnElement="ann_apps">
-        <dc:Bounds x="860" y="188" width="330" height="80" />
-        <bpmndi:BPMNLabel />
-      </bpmndi:BPMNShape>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>
 </bpmn:definitions>
