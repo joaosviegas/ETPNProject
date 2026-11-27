@@ -70,8 +70,8 @@ Modelling assumptions: Verify Service and Resolve Ticket are done by the enginee
         <bpmn:flowNodeRef>g_l1_in</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>se_phone</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>se_email</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>t_hold_l1</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Activity_0acbp8o</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>t_hold_l1</bpmn:flowNodeRef>
       </bpmn:lane>
       <bpmn:lane id="l_am" name="Account management">
         <bpmn:flowNodeRef>ee_oos</bpmn:flowNodeRef>
@@ -557,10 +557,6 @@ DC in 40%. Quick 75% Tri(5, 15, 45), medium 20% Tri(20, 45,
       <bpmn:incoming>proc_infra_f53</bpmn:incoming>
       <bpmn:outgoing>proc_infra_f54</bpmn:outgoing>
     </bpmn:userTask>
-    <bpmn:sendTask id="t_hold_l1" name="Put On Hold (L1)">
-      <bpmn:incoming>sf_fx12</bpmn:incoming>
-      <bpmn:outgoing>sf_fx13</bpmn:outgoing>
-    </bpmn:sendTask>
     <bpmn:sendTask id="t_hold_l3" name="Put On Hold (L3)">
       <bpmn:documentation>Waiting for the client.</bpmn:documentation>
       <bpmn:incoming>proc_infra_f56</bpmn:incoming>
@@ -968,6 +964,10 @@ DC in 40%. Quick 75% Tri(5, 15, 45), medium 20% Tri(20, 45,
     <bpmn:sequenceFlow id="proc_infra_f8" sourceRef="se_email" targetRef="g_l1_in" />
     <bpmn:sequenceFlow id="proc_infra_f6" sourceRef="t_close_alarm" targetRef="ee_alarm" />
     <bpmn:sequenceFlow id="proc_infra_f5" name="alarm cleared by itself" sourceRef="g_alarm" targetRef="t_close_alarm" />
+    <bpmn:userTask id="t_hold_l1" name="Put On Hold (L1)">
+      <bpmn:incoming>sf_fx12</bpmn:incoming>
+      <bpmn:outgoing>sf_fx13</bpmn:outgoing>
+    </bpmn:userTask>
   </bpmn:process>
   <bpmndi:BPMNDiagram id="diagram_tessera">
     <bpmndi:BPMNPlane id="plane_tessera" bpmnElement="collab_tessera">
@@ -1352,10 +1352,6 @@ DC in 40%. Quick 75% Tri(5, 15, 45), medium 20% Tri(20, 45,
         <dc:Bounds x="2750" y="535" width="100" height="80" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Activity_0qnnmub_di" bpmnElement="t_hold_l1">
-        <dc:Bounds x="2050" y="2605" width="100" height="80" />
-        <bpmndi:BPMNLabel />
-      </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Activity_1yz9a5l_di" bpmnElement="t_hold_l3">
         <dc:Bounds x="3050" y="775" width="100" height="80" />
         <bpmndi:BPMNLabel />
@@ -1415,6 +1411,9 @@ DC in 40%. Quick 75% Tri(5, 15, 45), medium 20% Tri(20, 45,
       <bpmndi:BPMNShape id="Activity_18zsqtg_di" bpmnElement="t_close_alarm">
         <dc:Bounds x="1090" y="2875" width="100" height="80" />
         <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0b01qg2_di" bpmnElement="t_hold_l1">
+        <dc:Bounds x="2050" y="2605" width="100" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Activity_04gyhub_di" bpmnElement="Activity_04gyhub" isExpanded="true" bioc:stroke="#0d4372" bioc:fill="#bbdefb" color:background-color="#bbdefb" color:border-color="#0d4372">
         <dc:Bounds x="3240" y="1750" width="515" height="140" />
