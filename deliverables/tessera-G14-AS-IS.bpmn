@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bioc="http://bpmn.io/schema/bpmn/biocolor/1.0" xmlns:color="http://www.omg.org/spec/BPMN/non-normative/color/1.0" id="defs_tessera_case" targetNamespace="http://tessera.example/bpm" exporter="Camunda Modeler" exporterVersion="5.39.0">
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bioc="http://bpmn.io/schema/bpmn/biocolor/1.0" xmlns:color="http://www.omg.org/spec/BPMN/non-normative/color/1.0" xmlns:camunda="http://camunda.org/schema/1.0/bpmn" id="defs_tessera_case" targetNamespace="http://tessera.example/bpm" exporter="Camunda Modeler" exporterVersion="5.39.0">
   <bpmn:collaboration id="collab_tessera">
     <bpmn:documentation>AS-IS processes as described in case BPM-2026-02 (Scaling the Service Desk at Tessera Managed Services A): BPMN-1, the documented process.</bpmn:documentation>
     <bpmn:participant id="p_infra" name="Tessera Managed Services: Infrastructure Service Process (AS-IS, as described in the case)" processRef="proc_infra" />
@@ -21,7 +21,7 @@
     <bpmn:messageFlow id="m11" name="reply" sourceRef="p_client" targetRef="ice_cl3" />
     <bpmn:messageFlow id="m12" name="quote" sourceRef="t_quote" targetRef="p_client" />
     <bpmn:messageFlow id="m13" name="acceptance" sourceRef="p_client" targetRef="ice_q_acc" />
-    <bpmn:messageFlow id="m14" sourceRef="p_client" targetRef="ice_q_rej" />
+    <bpmn:messageFlow id="m14" name="rejection" sourceRef="p_client" targetRef="ice_q_rej" />
     <bpmn:messageFlow id="m15" name="survey answer" sourceRef="p_client" targetRef="ice_survey" />
     <bpmn:messageFlow id="mf_fx17" name="information request" sourceRef="t_hold_l1" targetRef="p_client" />
     <bpmn:messageFlow id="mf_fx18" name="reply" sourceRef="p_client" targetRef="ice_cl1" />
@@ -34,7 +34,6 @@
     <bpmn:textAnnotation id="TextAnnotation_0lmdg17">
       <bpmn:text>Repeat until service is verified</bpmn:text>
     </bpmn:textAnnotation>
-    <bpmn:textAnnotation id="TextAnnotation_0odk6fj" />
     <bpmn:textAnnotation id="ann_report">
       <bpmn:text>Monthly, outside the ticket's life cycle: the service manager compiles a report for every client with a formal contract, and the indicators are reviewed at the quality meeting (red &lt;= 85%, green &gt; 90%).</bpmn:text>
     </bpmn:textAnnotation>
@@ -42,10 +41,11 @@
     <bpmn:association id="ann_sla_assoc" sourceRef="t_assign" targetRef="ann_sla" />
     <bpmn:association id="Association_13ycgah" associationDirection="None" sourceRef="Activity_04gyhub" targetRef="TextAnnotation_0ffbl4k" />
     <bpmn:association id="Association_1heqfgz" associationDirection="None" sourceRef="Activity_0ku2bu2" targetRef="TextAnnotation_0lmdg17" />
-    <bpmn:association id="Association_157jgkm" associationDirection="None" sourceRef="Activity_0ku2bu2" targetRef="TextAnnotation_0odk6fj" />
   </bpmn:collaboration>
   <bpmn:process id="proc_infra" name="Tessera Managed Services: Infrastructure Service Process (AS-IS, as described in the case)" isExecutable="false">
-    <bpmn:documentation>Modelled from the sections "The Infrastructure Service Process" and Exhibits 3 and 8 of case BPM-2026-02 (Scaling the Service Desk at Tessera Managed Services A). Activity names follow Exhibit 8. Business hours: weekdays 9:00-13:00 and 14:00-18:00. Modelling assumptions: Verify Service and Resolve Ticket are done by the engineer who did the work (L1, L2 or L3) and are drawn in the L2 lane; vendor cases are drawn at L3 only; out-of-scope requests are detected when the service manager dispatches.</bpmn:documentation>
+    <bpmn:documentation>Modelled from the section "The Infrastructure Service Process" and Exhibits 3 and 7 of case BPM-2026-02 (Scaling the Service Desk at Tessera Managed Services A). The Exhibit 8 documented-process log is used for validation. Activity names are based on Exhibit 7, with the level or context in brackets to tell repeated activities apart; steps that Exhibit 7 does not list are named by the modellers. Business hours: weekdays 9:00-13:00 and 14:00-18:00.
+
+Modelling assumptions: Verify Service and Resolve Ticket are done by the engineer who did the work and are drawn in that engineer's lane (L1, L2, L3 or On-call); changes are drawn, verified and resolved in the L2 lane; vendor cases are drawn at L2 and L3; out-of-scope requests are detected when the service manager dispatches.</bpmn:documentation>
     <bpmn:laneSet id="proc_infra_lanes">
       <bpmn:lane id="l_sys" name="ITSM platform">
         <bpmn:flowNodeRef>Gateway_02teyx8</bpmn:flowNodeRef>
@@ -647,7 +647,7 @@ DC in 40%. Quick 75% Tri(5, 15, 45), medium 20% Tri(20, 45,
       <bpmn:outgoing>proc_infra_f6</bpmn:outgoing>
     </bpmn:serviceTask>
     <bpmn:subProcess id="Activity_04gyhub" name="Handle On-call Intervention">
-      <bpmn:documentation>Repeats until service is verified.</bpmn:documentation>
+      <bpmn:documentation>Repeats until service is verified. Exhibit 7: 4% not verified, rework at 50% of the original duration. Assumption: the same engineer repeats the loop, and the 50% applies to the on-call work time, not the response time.</bpmn:documentation>
       <bpmn:incoming>Flow_1l3j5vg</bpmn:incoming>
       <bpmn:outgoing>Flow_1fcyrvk</bpmn:outgoing>
       <bpmn:standardLoopCharacteristics />
@@ -671,7 +671,7 @@ DC in 40%. Quick 75% Tri(5, 15, 45), medium 20% Tri(20, 45,
       <bpmn:sequenceFlow id="Flow_0p6y5s4" sourceRef="Activity_06hequs" targetRef="Event_169tf5v" />
     </bpmn:subProcess>
     <bpmn:subProcess id="Activity_0ku2bu2" name="Carry Out Change">
-      <bpmn:documentation>Repeats until service is verified.</bpmn:documentation>
+      <bpmn:documentation>Repeats until service is verified. Exhibit 7: 4% not verified, rework at 50% of the original duration. Assumption: the same engineer repeats the loop, and the 50% applies to Implement Change.</bpmn:documentation>
       <bpmn:incoming>Flow_0tuzfjx</bpmn:incoming>
       <bpmn:outgoing>Flow_15j3c2r</bpmn:outgoing>
       <bpmn:standardLoopCharacteristics />
@@ -939,11 +939,9 @@ DC in 40%. Quick 75% Tri(5, 15, 45), medium 20% Tri(20, 45,
       <bpmn:incoming>Flow_1mfhpha</bpmn:incoming>
       <bpmn:outgoing>Flow_1rtht6z</bpmn:outgoing>
     </bpmn:userTask>
-    <bpmn:startEvent id="Event_06btug5" name="Incident recurred 5 or more times and known solutions did not solve it">
+    <bpmn:startEvent id="Event_06btug5" name="Incident recurred 5 or more times and known solutions did not solve it" camunda:initiator="">
       <bpmn:outgoing>Flow_1hlxjzm</bpmn:outgoing>
-      <bpmn:conditionalEventDefinition id="ConditionalEventDefinition_1rypk4l">
-        <bpmn:condition xsi:type="bpmn:tFormalExpression" />
-      </bpmn:conditionalEventDefinition>
+      <bpmn:conditionalEventDefinition id="ConditionalEventDefinition_1rypk4l" camunda:variableName="Incident recurred 5 or more times and known solutions did not solve it." />
     </bpmn:startEvent>
     <bpmn:sequenceFlow id="Flow_1rtht6z" sourceRef="Activity_0d85ptm" targetRef="Event_00kvjci" />
     <bpmn:sequenceFlow id="Flow_1hlxjzm" sourceRef="Event_06btug5" targetRef="Activity_1pogv9i" />
@@ -971,7 +969,7 @@ DC in 40%. Quick 75% Tri(5, 15, 45), medium 20% Tri(20, 45,
     <bpmn:startEvent id="Event_1ocecta" name="First working day of the month">
       <bpmn:outgoing>Flow_1owy1mm</bpmn:outgoing>
       <bpmn:timerEventDefinition id="TimerEventDefinition_0n7k85r">
-        <bpmn:timeDate xsi:type="bpmn:tFormalExpression">1STM</bpmn:timeDate>
+        <bpmn:timeCycle xsi:type="bpmn:tFormalExpression">R/P1M</bpmn:timeCycle>
       </bpmn:timerEventDefinition>
     </bpmn:startEvent>
     <bpmn:sequenceFlow id="Flow_1owy1mm" sourceRef="Event_1ocecta" targetRef="Activity_1aczk4a" />
@@ -1361,6 +1359,7 @@ DC in 40%. Quick 75% Tri(5, 15, 45), medium 20% Tri(20, 45,
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Activity_10sm0cg_di" bpmnElement="t_work_l3">
         <dc:Bounds x="2750" y="965" width="100" height="80" />
+        <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Activity_0qnnmub_di" bpmnElement="t_hold_l1">
         <dc:Bounds x="2050" y="3035" width="100" height="80" />
@@ -2441,10 +2440,6 @@ DC in 40%. Quick 75% Tri(5, 15, 45), medium 20% Tri(20, 45,
         <di:waypoint x="3578" y="2180" />
         <di:waypoint x="3601" y="2160" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Association_157jgkm_di" bpmnElement="Association_157jgkm">
-        <di:waypoint x="4830" y="1897" />
-        <di:waypoint x="5069" y="1730" />
-      </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Association_1heqfgz_di" bpmnElement="Association_1heqfgz">
         <di:waypoint x="4699" y="2037" />
         <di:waypoint x="4689" y="2060" />
@@ -2463,9 +2458,6 @@ DC in 40%. Quick 75% Tri(5, 15, 45), medium 20% Tri(20, 45,
       <bpmndi:BPMNShape id="BPMNShape_096239b" bpmnElement="TextAnnotation_0lmdg17">
         <dc:Bounds x="4660" y="2060" width="140" height="40" />
         <bpmndi:BPMNLabel />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="TextAnnotation_0odk6fj_di" bpmnElement="TextAnnotation_0odk6fj">
-        <dc:Bounds x="5040" y="1700" width="100" height="30" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="ann_report_di" bpmnElement="ann_report">
         <dc:Bounds x="1140" y="80" width="329.99419279907085" height="79.99419279907085" />
@@ -2510,7 +2502,7 @@ DC in 40%. Quick 75% Tri(5, 15, 45), medium 20% Tri(20, 45,
         <di:waypoint x="2660" y="3770" />
         <di:waypoint x="2660" y="2823" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="4499" y="3108" width="42" height="14" />
+          <dc:Bounds x="2654" y="3294" width="42" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="m13_di" bpmnElement="m13">
