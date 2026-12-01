@@ -53,7 +53,6 @@ Modelling assumptions: Verify Service and Resolve Ticket are done by the enginee
         <bpmn:flowNodeRef>ee_oos</bpmn:flowNodeRef>
       </bpmn:lane>
       <bpmn:lane id="l_ciso" name="Unified ITSM Platform">
-        <bpmn:flowNodeRef>Activity_PageOnCall</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Gateway_CreateIn</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>g_res_ok</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Event_158t26u</bpmn:flowNodeRef>
@@ -63,6 +62,11 @@ Modelling assumptions: Verify Service and Resolve Ticket are done by the enginee
         <bpmn:flowNodeRef>Activity_1pczq2a</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Event_1ikbil9</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Activity_1jmdbl6</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_RoutineSplit</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Event_AutoClearTimer</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_AlarmMerge</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_SetPriority</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_PageOnCall</bpmn:flowNodeRef>
       </bpmn:lane>
       <bpmn:lane id="l_cab" name="L1 – Intake &#38; Enrichment">
         <bpmn:flowNodeRef>se_phone</bpmn:flowNodeRef>
@@ -690,7 +694,7 @@ DC in 40%. Quick 75% Tri(5, 15, 45), medium 20% Tri(20, 45,
       <bpmn:outgoing>proc_apps_f10</bpmn:outgoing>
     </bpmn:exclusiveGateway>
     <bpmn:userTask id="ta_triage" name="Triage Request">
-      <bpmn:documentation>One triage for both lines, by the front line (L1): checks that the standard form is complete (steps to reproduce, context, inputs, outputs, errors), sets the type (service request, incident, change, security alert) and the catalogue category, and reviews impact and urgency, lowering inflated priorities (30% of P4-P5 lowered one level). Every priority change is recorded with its reason. Replaces Validate request information (Helix) and Classify &amp; Prioritise (Tessera), which the unified draft ran one after the other on every ticket. Assumption: Tri(5, 10, 20) min, the longer of the two.</bpmn:documentation>
+      <bpmn:documentation>One triage for both lines, by the front line (L1): checks that the standard form is complete (steps to reproduce, context, inputs, outputs, errors), sets the type (service request, incident, change, security alert) and the catalogue category, and reviews impact and urgency against the objective definitions of Exhibit 3 and corrects them when inflated (today 30% of P4-P5 are lowered one level). L1 never sets the priority directly: the platform re-evaluates Set priority and SLA targets, and every change is recorded with its reason. Replaces Validate request information (Helix) and Classify &amp; Prioritise (Tessera), which the unified draft ran one after the other on every ticket. Assumption: Tri(5, 10, 20) min, the longer of the two.</bpmn:documentation>
       <bpmn:incoming>Flow_111tjb3</bpmn:incoming>
       <bpmn:outgoing>proc_apps_f6</bpmn:outgoing>
     </bpmn:userTask>
@@ -1181,7 +1185,13 @@ DC in 40%. Quick 75% Tri(5, 15, 45), medium 20% Tri(20, 45,
       <bpmn:outgoing>proc_apps_f34</bpmn:outgoing>
     </bpmn:userTask>
     <bpmn:sequenceFlow id="Flow_0z4tex7" name="portal or e-mail" sourceRef="g_l1_in" targetRef="Gateway_CreateIn" />
-    <bpmn:sequenceFlow id="Flow_15xiz95" sourceRef="Activity_1jmdbl6" targetRef="Gateway_OnCallSplit" />
+    <bpmn:sequenceFlow id="Flow_15xiz95" sourceRef="Activity_1jmdbl6" targetRef="Activity_SetPriority" />
+    <bpmn:businessRuleTask id="Activity_SetPriority" name="Set priority and SLA targets">
+      <bpmn:documentation>NEW (TO-BE): one decision table for both lines. (1) Impact x urgency gives the priority P1-P5 (Exhibit 3 matrix). Impact and urgency are asked as objective questions on the form (is production affected, for how long; requested resolution date), not as a free 'urgent' box. (2) Priority x contract tier gives the response and resolution targets; the application tiers (Basic, Silver, Bronze) are mapped onto the five priorities. The table fixes the two conflicts of Exhibit 3: P4 response is 4 h (one value, from the service document) and response never exceeds resolution (P1-P2 response 4 h instead of 5 days). Re-evaluated whenever L1 corrects impact or urgency in triage. Deterministic rule, not AI. Findings: inflated 'urgent' (Exhibit 2: 5 of 38 priorities changed), two P4 response times, response longer than resolution for P1-P2.</bpmn:documentation>
+      <bpmn:incoming>Flow_15xiz95</bpmn:incoming>
+      <bpmn:outgoing>Flow_PriorityToOnCall</bpmn:outgoing>
+    </bpmn:businessRuleTask>
+    <bpmn:sequenceFlow id="Flow_PriorityToOnCall" sourceRef="Activity_SetPriority" targetRef="Gateway_OnCallSplit" />
     <bpmn:sequenceFlow id="proc_infra_f9" sourceRef="se_phone" targetRef="g_l1_in" />
     <bpmn:sequenceFlow id="Flow_0tuzfjx" sourceRef="g_impl_in" targetRef="Activity_0ku2bu2" />
     <bpmn:sequenceFlow id="Flow_15j3c2r" sourceRef="Activity_0ku2bu2" targetRef="g_res_in" />
@@ -1274,13 +1284,36 @@ DC in 40%. Quick 75% Tri(5, 15, 45), medium 20% Tri(20, 45,
     <bpmn:sequenceFlow id="proc_apps_f7" name="Standard form incomplete" sourceRef="ga_form" targetRef="ta_missing" />
     <bpmn:sequenceFlow id="proc_apps_f8" sourceRef="ta_missing" targetRef="ica_reply" />
     <bpmn:sequenceFlow id="Flow_1og4fra" sourceRef="ica_reply" targetRef="g_cls_in" />
-    <bpmn:sequenceFlow id="sf_fx2" sourceRef="Event_06ik959" targetRef="Gateway_1pjxg3u" />
+    <bpmn:sequenceFlow id="sf_fx2" sourceRef="Event_06ik959" targetRef="Gateway_RoutineSplit" />
+    <bpmn:exclusiveGateway id="Gateway_RoutineSplit">
+      <bpmn:documentation>NEW (TO-BE): scheduled routines (daily log review, weekly backup check) become tickets at once; only monitoring alarms wait for the auto-clear window.</bpmn:documentation>
+      <bpmn:incoming>sf_fx2</bpmn:incoming>
+      <bpmn:outgoing>Flow_AlarmToTimer</bpmn:outgoing>
+      <bpmn:outgoing>Flow_RoutineToMerge</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sequenceFlow id="Flow_AlarmToTimer" name="monitoring alarm" sourceRef="Gateway_RoutineSplit" targetRef="Event_AutoClearTimer" />
+    <bpmn:sequenceFlow id="Flow_RoutineToMerge" name="scheduled routine" sourceRef="Gateway_RoutineSplit" targetRef="Gateway_AlarmMerge" />
+    <bpmn:intermediateCatchEvent id="Event_AutoClearTimer" name="Auto-clear window elapsed">
+      <bpmn:documentation>NEW (TO-BE): the platform waits 60 minutes, the upper bound of the time in which alarms clear by themselves (U(5, 60) min, Exhibit 7), before deciding whether the alarm needs a ticket. Trade-off: a real failure becomes a ticket up to 60 minutes later; the window can be shortened per alarm severity.</bpmn:documentation>
+      <bpmn:incoming>Flow_AlarmToTimer</bpmn:incoming>
+      <bpmn:outgoing>Flow_TimerToCheck</bpmn:outgoing>
+      <bpmn:timerEventDefinition id="TimerEventDefinition_AutoClear">
+        <bpmn:timeDuration xsi:type="bpmn:tFormalExpression">PT60M</bpmn:timeDuration>
+      </bpmn:timerEventDefinition>
+    </bpmn:intermediateCatchEvent>
+    <bpmn:sequenceFlow id="Flow_TimerToCheck" sourceRef="Event_AutoClearTimer" targetRef="Gateway_1pjxg3u" />
+    <bpmn:exclusiveGateway id="Gateway_AlarmMerge">
+      <bpmn:incoming>Flow_RoutineToMerge</bpmn:incoming>
+      <bpmn:incoming>Flow_0r7f8z1</bpmn:incoming>
+      <bpmn:outgoing>Flow_AlarmMergeToCreate</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sequenceFlow id="Flow_AlarmMergeToCreate" sourceRef="Gateway_AlarmMerge" targetRef="Gateway_CreateIn" />
     <bpmn:sequenceFlow id="Flow_19lnw64" sourceRef="Activity_1pczq2a" targetRef="Event_1ikbil9" />
     <bpmn:sequenceFlow id="proc_apps_f6" sourceRef="ta_triage" targetRef="ga_form" />
     <bpmn:sequenceFlow id="proc_apps_f10" name="Standard form complete" sourceRef="ga_form" targetRef="g_type" />
-    <bpmn:sequenceFlow id="Flow_1uer123" name="alarm cleared by itself" sourceRef="Gateway_1pjxg3u" targetRef="Activity_1pczq2a" />
+    <bpmn:sequenceFlow id="Flow_1uer123" name="alarm cleared" sourceRef="Gateway_1pjxg3u" targetRef="Activity_1pczq2a" />
     <bpmn:sequenceFlow id="Flow_111tjb3" sourceRef="g_cls_in" targetRef="ta_triage" />
-    <bpmn:sequenceFlow id="Flow_0r7f8z1" name="alarm didn&#39;t clear by itself" sourceRef="Gateway_1pjxg3u" targetRef="Gateway_CreateIn" />
+    <bpmn:sequenceFlow id="Flow_0r7f8z1" name="alarm still active" sourceRef="Gateway_1pjxg3u" targetRef="Gateway_AlarmMerge" />
     <bpmn:sequenceFlow id="sf_fx51" name="not high level incident" sourceRef="g_high" targetRef="g_committee" />
     <bpmn:sequenceFlow id="proc_infra_f70" name="higher approval needed" sourceRef="g_committee" targetRef="t_committee" />
     <bpmn:sequenceFlow id="sf_fx50" sourceRef="t_ciso" targetRef="g_high" />
@@ -1346,15 +1379,10 @@ DC in 40%. Quick 75% Tri(5, 15, 45), medium 20% Tri(20, 45,
     <bpmn:sequenceFlow id="Flow_16b0grl" sourceRef="Activity_1p14q16" targetRef="Event_0co6xj0" />
     <bpmn:exclusiveGateway id="Gateway_OnCallSplit">
       <bpmn:documentation>NEW (TO-BE): on-call is triggered by priority and coverage, not by channel. Every ticket, from the portal, e-mail, phone or monitoring, is checked here as soon as it exists (Exhibit 1: a blocking incident raised on the portal at night does not trigger the 24x7 line).</bpmn:documentation>
-      <bpmn:incoming>Flow_15xiz95</bpmn:incoming>
+      <bpmn:incoming>Flow_PriorityToOnCall</bpmn:incoming>
       <bpmn:outgoing>Flow_OnCallOtherwise</bpmn:outgoing>
       <bpmn:outgoing>Flow_OnCallYes</bpmn:outgoing>
     </bpmn:exclusiveGateway>
-    <bpmn:serviceTask id="Activity_PageOnCall" name="Page On-call Engineer">
-      <bpmn:documentation>NEW (TO-BE): the platform pages the on-call engineer for critical tickets of clients with on-call or 24x7 cover outside business hours, from any channel. The ticket already exists, so the intervention is recorded from the start (Exhibit 11, check 2).</bpmn:documentation>
-      <bpmn:incoming>Flow_OnCallYes</bpmn:incoming>
-      <bpmn:outgoing>Flow_PageToOnCall</bpmn:outgoing>
-    </bpmn:serviceTask>
     <bpmn:sequenceFlow id="Flow_OnCallOtherwise" sourceRef="Gateway_OnCallSplit" targetRef="g_cls_in" />
     <bpmn:sequenceFlow id="Flow_OnCallYes" name="critical, on-call cover, outside business hours" sourceRef="Gateway_OnCallSplit" targetRef="Activity_PageOnCall" />
     <bpmn:sequenceFlow id="Flow_PageToOnCall" sourceRef="Activity_PageOnCall" targetRef="Activity_04gyhub" />
@@ -1367,14 +1395,14 @@ DC in 40%. Quick 75% Tri(5, 15, 45), medium 20% Tri(20, 45,
     <bpmn:exclusiveGateway id="Gateway_CreateIn">
       <bpmn:incoming>Flow_0z4tex7</bpmn:incoming>
       <bpmn:incoming>Flow_LogToCreate</bpmn:incoming>
-      <bpmn:incoming>Flow_0r7f8z1</bpmn:incoming>
+      <bpmn:incoming>Flow_AlarmMergeToCreate</bpmn:incoming>
       <bpmn:outgoing>Flow_MergeToCreate</bpmn:outgoing>
     </bpmn:exclusiveGateway>
     <bpmn:sequenceFlow id="Flow_LogToCreate" sourceRef="t_register" targetRef="Gateway_CreateIn" />
     <bpmn:sequenceFlow id="Flow_MergeToCreate" sourceRef="Gateway_CreateIn" targetRef="Activity_1jmdbl6" />
     <bpmn:exclusiveGateway id="Gateway_1pjxg3u">
-      <bpmn:documentation>About 50% of monitoring alarms clear by themselves within 5-60 minutes (Exhibit 7). Portal tickets always continue.</bpmn:documentation>
-      <bpmn:incoming>sf_fx2</bpmn:incoming>
+      <bpmn:documentation>About 50% of monitoring alarms clear by themselves within 5-60 minutes (Exhibit 7). Only alarms still active after the auto-clear window become tickets (Exhibit 2: 7 alarms cleared before anyone looked at them in one shift).</bpmn:documentation>
+      <bpmn:incoming>Flow_TimerToCheck</bpmn:incoming>
       <bpmn:outgoing>Flow_1uer123</bpmn:outgoing>
       <bpmn:outgoing>Flow_0r7f8z1</bpmn:outgoing>
     </bpmn:exclusiveGateway>
@@ -1385,18 +1413,23 @@ DC in 40%. Quick 75% Tri(5, 15, 45), medium 20% Tri(20, 45,
         <bpmn:condition xsi:type="bpmn:tFormalExpression">alarm raised or routine due</bpmn:condition>
       </bpmn:conditionalEventDefinition>
     </bpmn:startEvent>
-    <bpmn:serviceTask id="Activity_1pczq2a" name="Alarm cleared automatically">
-      <bpmn:documentation>Alarm cleared: closed by the system.</bpmn:documentation>
+    <bpmn:serviceTask id="Activity_1pczq2a" name="Log cleared alarm">
+      <bpmn:documentation>NEW (TO-BE): the platform records the alarm, its source and the time it cleared, without opening a ticket. The alarm still leaves a record (Exhibit 11, check 2). Replaces Alarm cleared automatically, which closed a ticket that no longer exists.</bpmn:documentation>
       <bpmn:incoming>Flow_1uer123</bpmn:incoming>
       <bpmn:outgoing>Flow_19lnw64</bpmn:outgoing>
     </bpmn:serviceTask>
-    <bpmn:endEvent id="Event_1ikbil9" name="Ticket closed (alarm cleared)">
+    <bpmn:endEvent id="Event_1ikbil9" name="Alarm logged without ticket">
       <bpmn:incoming>Flow_19lnw64</bpmn:incoming>
     </bpmn:endEvent>
     <bpmn:serviceTask id="Activity_1jmdbl6" name="Create Ticket">
-      <bpmn:documentation>One ticket in the single tool for every channel: portal requests, e-mails (turned into tickets on arrival, no typing), calls logged by L1 and monitoring alarms that did not clear by themselves. The SLA clock starts here. Priority is no longer computed here: it is set in one place for every channel. Replaces Create Service Ticket and Create Ticket and Compute Priority (Exhibit 1: e-mails wait in the mailbox until L1 types them in).</bpmn:documentation>
+      <bpmn:documentation>One ticket in the single tool for every channel: portal requests, e-mails (turned into tickets on arrival, no typing), calls logged by L1 and monitoring alarms that did not clear by themselves. The SLA clock starts here. Priority and SLA targets are set by the next task, Set priority and SLA targets, in the same way for every channel. Replaces Create Service Ticket and Create Ticket and Compute Priority (Exhibit 1: e-mails wait in the mailbox until L1 types them in).</bpmn:documentation>
       <bpmn:incoming>Flow_MergeToCreate</bpmn:incoming>
       <bpmn:outgoing>Flow_15xiz95</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Activity_PageOnCall" name="Page On-call Engineer">
+      <bpmn:documentation>NEW (TO-BE): the platform pages the on-call engineer for critical tickets of clients with on-call or 24x7 cover outside business hours, from any channel. The ticket already exists, so the intervention is recorded from the start (Exhibit 11, check 2).</bpmn:documentation>
+      <bpmn:incoming>Flow_OnCallYes</bpmn:incoming>
+      <bpmn:outgoing>Flow_PageToOnCall</bpmn:outgoing>
     </bpmn:serviceTask>
   </bpmn:process>
   <bpmndi:BPMNDiagram id="BPMNDiagram_1">
@@ -1465,14 +1498,14 @@ DC in 40%. Quick 75% Tri(5, 15, 45), medium 20% Tri(20, 45,
         <dc:Bounds x="185" y="1920" width="5335" height="350" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="BPMNShape_0ngqpby" bpmnElement="Activity_1jmdbl6">
-        <dc:Bounds x="1270" y="760" width="100" height="80" />
-      </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="se_phone_di" bpmnElement="se_phone">
         <dc:Bounds x="682" y="1162" width="36" height="36" />
         <bpmndi:BPMNLabel>
           <dc:Bounds x="656" y="1208" width="89" height="14" />
         </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_PageOnCall_di" bpmnElement="Activity_PageOnCall">
+        <dc:Bounds x="1560" y="710" width="100" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="BPMNShape_1o51tj0" bpmnElement="Activity_0ku2bu2" isExpanded="true" bioc:stroke="#0d4372" bioc:fill="#bbdefb" color:background-color="#bbdefb" color:border-color="#0d4372">
         <dc:Bounds x="4870" y="4027" width="620" height="140" />
@@ -2394,26 +2427,67 @@ DC in 40%. Quick 75% Tri(5, 15, 45), medium 20% Tri(20, 45,
       <bpmndi:BPMNShape id="Gateway_OnCallSplit_di" bpmnElement="Gateway_OnCallSplit" isMarkerVisible="true">
         <dc:Bounds x="1425" y="1155" width="50" height="50" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Activity_PageOnCall_di" bpmnElement="Activity_PageOnCall">
-        <dc:Bounds x="1475" y="700" width="100" height="80" />
-      </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Activity_0u4zld4_di" bpmnElement="t_register">
         <dc:Bounds x="980" y="1140" width="100" height="80" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_RoutineSplit_di" bpmnElement="Gateway_RoutineSplit" isMarkerVisible="true">
+        <dc:Bounds x="945" y="575" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_AutoClearTimer_di" bpmnElement="Event_AutoClearTimer">
+        <dc:Bounds x="1062" y="582" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1043" y="625" width="74" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_AlarmMerge_di" bpmnElement="Gateway_AlarmMerge" isMarkerVisible="true">
+        <dc:Bounds x="1175" y="675" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_SetPriority_di" bpmnElement="Activity_SetPriority">
+        <dc:Bounds x="1410" y="760" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_AlarmToTimer_di" bpmnElement="Flow_AlarmToTimer">
+        <di:waypoint x="995" y="600" />
+        <di:waypoint x="1062" y="600" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="983" y="560" width="90" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_RoutineToMerge_di" bpmnElement="Flow_RoutineToMerge">
+        <di:waypoint x="970" y="625" />
+        <di:waypoint x="970" y="700" />
+        <di:waypoint x="1175" y="700" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1010" y="705" width="90" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_TimerToCheck_di" bpmnElement="Flow_TimerToCheck">
+        <di:waypoint x="1098" y="600" />
+        <di:waypoint x="1175" y="600" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_AlarmMergeToCreate_di" bpmnElement="Flow_AlarmMergeToCreate">
+        <di:waypoint x="1200" y="725" />
+        <di:waypoint x="1200" y="775" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_PriorityToOnCall_di" bpmnElement="Flow_PriorityToOnCall">
+        <di:waypoint x="1440" y="840" />
+        <di:waypoint x="1440" y="870" />
+        <di:waypoint x="1400" y="870" />
+        <di:waypoint x="1400" y="1180" />
+        <di:waypoint x="1425" y="1180" />
+      </bpmndi:BPMNEdge>
       <bpmndi:BPMNShape id="Gateway_CreateIn_di" bpmnElement="Gateway_CreateIn" isMarkerVisible="true">
         <dc:Bounds x="1175" y="775" width="50" height="50" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="BPMNShape_1kzqa7s" bpmnElement="Gateway_1pjxg3u" isMarkerVisible="true">
         <dc:Bounds x="1175" y="575" width="50" height="50" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1015" y="2741" width="82" height="27" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="BPMNShape_0322d76" bpmnElement="Event_06ik959">
-        <dc:Bounds x="952" y="582" width="36" height="36" />
+        <dc:Bounds x="872" y="582" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="942" y="622" width="58" height="53" />
+          <dc:Bounds x="862" y="622" width="58" height="53" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="BPMNShape_04f20wu" bpmnElement="Activity_1pczq2a">
@@ -2426,6 +2500,9 @@ DC in 40%. Quick 75% Tri(5, 15, 45), medium 20% Tri(20, 45,
           <dc:Bounds x="1652" y="622" width="78" height="27" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="BPMNShape_0ngqpby" bpmnElement="Activity_1jmdbl6">
+        <dc:Bounds x="1270" y="760" width="100" height="80" />
+      </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="Flow_0z4tex7_di" bpmnElement="Flow_0z4tex7">
         <di:waypoint x="830" y="1155" />
         <di:waypoint x="830" y="800" />
@@ -2436,9 +2513,7 @@ DC in 40%. Quick 75% Tri(5, 15, 45), medium 20% Tri(20, 45,
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_15xiz95_di" bpmnElement="Flow_15xiz95">
         <di:waypoint x="1370" y="800" />
-        <di:waypoint x="1400" y="800" />
-        <di:waypoint x="1400" y="1180" />
-        <di:waypoint x="1425" y="1180" />
+        <di:waypoint x="1410" y="800" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="proc_infra_f9_di" bpmnElement="proc_infra_f9">
         <di:waypoint x="718" y="1180" />
@@ -3008,8 +3083,8 @@ DC in 40%. Quick 75% Tri(5, 15, 45), medium 20% Tri(20, 45,
         <di:waypoint x="1525" y="1205" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BPMNEdge_13ebnrn" bpmnElement="sf_fx2">
-        <di:waypoint x="988" y="600" />
-        <di:waypoint x="1175" y="600" />
+        <di:waypoint x="908" y="600" />
+        <di:waypoint x="945" y="600" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BPMNEdge_1jbcz7m" bpmnElement="Flow_19lnw64">
         <di:waypoint x="1510" y="600" />
@@ -3030,7 +3105,7 @@ DC in 40%. Quick 75% Tri(5, 15, 45), medium 20% Tri(20, 45,
         <di:waypoint x="1225" y="600" />
         <di:waypoint x="1410" y="600" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1286" y="568" width="87" height="27" />
+          <dc:Bounds x="1283" y="582" width="69" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_111tjb3_di" bpmnElement="Flow_111tjb3">
@@ -3039,9 +3114,9 @@ DC in 40%. Quick 75% Tri(5, 15, 45), medium 20% Tri(20, 45,
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_0r7f8z1_di" bpmnElement="Flow_0r7f8z1">
         <di:waypoint x="1200" y="625" />
-        <di:waypoint x="1200" y="775" />
+        <di:waypoint x="1200" y="675" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1181" y="680" width="70" height="27" />
+          <dc:Bounds x="1208" y="636" width="87" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="sf_fx51_di" bpmnElement="sf_fx51">
@@ -3384,16 +3459,16 @@ DC in 40%. Quick 75% Tri(5, 15, 45), medium 20% Tri(20, 45,
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_OnCallYes_di" bpmnElement="Flow_OnCallYes">
         <di:waypoint x="1450" y="1155" />
-        <di:waypoint x="1450" y="1000" />
-        <di:waypoint x="1525" y="1000" />
-        <di:waypoint x="1525" y="780" />
+        <di:waypoint x="1450" y="900" />
+        <di:waypoint x="1610" y="900" />
+        <di:waypoint x="1610" y="790" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1530" y="850" width="79" height="40" />
+          <dc:Bounds x="1620" y="850" width="79" height="40" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_PageToOnCall_di" bpmnElement="Flow_PageToOnCall">
-        <di:waypoint x="1575" y="740" />
-        <di:waypoint x="3083" y="740" />
+        <di:waypoint x="1660" y="750" />
+        <di:waypoint x="3083" y="750" />
         <di:waypoint x="3083" y="2870" />
         <di:waypoint x="3120" y="2870" />
       </bpmndi:BPMNEdge>
