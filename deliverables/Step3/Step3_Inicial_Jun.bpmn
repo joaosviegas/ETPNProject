@@ -54,7 +54,6 @@ Modelling assumptions: Verify Service and Resolve Ticket are done by the enginee
       </bpmn:lane>
       <bpmn:lane id="l_ciso" name="Unified ITSM Platform">
         <bpmn:flowNodeRef>Activity_PageOnCall</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>Activity_1jmdbl6</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Gateway_CreateIn</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>g_res_ok</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Event_158t26u</bpmn:flowNodeRef>
@@ -63,6 +62,7 @@ Modelling assumptions: Verify Service and Resolve Ticket are done by the enginee
         <bpmn:flowNodeRef>Event_06ik959</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Activity_1pczq2a</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Event_1ikbil9</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_1jmdbl6</bpmn:flowNodeRef>
       </bpmn:lane>
       <bpmn:lane id="l_cab" name="L1 – Intake &#38; Enrichment">
         <bpmn:flowNodeRef>se_phone</bpmn:flowNodeRef>
@@ -75,7 +75,6 @@ Modelling assumptions: Verify Service and Resolve Ticket are done by the enginee
         <bpmn:flowNodeRef>g_l1_in</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>g_type</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Gateway_1qeaok1</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>t_classify</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>g_l1w_in</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>t_work_l1</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>t_hold_l1</bpmn:flowNodeRef>
@@ -286,13 +285,8 @@ Modelling assumptions: Verify Service and Resolve Ticket are done by the enginee
         <bpmn:flowNodeRef>t_ciso</bpmn:flowNodeRef>
       </bpmn:lane>
     </bpmn:laneSet>
-    <bpmn:serviceTask id="Activity_1jmdbl6" name="Create Ticket">
-      <bpmn:documentation>One ticket in the single tool for every channel: portal requests, e-mails (turned into tickets on arrival, no typing), calls logged by L1 and monitoring alarms that did not clear by themselves. The SLA clock starts here. Priority is no longer computed here: it is set in one place for every channel. Replaces Create Service Ticket and Create Ticket and Compute Priority (Exhibit 1: e-mails wait in the mailbox until L1 types them in).</bpmn:documentation>
-      <bpmn:incoming>Flow_MergeToCreate</bpmn:incoming>
-      <bpmn:outgoing>Flow_15xiz95</bpmn:outgoing>
-    </bpmn:serviceTask>
-    <bpmn:startEvent id="se_phone" name="Request received received">
-      <bpmn:documentation>Service desk answers calls on weekdays, 9:00-13:00 and 14:00-18:00.</bpmn:documentation>
+    <bpmn:startEvent id="se_phone" name="Request received">
+      <bpmn:documentation>Single entry for client requests of both lines, from every channel: portal (open around the clock), e-mail (turned into a ticket on arrival) and phone (answered by the service desk on weekdays, 9:00-13:00 and 14:00-18:00, and by the on-call engineer outside those hours for clients with on-call cover). Monitoring alarms have their own start event.</bpmn:documentation>
       <bpmn:outgoing>proc_infra_f9</bpmn:outgoing>
       <bpmn:messageEventDefinition id="se_phone_def" />
     </bpmn:startEvent>
@@ -695,11 +689,11 @@ DC in 40%. Quick 75% Tri(5, 15, 45), medium 20% Tri(20, 45,
       <bpmn:outgoing>proc_apps_f7</bpmn:outgoing>
       <bpmn:outgoing>proc_apps_f10</bpmn:outgoing>
     </bpmn:exclusiveGateway>
-    <bpmn:task id="ta_triage" name="Validate request information (triage issue)">
-      <bpmn:documentation>Business consultant: issue type (incident Sev, service request or technical question, problem, change from the catalogue). Tri(5, 10, 20) min.</bpmn:documentation>
+    <bpmn:userTask id="ta_triage" name="Triage Request">
+      <bpmn:documentation>One triage for both lines, by the front line (L1): checks that the standard form is complete (steps to reproduce, context, inputs, outputs, errors), sets the type (service request, incident, change, security alert) and the catalogue category, and reviews impact and urgency, lowering inflated priorities (30% of P4-P5 lowered one level). Every priority change is recorded with its reason. Replaces Validate request information (Helix) and Classify &amp; Prioritise (Tessera), which the unified draft ran one after the other on every ticket. Assumption: Tri(5, 10, 20) min, the longer of the two.</bpmn:documentation>
       <bpmn:incoming>Flow_111tjb3</bpmn:incoming>
       <bpmn:outgoing>proc_apps_f6</bpmn:outgoing>
-    </bpmn:task>
+    </bpmn:userTask>
     <bpmn:exclusiveGateway id="g_cls_in">
       <bpmn:incoming>Flow_OnCallOtherwise</bpmn:incoming>
       <bpmn:incoming>Flow_1og4fra</bpmn:incoming>
@@ -812,7 +806,7 @@ DC in 40%. Quick 75% Tri(5, 15, 45), medium 20% Tri(20, 45,
     </bpmn:userTask>
     <bpmn:exclusiveGateway id="g_type">
       <bpmn:documentation>Security alerts are a separate ticket type (1.3% of client tickets).</bpmn:documentation>
-      <bpmn:incoming>sf_fx7</bpmn:incoming>
+      <bpmn:incoming>proc_apps_f10</bpmn:incoming>
       <bpmn:outgoing>sf_fx8</bpmn:outgoing>
       <bpmn:outgoing>Flow_16bxfp0</bpmn:outgoing>
     </bpmn:exclusiveGateway>
@@ -822,11 +816,6 @@ DC in 40%. Quick 75% Tri(5, 15, 45), medium 20% Tri(20, 45,
       <bpmn:outgoing>Flow_0zm64vi</bpmn:outgoing>
       <bpmn:outgoing>Flow_1xfd3nq</bpmn:outgoing>
     </bpmn:exclusiveGateway>
-    <bpmn:userTask id="t_classify" name="Classify &#38; Prioritise">
-      <bpmn:documentation>The first line reviews the client's impact and urgency and changes them when they look inflated (30% of P4-P5 lowered one level). Tri(2, 4, 10) min.</bpmn:documentation>
-      <bpmn:incoming>proc_apps_f10</bpmn:incoming>
-      <bpmn:outgoing>sf_fx7</bpmn:outgoing>
-    </bpmn:userTask>
     <bpmn:exclusiveGateway id="g_l1w_in">
       <bpmn:incoming>sf_fx14</bpmn:incoming>
       <bpmn:incoming>sf_fx16</bpmn:incoming>
@@ -1288,7 +1277,7 @@ DC in 40%. Quick 75% Tri(5, 15, 45), medium 20% Tri(20, 45,
     <bpmn:sequenceFlow id="sf_fx2" sourceRef="Event_06ik959" targetRef="Gateway_1pjxg3u" />
     <bpmn:sequenceFlow id="Flow_19lnw64" sourceRef="Activity_1pczq2a" targetRef="Event_1ikbil9" />
     <bpmn:sequenceFlow id="proc_apps_f6" sourceRef="ta_triage" targetRef="ga_form" />
-    <bpmn:sequenceFlow id="proc_apps_f10" name="Standard form complete" sourceRef="ga_form" targetRef="t_classify" />
+    <bpmn:sequenceFlow id="proc_apps_f10" name="Standard form complete" sourceRef="ga_form" targetRef="g_type" />
     <bpmn:sequenceFlow id="Flow_1uer123" name="alarm cleared by itself" sourceRef="Gateway_1pjxg3u" targetRef="Activity_1pczq2a" />
     <bpmn:sequenceFlow id="Flow_111tjb3" sourceRef="g_cls_in" targetRef="ta_triage" />
     <bpmn:sequenceFlow id="Flow_0r7f8z1" name="alarm didn&#39;t clear by itself" sourceRef="Gateway_1pjxg3u" targetRef="Gateway_CreateIn" />
@@ -1314,7 +1303,6 @@ DC in 40%. Quick 75% Tri(5, 15, 45), medium 20% Tri(20, 45,
     <bpmn:sequenceFlow id="proc_infra_f81" sourceRef="t_verify" targetRef="g_verified" />
     <bpmn:sequenceFlow id="sf_fx30" name="service verified" sourceRef="g_verified" targetRef="g_res_in" />
     <bpmn:sequenceFlow id="sf_fx45" name="service verified" sourceRef="g_ver_l3" targetRef="Activity_0aubftz" />
-    <bpmn:sequenceFlow id="sf_fx7" sourceRef="t_classify" targetRef="g_type" />
     <bpmn:sequenceFlow id="sf_fx8" name="no security alert" sourceRef="g_type" targetRef="Gateway_1qeaok1" />
     <bpmn:sequenceFlow id="Flow_0zm64vi" name="Infrastructure case and L1 can resolve" sourceRef="Gateway_1qeaok1" targetRef="g_l1w_in" />
     <bpmn:sequenceFlow id="sf_fx14" sourceRef="ice_cl1" targetRef="g_l1w_in" />
@@ -1367,7 +1355,7 @@ DC in 40%. Quick 75% Tri(5, 15, 45), medium 20% Tri(20, 45,
       <bpmn:incoming>Flow_OnCallYes</bpmn:incoming>
       <bpmn:outgoing>Flow_PageToOnCall</bpmn:outgoing>
     </bpmn:serviceTask>
-    <bpmn:sequenceFlow id="Flow_OnCallOtherwise" name="otherwise" sourceRef="Gateway_OnCallSplit" targetRef="g_cls_in" />
+    <bpmn:sequenceFlow id="Flow_OnCallOtherwise" sourceRef="Gateway_OnCallSplit" targetRef="g_cls_in" />
     <bpmn:sequenceFlow id="Flow_OnCallYes" name="critical, on-call cover, outside business hours" sourceRef="Gateway_OnCallSplit" targetRef="Activity_PageOnCall" />
     <bpmn:sequenceFlow id="Flow_PageToOnCall" sourceRef="Activity_PageOnCall" targetRef="Activity_04gyhub" />
     <bpmn:sequenceFlow id="proc_infra_f10" name="phone" sourceRef="g_l1_in" targetRef="t_register" />
@@ -1405,6 +1393,11 @@ DC in 40%. Quick 75% Tri(5, 15, 45), medium 20% Tri(20, 45,
     <bpmn:endEvent id="Event_1ikbil9" name="Ticket closed (alarm cleared)">
       <bpmn:incoming>Flow_19lnw64</bpmn:incoming>
     </bpmn:endEvent>
+    <bpmn:serviceTask id="Activity_1jmdbl6" name="Create Ticket">
+      <bpmn:documentation>One ticket in the single tool for every channel: portal requests, e-mails (turned into tickets on arrival, no typing), calls logged by L1 and monitoring alarms that did not clear by themselves. The SLA clock starts here. Priority is no longer computed here: it is set in one place for every channel. Replaces Create Service Ticket and Create Ticket and Compute Priority (Exhibit 1: e-mails wait in the mailbox until L1 types them in).</bpmn:documentation>
+      <bpmn:incoming>Flow_MergeToCreate</bpmn:incoming>
+      <bpmn:outgoing>Flow_15xiz95</bpmn:outgoing>
+    </bpmn:serviceTask>
   </bpmn:process>
   <bpmndi:BPMNDiagram id="BPMNDiagram_1">
     <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Collaboration_16tahj3">
@@ -1478,29 +1471,7 @@ DC in 40%. Quick 75% Tri(5, 15, 45), medium 20% Tri(20, 45,
       <bpmndi:BPMNShape id="se_phone_di" bpmnElement="se_phone">
         <dc:Bounds x="682" y="1162" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="656" y="1208" width="89" height="27" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="BPMNShape_1kzqa7s" bpmnElement="Gateway_1pjxg3u" isMarkerVisible="true">
-        <dc:Bounds x="1175" y="575" width="50" height="50" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="1015" y="2741" width="82" height="27" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="BPMNShape_0322d76" bpmnElement="Event_06ik959">
-        <dc:Bounds x="952" y="582" width="36" height="36" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="942" y="622" width="58" height="53" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="BPMNShape_04f20wu" bpmnElement="Activity_1pczq2a">
-        <dc:Bounds x="1410" y="560" width="100" height="80" />
-        <bpmndi:BPMNLabel />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="BPMNShape_112fob4" bpmnElement="Event_1ikbil9">
-        <dc:Bounds x="1672" y="582" width="36" height="36" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="1652" y="622" width="78" height="27" />
+          <dc:Bounds x="656" y="1208" width="89" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="BPMNShape_1o51tj0" bpmnElement="Activity_0ku2bu2" isExpanded="true" bioc:stroke="#0d4372" bioc:fill="#bbdefb" color:background-color="#bbdefb" color:border-color="#0d4372">
@@ -1991,9 +1962,6 @@ DC in 40%. Quick 75% Tri(5, 15, 45), medium 20% Tri(20, 45,
       <bpmndi:BPMNShape id="BPMNShape_06b2wwh" bpmnElement="Gateway_1qeaok1" isMarkerVisible="true">
         <dc:Bounds x="2695" y="1155" width="50" height="50" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Activity_1ogfyqj_di" bpmnElement="t_classify">
-        <dc:Bounds x="2195" y="1140" width="100" height="80" />
-      </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="g_l1w_in_di" bpmnElement="g_l1w_in" isMarkerVisible="true">
         <dc:Bounds x="2915" y="1155" width="50" height="50" />
       </bpmndi:BPMNShape>
@@ -2435,6 +2403,28 @@ DC in 40%. Quick 75% Tri(5, 15, 45), medium 20% Tri(20, 45,
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Gateway_CreateIn_di" bpmnElement="Gateway_CreateIn" isMarkerVisible="true">
         <dc:Bounds x="1175" y="775" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="BPMNShape_1kzqa7s" bpmnElement="Gateway_1pjxg3u" isMarkerVisible="true">
+        <dc:Bounds x="1175" y="575" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1015" y="2741" width="82" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="BPMNShape_0322d76" bpmnElement="Event_06ik959">
+        <dc:Bounds x="952" y="582" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="942" y="622" width="58" height="53" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="BPMNShape_04f20wu" bpmnElement="Activity_1pczq2a">
+        <dc:Bounds x="1410" y="560" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="BPMNShape_112fob4" bpmnElement="Event_1ikbil9">
+        <dc:Bounds x="1672" y="582" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1652" y="622" width="78" height="27" />
+        </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="Flow_0z4tex7_di" bpmnElement="Flow_0z4tex7">
         <di:waypoint x="830" y="1155" />
@@ -3031,7 +3021,7 @@ DC in 40%. Quick 75% Tri(5, 15, 45), medium 20% Tri(20, 45,
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="proc_apps_f10_di" bpmnElement="proc_apps_f10">
         <di:waypoint x="1815" y="1180" />
-        <di:waypoint x="2195" y="1180" />
+        <di:waypoint x="2415" y="1180" />
         <bpmndi:BPMNLabel>
           <dc:Bounds x="1803" y="1146" width="76" height="27" />
         </bpmndi:BPMNLabel>
@@ -3173,10 +3163,6 @@ DC in 40%. Quick 75% Tri(5, 15, 45), medium 20% Tri(20, 45,
         <bpmndi:BPMNLabel>
           <dc:Bounds x="3320" y="4650" width="78" height="14" />
         </bpmndi:BPMNLabel>
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="sf_fx7_di" bpmnElement="sf_fx7">
-        <di:waypoint x="2295" y="1180" />
-        <di:waypoint x="2415" y="1180" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="sf_fx8_di" bpmnElement="sf_fx8">
         <di:waypoint x="2465" y="1180" />
