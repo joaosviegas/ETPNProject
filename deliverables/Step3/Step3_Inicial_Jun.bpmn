@@ -89,9 +89,9 @@ Modelling assumptions: Verify Service and Resolve Ticket are done by the enginee
         <bpmn:flowNodeRef>g_route</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>g_sm_in</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Activity_1ki7vk9</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>t_assign</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Activity_0pnxi5c</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>esp_tpr</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>t_assign</bpmn:flowNodeRef>
       </bpmn:lane>
       <bpmn:lane id="l_l2" name="Applications Contract Operations">
         <bpmn:flowNodeRef>Event_1qmna6r</bpmn:flowNodeRef>
@@ -1099,11 +1099,6 @@ DC in 40%. Quick 75% Tri(5, 15, 45), medium 20% Tri(20, 45,
     <bpmn:endEvent id="Event_1y1igjn" name="Change Not Implemented — Case Unresolved">
       <bpmn:incoming>Flow_0cwcnrn</bpmn:incoming>
     </bpmn:endEvent>
-    <bpmn:businessRuleTask id="t_assign" name="Assign resolver group">
-      <bpmn:documentation>NEW (TO-BE): a decision table assigns every ticket as soon as it arrives, with no rounds. Inputs: catalogue category, contract and tier, skills matrix (a primary and a substitute engineer per technology) and the absence calendar. Output: the branch (Applications L2, Infrastructure L2, Infrastructure L3 or out of scope, checked against the contract) and the resolver group or named engineer. The service manager maintains the matrix, handles the tickets the rule cannot place, and can override any assignment; the reason is recorded. Deterministic rule over declared skills, not AI (AI Act, Annex III does not apply). Replaces Assign Responsible Team (Skills &amp; Availability). Findings: one dispatcher working in rounds (9:30, 11:30, 14:30, 16:30), no skills matrix, 9% misrouted, specialists as single points of failure (Exhibits 1, 2, 7).</bpmn:documentation>
-      <bpmn:incoming>Flow_1w411nr</bpmn:incoming>
-      <bpmn:outgoing>proc_infra_f20</bpmn:outgoing>
-    </bpmn:businessRuleTask>
     <bpmn:exclusiveGateway id="ga_res_in" name="">
       <bpmn:incoming>proc_apps_f33</bpmn:incoming>
       <bpmn:incoming>proc_apps_f34</bpmn:incoming>
@@ -1420,6 +1415,11 @@ DC in 40%. Quick 75% Tri(5, 15, 45), medium 20% Tri(20, 45,
       <bpmn:sequenceFlow id="sf_fx25" sourceRef="tr_send" targetRef="tr_win" />
       <bpmn:sequenceFlow id="sf_fx26" sourceRef="tr_win" targetRef="tr_end" />
     </bpmn:subProcess>
+    <bpmn:serviceTask id="t_assign" name="Assign resolver group">
+      <bpmn:documentation>NEW (TO-BE): a decision table assigns every ticket as soon as it arrives, with no rounds. Inputs: catalogue category, contract and tier, skills matrix (a primary and a substitute engineer per technology) and the absence calendar. Output: the branch (Applications L2, Infrastructure L2, Infrastructure L3 or out of scope, checked against the contract) and the resolver group or named engineer. The service manager maintains the matrix, handles the tickets the rule cannot place, and can override any assignment; the reason is recorded. Deterministic rule over declared skills, not AI (AI Act, Annex III does not apply). Replaces Assign Responsible Team (Skills &amp; Availability). Findings: one dispatcher working in rounds (9:30, 11:30, 14:30, 16:30), no skills matrix, 9% misrouted, specialists as single points of failure (Exhibits 1, 2, 7).</bpmn:documentation>
+      <bpmn:incoming>Flow_1w411nr</bpmn:incoming>
+      <bpmn:outgoing>proc_infra_f20</bpmn:outgoing>
+    </bpmn:serviceTask>
   </bpmn:process>
   <bpmndi:BPMNDiagram id="BPMNDiagram_1">
     <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Collaboration_16tahj3">
@@ -1492,6 +1492,9 @@ DC in 40%. Quick 75% Tri(5, 15, 45), medium 20% Tri(20, 45,
         <bpmndi:BPMNLabel>
           <dc:Bounds x="656" y="1208" width="89" height="14" />
         </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1yb3pvr_di" bpmnElement="t_assign" bioc:stroke="#0d2c6b" bioc:fill="#90caf9" color:background-color="#90caf9" color:border-color="#0d2c6b">
+        <dc:Bounds x="2390" y="1728" width="100" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="BPMNShape_1o51tj0" bpmnElement="Activity_0ku2bu2" isExpanded="true" bioc:stroke="#0d4372" bioc:fill="#bbdefb" color:background-color="#bbdefb" color:border-color="#0d4372">
         <dc:Bounds x="4870" y="4027" width="620" height="140" />
@@ -2324,10 +2327,6 @@ DC in 40%. Quick 75% Tri(5, 15, 45), medium 20% Tri(20, 45,
         <bpmndi:BPMNLabel>
           <dc:Bounds x="4946" y="3880" width="87" height="40" />
         </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Activity_0bhmqi5_di" bpmnElement="t_assign" bioc:stroke="#0d2c6b" bioc:fill="#90caf9" color:background-color="#90caf9" color:border-color="#0d2c6b">
-        <dc:Bounds x="2390" y="1728" width="100" height="80" />
-        <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="ga_res_in_di" bpmnElement="ga_res_in" isMarkerVisible="true">
         <dc:Bounds x="3545" y="3185" width="50" height="50" />
