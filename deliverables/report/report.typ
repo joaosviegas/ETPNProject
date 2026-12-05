@@ -641,7 +641,7 @@ the criterion behind each change.
   [Arcs], [131], [150], [59], [64],
 )
 
-_*Counting rules.*_ Each line is counted on its own process pool, from the BPMN
+*Counting rules.* Each line is counted on its own process pool, from the BPMN
 files: the AI-generated models (before) and our AS-IS models (after). Activities
 are tasks of any type plus sub-processes, each sub-process counted once and its
 inner elements counted as well. Gateways are all gateway types (exclusive,
@@ -650,7 +650,7 @@ those inside sub-processes. Arcs are sequence flows. Message flows (17 for
 Infra, 15 before and 17 after for Apps), lanes, pools and annotations are not
 counted.
 
-_*Differences.*_ Both models grew slightly, because we made implicit behaviour
+*Differences.* Both models grew slightly, because we made implicit behaviour
 explicit and added the exception paths of the case. The activity count barely
 changed (+6 and +1), so most of the growth is in the control flow: the extra
 gateways, events and arcs are the conditions, loops and exceptions that the
@@ -658,65 +658,244 @@ AI-generated models left out or got wrong. A larger model is not better in
 itself; the sub-processes (T11, T12, H4) keep each level readable.
 
 // =====================================================================
-= Part 2: Process Analysis
-
-#todo[
-  Both lines. Cover time, cost (as effort), quality and flexibility, and state
-  the evidence and its limits.
-]
+// =====================================================================
+= Part 2 -- Process Analysis
 
 == (a) Performance measures
 
 #grid-table(
   columns: (1fr, 1.6fr, 1fr, 1fr),
   header: ([Dimension], [Measure], [Infrastructure], [Applications]),
-  [Time], [], [], [],
-  [Cost (effort)], [], [], [],
-  [Quality], [], [], [],
-  [Flexibility], [], [], [],
+
+  table.cell(rowspan: 2)[Time],
+  [Tickets in the extract that miss the resolution target (business hours)],
+  [6 of 8 (1 reported as breached)],
+  [2 of 2 (44 h vs. 32 h; 9.2 h vs. 4 h)],
+  [Cycle-time efficiency (processing ÷ cycle time)],
+  [12% (137.5 h waiting in 155.7 h)],
+  [22% and 49%],
+
+  table.cell(rowspan: 2)[Cost (effort)],
+  [Work per ticket (people, minutes)],
+  [≈61 min],
+  [≈176 min],
+  [Utilisation of the bottleneck (average / October peak)],
+  [L2: 102% / 124%. Capacity 61 tickets/day for 62 arriving],
+  [Engineers: 119%. Capacity 12 requests/day for 14.4 arriving],
+
+  table.cell(rowspan: 3)[Quality],
+  [Reported SLA compliance vs. the data],
+  [99.57% reported; the extract shows 6 of 8 late],
+  [No value reported],
+  [Closure without client confirmation],
+  [62% tacit acceptance after 7 days; 5% reopened],
+  [--],
+  [Other indicators],
+  [First-contact resolution 38% (client C requires 80%); satisfaction 2.90 on a 25% sample],
+  [Satisfaction 0.88 (amber); 30% of forms incomplete],
+
+  [Flexibility],
+  [Dependence on single people and fixed windows],
+  [One dispatcher in 4 rounds a day; 65% of network and 40% of data-centre
+   tickets go straight to one specialist; CISO 1 h a day; CAB on Tuesdays],
+  [On-call triggered only by phone; 4 contract types and 4 tiers; separate
+   tool; shared engineer and product team],
 )
 
-#todo[Method, evidence and limits.]
+*Method.* Time was measured on the ticket extract (Exhibit 8) in business
+hours: 9:00h-13:00h and 14:00h-18:00h on working days, excluding 2025 national
+holidays; for applications, the hours of each tier, with the SLA clock stopped
+while waiting for the client (Exhibit 4). Effort is the expected work per
+ticket from the Exhibit 7 durations: the triangular mean, weighted by the
+fraction of tickets that reach each activity ($p times T$), with rework loops
+as $T slash (1 - r)$. Capacity per team is $N times 8 "h"$ divided by the
+work per ticket, where $N$ discounts 22 days of holidays and, for L2 and L3,
+15% of time in projects. Arrivals are 15,491 tickets in 2025 (≈62 per working
+day; 1,576 in October) and ≈300 applications requests a month. Quality and
+flexibility compare the indicators in Exhibits 1 to 4 with the extract.
+
+*Limits.* The extract has 9 infrastructure and 2 applications tickets chosen by
+the service managers, so it shows paths and waits, not volumes. Phone,
+on-site and on-call work leaves no events, so processing time is a minimum.
+Exhibit 7 durations are estimates. The capacity model leaves out rework,
+resuming work after _On Hold_, follow-up calls and on-call. For applications,
+the monthly volume and the share of time-pool (43%) and full-managed (43%)
+requests are not measured.
 
 == (b) Value-added analysis
+
+- *VA: *the client would pay for it. 
+- *BVA:* the client does not value it, but the company needs it (contract, ISO, control).
+- *NVA:* neither.
 
 #grid-table(
   columns: (1fr, 1.4fr, auto, 1.4fr),
   header: ([Line], [Step], [VA / BVA / NVA], [Reason]),
-  [], [], [], [],
-  [], [], [], [],
-  [], [], [], [],
+
+  table.cell(rowspan: 14)[Infrastructure],
+  [_Work on Ticket_ (L1, L2, L3) when it resolves; _Implement Change_],
+  [VA], [Does what the client asked for.],
+  [_Analyse Security Alert_, _Contain & Remediate_],
+  [VA], [Protects the client.],
+  [_Notify Customer_], [VA], [Communicates the result.],
+  [_Classify & Prioritise_], [BVA], [Sets the priority and the SLA.],
+  [_Assign Technician_], [BVA],
+  [Choosing who works is needed; the handover and the wait for the round are
+   not.],
+  [_Verify Service_ (L1, L2, L3)], [BVA], [Quality control that avoids rework.],
+  [_Raise Change_, _Approve Change_, _CAB Review_, _Review Change_], [BVA],
+  [Change control required by ISO 20000 and 27001.],
+  [_Open Vendor Case_, _CISO Assessment_, monthly client reports], [BVA],
+  [Needed by the case or the contract; reports are assembled by hand.],
+  [_Register Ticket_], [NVA],
+  [L1 retypes what the client already wrote or said (31% of tickets).],
+  [_Reclassify Priority_], [NVA], [Corrects the client's choice, with no reason recorded.],
+  [_Work on Ticket (L1)_ that passes the ticket on], [NVA],
+  [An attempt that ends in a handover (62% of tickets).],
+  [_Reassign Ticket_, _Escalate to L3_], [NVA], [Rework (9% misrouted) and handovers.],
+  [_Put On Hold_ until the client responds; _Auto-Accept (7 days)_], [NVA],
+  [Waiting: nobody chases the client; tacit closure in 62% of tickets.],
+  [_Alarm cleared automatically_], [NVA],
+  [A ticket that should not exist (50% of monitoring alarms).],
+
+  table.cell(rowspan: 6)[Applications],
+  [_Work on Issue_ (App L2, App L3), _Deploy Hotfix_, _Resolve Issue_],
+  [VA], [Resolves the request and restores the service.],
+  [_Triage Issue_ (first time)], [BVA], [Needed to start the work.],
+  [_Estimate Effort_], [BVA], [Required by the time-pool contract.],
+  [_Customer Approves Estimate_], [BVA],
+  [Contractual protection above 2 days of effort; 1 to 8 days of waiting.],
+  [_Triage Issue_ (repeated), _Request Missing Information_], [NVA],
+  [Rework: 30% of forms arrive incomplete; the client takes 0.5 to 5 days.],
+  [_Close Issue_ (7 days after resolution)], [NVA], [Waiting until closure.],
 )
+
+In *infrastructure*, 61% of the work per ticket is VA, 28% BVA and 11% NVA, but
+88% of the cycle time in the extract is waiting.
+
+In *applications*, 78% of the
+work is VA, 19% BVA and 3% NVA. In both lines, the waste is mostly in the
+waits, not in the work.
 
 == (c) Waste analysis
 
 #grid-table(
   columns: (1fr, 1.5fr, 1.5fr),
   header: ([Waste], [Infrastructure], [Applications]),
-  [Transportation], [], [],
-  [Motion], [], [],
-  [Inventory], [], [],
-  [Waiting], [], [],
-  [Defects], [], [],
-  [Over-processing], [], [],
-  [Over-production], [], [],
+
+  [Transportation],
+  [Handovers L1 → dispatcher → L2 → L3 → vendor: 62% of tickets leave L1.
+   Vendor cases live in the vendor's portal (T-2025-01622 waited 17.4 h).
+   E-mails and calls retyped into the tool.],
+  [Escalation to the product team (DOCF-3702 waited 3.1 h). Two tools that
+   do not exchange data.],
+
+  [Motion],
+  [Searching for who knows a technology (no skills matrix). Monthly client
+   reports assembled by hand: ≈7.3 h a month.],
+  [Time-pool hours kept in personal spreadsheets.],
+
+  [Inventory],
+  [110 tickets pending at the end of 2025: ≈1.8 working days in queue
+   (Little's law). E-mails waiting in the mailbox.],
+  [Requests held until the client approves the estimate.],
+
+  [Waiting],
+  [Dispatcher rounds; absent specialists (T-2025-01871 waited 73.8 h for
+   L3-NET); CISO window 17:00--18:00 (T-2025-04805: 5.2 h); clients not
+   chased; 7-day tacit acceptance.],
+  [Estimate approval (DOCF-3418: 33.7 h); on-call only by phone
+   (DOCF-3702, opened at 19:42, triaged at 9:04).],
+
+  [Defects],
+  [9% misrouted; 5% reopened; 4% fail verification; recurring incidents
+   never become problem records.],
+  [30% of forms incomplete (DOCF-3418 waited 18.5 h for them).],
+
+  [Over-processing],
+  [L1 reviews the classification of every ticket. Eighteen teams in the tool
+   for twelve people; four versions of the CAB.],
+  [A senior engineer estimates every time-pool request, but only 25% need
+   approval.],
+
+  [Over-production],
+  [Self-clearing alarms (≈4.5% of tickets); internal activities logged as
+   tickets (5%); "Is anyone looking at my ticket?" calls; half of the quotes
+   do not lead to an order.],
+  [Estimates for requests the client then rejects or defers.],
 )
+
+Waiting is the main waste, followed by handovers and rework.
 
 == (d) Findings
 
-#todo[
-  The issues that most limit the number of clients. Link each one to a measure
-  and to its evidence.
-]
+The issues below most limit the number of clients, in order of impact.
 
 #grid-table(
   columns: (auto, 1.6fr, 1fr, 1.2fr),
   header: ([\#], [Issue], [Measure], [Evidence]),
-  [F1], [], [], [],
-  [F2], [], [], [],
-  [F3], [], [], [],
+
+  [F1],
+  [L2 is the bottleneck: it receives 75% of dispatched tickets and every
+   change.],
+  [Cost (effort) → time],
+  [Utilisation 102% on average and 124% in October; capacity 61 tickets/day
+   for 62 arriving. L2 is short ≈10 h a month on average and ≈143 h in
+   October.],
+
+  [F2],
+  [Tickets spend almost all their time waiting: dispatcher rounds, no skills
+   matrix, no escalation limits, clients not chased.],
+  [Time],
+  [88% of cycle time is waiting; 6 of 8 tickets miss the target;
+   T-2025-02989 waited for two rounds.],
+
+  [F3],
+  [Two specialists are single points of failure: network and data-centre
+   tickets skip L2 and stop when the specialist is away.],
+  [Flexibility → time],
+  [65% and 40% routed straight to L3 (Exhibit 7); T-2025-01871 waited 73.8 h
+   (15 days); L3 at 102% in the peak.],
+
+  [F4],
+  [The SLA does not measure real quality: "resolution" stops at the start of
+   work, priorities are lowered, 24x7 clients are counted in business hours.],
+  [Quality],
+  [99.57% reported vs. 6 of 8 late; 62% tacit closures (≈9,600 tickets a year
+   unconfirmed); 38% first-contact resolution vs. 80% for client C.],
+
+  [F5],
+  [Work without value at intake: retyping e-mails and calls, reviewing every
+   classification, self-clearing alarms, internal tickets.],
+  [Cost (L1)],
+  [NVA is 11% of work per ticket (≈147 h a month); ≈58 self-clearing alarms a
+   month; L1 at 89% on average and 108% in the peak.],
+
+  [F6],
+  [Decisions tied to fixed windows: CISO 17:00--18:00, CAB on Tuesdays, 24x7
+   changes after 20:00, no independent change control.],
+  [Time, quality (NIS2, ISO 27001)],
+  [T-2025-04805 waited 5.2 h for the CISO; T-2025-04462 waited 7.3 h for the
+   20:00 window and L3-NET approved its own change.],
+
+  [F7],
+  [Applications: engineers without capacity, and measurement that is not
+   compatible with infrastructure (separate tool, inconsistent tiers, hours in
+   spreadsheets).],
+  [Cost, flexibility, quality],
+  [Engineers at 119%, short ≈126 h a month; SLA compliance has no value
+   (Exhibit 4).],
+
+  [F8],
+  [Applications: on-call starts only by phone, so a blocker opened in the
+   portal after hours waits for the next day.],
+  [Time],
+  [DOCF-3702: opened at 19:42, triaged at 9:04; 9.2 h for a 4 h target.],
 )
 
+The starting values for Part 3 are a process capacity of 61 tickets/day for
+62 arriving (L2 bottleneck), a cycle-time efficiency of 12% and 119%
+utilisation of the applications engineers.
 // =====================================================================
 = Part 3: Process Redesign
 
