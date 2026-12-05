@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bioc="http://bpmn.io/schema/bpmn/biocolor/1.0" xmlns:color="http://www.omg.org/spec/BPMN/non-normative/color/1.0" id="defs_tessera_case" targetNamespace="http://tessera.example/bpm" exporter="Camunda Modeler" exporterVersion="5.39.0">
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bioc="http://bpmn.io/schema/bpmn/biocolor/1.0" xmlns:color="http://www.omg.org/spec/BPMN/non-normative/color/1.0" id="defs_tessera_case" targetNamespace="http://tessera.example/bpm" exporter="Camunda Modeler" exporterVersion="5.53.0">
   <bpmn:collaboration id="collab_tessera">
     <bpmn:documentation>AS-IS processes as described in case BPM-2026-02 (Scaling the Service Desk at Tessera Managed Services A): BPMN-1, the documented process.</bpmn:documentation>
     <bpmn:participant id="p_client" name="Client" />
@@ -28,10 +28,10 @@
     <bpmn:laneSet id="proc_apps_lanes">
       <bpmn:lane id="la_sys" name="Jira service desk">
         <bpmn:flowNodeRef>sa_portal</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>ica_7d</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>ea_closed</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>ta_create</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>ta_close</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ica_7d</bpmn:flowNodeRef>
       </bpmn:lane>
       <bpmn:lane id="la_bc" name="Business consultants (triage, operational managers)">
         <bpmn:flowNodeRef>sa_email</bpmn:flowNodeRef>
@@ -180,6 +180,7 @@
       <bpmn:outgoing>proc_apps_f38</bpmn:outgoing>
     </bpmn:userTask>
     <bpmn:serviceTask id="ta_close" name="Close Issue">
+      <bpmn:documentation>Closes the Issue, if it was previously created/registered, if not (e.g.: Critical Outage On Call (Phoned through)) registers the Issue and then closes it.</bpmn:documentation>
       <bpmn:incoming>proc_apps_f43</bpmn:incoming>
       <bpmn:outgoing>proc_apps_f44</bpmn:outgoing>
     </bpmn:serviceTask>
@@ -248,13 +249,6 @@
     <bpmn:endEvent id="ea_closed" name="Issue closed">
       <bpmn:incoming>Flow_1q31bhu</bpmn:incoming>
     </bpmn:endEvent>
-    <bpmn:intermediateCatchEvent id="ica_7d" name="7 days after resolution">
-      <bpmn:incoming>Flow_1hwi6nm</bpmn:incoming>
-      <bpmn:outgoing>proc_apps_f43</bpmn:outgoing>
-      <bpmn:timerEventDefinition id="ica_7d_def">
-        <bpmn:timeDuration xsi:type="bpmn:tFormalExpression">P7D</bpmn:timeDuration>
-      </bpmn:timerEventDefinition>
-    </bpmn:intermediateCatchEvent>
     <bpmn:exclusiveGateway id="ga_res_in" name="">
       <bpmn:incoming>proc_apps_f33</bpmn:incoming>
       <bpmn:incoming>proc_apps_f34</bpmn:incoming>
@@ -430,6 +424,13 @@
       <bpmn:sequenceFlow id="Flow_13b29vc" sourceRef="Gateway_16zhqd4" targetRef="ta_triage" />
     </bpmn:subProcess>
     <bpmn:sequenceFlow id="Flow_1kth3u2" sourceRef="Activity_1yb89tc" targetRef="ga_pool" />
+    <bpmn:intermediateCatchEvent id="ica_7d" name="7 days after resolution">
+      <bpmn:incoming>Flow_1hwi6nm</bpmn:incoming>
+      <bpmn:outgoing>proc_apps_f43</bpmn:outgoing>
+      <bpmn:timerEventDefinition id="ica_7d_def">
+        <bpmn:timeDuration xsi:type="bpmn:tFormalExpression">P7D</bpmn:timeDuration>
+      </bpmn:timerEventDefinition>
+    </bpmn:intermediateCatchEvent>
   </bpmn:process>
   <bpmndi:BPMNDiagram id="diagram_tessera">
     <bpmndi:BPMNPlane id="plane_tessera" bpmnElement="collab_tessera">
@@ -452,133 +453,78 @@
         <dc:Bounds x="190" y="155" width="4550" height="150" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="sa_portal_di" bpmnElement="sa_portal">
-        <dc:Bounds x="262" y="212" width="36" height="36" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="243" y="252" width="75" height="27" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="sa_email_di" bpmnElement="sa_email">
-        <dc:Bounds x="480" y="362" width="36" height="36" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="455" y="402" width="86" height="27" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="ga_in_di" bpmnElement="ga_in" isMarkerVisible="true">
-        <dc:Bounds x="815" y="355" width="50" height="50" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="785" y="409" width="110" height="40" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="ga_2d_di" bpmnElement="ga_2d" isMarkerVisible="true">
-        <dc:Bounds x="1655" y="865" width="50" height="50" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="1625" y="919" width="110" height="40" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="ga_work_in_di" bpmnElement="ga_work_in" isMarkerVisible="true">
-        <dc:Bounds x="2355" y="745" width="50" height="50" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="2325" y="799" width="110" height="40" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="ga_out_di" bpmnElement="ga_out" isMarkerVisible="true">
-        <dc:Bounds x="2595" y="745" width="50" height="50" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="2595" y="799" width="51" height="14" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="ica_vendor_di" bpmnElement="ica_vendor">
-        <dc:Bounds x="3062" y="1112" width="36" height="36" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="3108" y="1123" width="88" height="14" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="ga_model_di" bpmnElement="ga_model" isMarkerVisible="true">
-        <dc:Bounds x="2785" y="745" width="50" height="50" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="2766" y="799" width="88" height="14" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="ica_applied_di" bpmnElement="ica_applied">
-        <dc:Bounds x="3062" y="752" width="36" height="36" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="3037" y="792" width="87" height="27" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="sa_phone_di" bpmnElement="sa_phone">
-        <dc:Bounds x="3202" y="992" width="36" height="36" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="3175" y="1032" width="90" height="40" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="ga_res_in_di" bpmnElement="ga_res_in" isMarkerVisible="true">
-        <dc:Bounds x="3475" y="745" width="50" height="50" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="3445" y="799" width="110" height="40" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="ica_7d_di" bpmnElement="ica_7d">
-        <dc:Bounds x="4182" y="212" width="36" height="36" />
+        <dc:Bounds x="4052" y="212" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="4171" y="252" width="58" height="27" />
+          <dc:Bounds x="4041" y="252" width="58" height="27" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="ea_closed_di" bpmnElement="ea_closed">
-        <dc:Bounds x="4462" y="212" width="36" height="36" />
+      <bpmndi:BPMNShape id="esp_tpr_di" bpmnElement="esp_tpr" isExpanded="true" bioc:stroke="#0d4372" bioc:fill="#bbdefb" color:background-color="#bbdefb" color:border-color="#0d4372">
+        <dc:Bounds x="2450" y="330" width="430" height="134" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="tr_start_di" bpmnElement="tr_start">
+        <dc:Bounds x="2480" y="379" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="4449" y="188" width="62" height="14" />
+          <dc:Bounds x="2456" y="419" width="84" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="sa_phone_bh_di" bpmnElement="sa_phone_bh">
-        <dc:Bounds x="320" y="482" width="36" height="36" />
+      <bpmndi:BPMNShape id="tr_win_di" bpmnElement="tr_win">
+        <dc:Bounds x="2712" y="379" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="293" y="522" width="90" height="27" />
+          <dc:Bounds x="2699" y="419" width="63" height="27" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="ga_reg_in_di" bpmnElement="ga_reg_in" isMarkerVisible="true">
-        <dc:Bounds x="560" y="355" width="50" height="50" />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="ga_mod_in_di" bpmnElement="ga_mod_in" isMarkerVisible="true">
-        <dc:Bounds x="2690" y="745" width="50" height="50" />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="ga_chgreq_di" bpmnElement="ga_chgreq" isMarkerVisible="true">
-        <dc:Bounds x="2915" y="865" width="50" height="50" />
+      <bpmndi:BPMNShape id="tr_end_di" bpmnElement="tr_end">
+        <dc:Bounds x="2812" y="379" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="2895" y="919" width="90" height="27" />
+          <dc:Bounds x="2792" y="419" width="76" height="27" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="ica_chg_appr_di" bpmnElement="ica_chg_appr">
-        <dc:Bounds x="3150" y="872" width="36" height="36" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="3124" y="912" width="89" height="27" />
-        </bpmndi:BPMNLabel>
+      <bpmndi:BPMNShape id="Activity_1bzoszq_di" bpmnElement="tr_send">
+        <dc:Bounds x="2560" y="357" width="100" height="80" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="ga_dep_in_di" bpmnElement="ga_dep_in" isMarkerVisible="true">
-        <dc:Bounds x="3225" y="865" width="50" height="50" />
+      <bpmndi:BPMNEdge id="sf_fx24_di" bpmnElement="sf_fx24">
+        <di:waypoint x="2516" y="397" />
+        <di:waypoint x="2560" y="397" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="sf_fx25_di" bpmnElement="sf_fx25">
+        <di:waypoint x="2660" y="397" />
+        <di:waypoint x="2712" y="397" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="sf_fx26_di" bpmnElement="sf_fx26">
+        <di:waypoint x="2748" y="397" />
+        <di:waypoint x="2812" y="397" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Activity_1b6la4w_di" bpmnElement="ta_recommend">
+        <dc:Bounds x="2890" y="730" width="100" height="80" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="ea_rej_di" bpmnElement="ea_rej">
-        <dc:Bounds x="2362" y="475" width="36" height="36" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="2350" y="515" width="60" height="27" />
-        </bpmndi:BPMNLabel>
+      <bpmndi:BPMNShape id="Activity_1kwu1w4_di" bpmnElement="ta_req_chg">
+        <dc:Bounds x="3010" y="850" width="100" height="80" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Event_00807ly_di" bpmnElement="Event_00807ly">
-        <dc:Bounds x="2292" y="555" width="36" height="36" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="2268" y="598" width="85" height="27" />
-        </bpmndi:BPMNLabel>
+      <bpmndi:BPMNShape id="Activity_0cneld0_di" bpmnElement="ta_oncall">
+        <dc:Bounds x="3310" y="970" width="100" height="80" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="ica_rej_di" bpmnElement="ica_rej">
-        <dc:Bounds x="2222" y="475" width="36" height="36" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="2196" y="515" width="88" height="27" />
-        </bpmndi:BPMNLabel>
+      <bpmndi:BPMNShape id="Activity_1jnt1mv_di" bpmnElement="ta_deploy">
+        <dc:Bounds x="3340" y="850" width="100" height="80" />
+        <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="ica_def_di" bpmnElement="ica_def">
-        <dc:Bounds x="2140" y="555" width="36" height="36" />
+      <bpmndi:BPMNShape id="Activity_1epeiyr_di" bpmnElement="ta_hours">
+        <dc:Bounds x="3870" y="730" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0nn7nns_di" bpmnElement="ta_resolve">
+        <dc:Bounds x="3590" y="730" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1mnosuu_di" bpmnElement="ta_close">
+        <dc:Bounds x="4290" y="190" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_094obwr_di" bpmnElement="ta_create">
+        <dc:Bounds x="370" y="190" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="eva_appr_di" bpmnElement="eva_appr">
+        <dc:Bounds x="1975" y="425" width="50" height="50" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="2116" y="595" width="84" height="27" />
+          <dc:Bounds x="1945" y="529" width="110" height="40" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="ica_appr_di" bpmnElement="ica_appr">
@@ -587,36 +533,128 @@
           <dc:Bounds x="2075.5" y="421" width="49" height="40" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="eva_appr_di" bpmnElement="eva_appr">
-        <dc:Bounds x="1975" y="425" width="50" height="50" />
+      <bpmndi:BPMNShape id="ica_def_di" bpmnElement="ica_def">
+        <dc:Bounds x="2140" y="555" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1945" y="529" width="110" height="40" />
+          <dc:Bounds x="2116" y="595" width="84" height="27" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Activity_094obwr_di" bpmnElement="ta_create">
-        <dc:Bounds x="370" y="190" width="100" height="80" />
+      <bpmndi:BPMNShape id="ica_rej_di" bpmnElement="ica_rej">
+        <dc:Bounds x="2222" y="475" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2196" y="515" width="88" height="27" />
+        </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Activity_1mnosuu_di" bpmnElement="ta_close">
-        <dc:Bounds x="4290" y="190" width="100" height="80" />
+      <bpmndi:BPMNShape id="Event_00807ly_di" bpmnElement="Event_00807ly">
+        <dc:Bounds x="2292" y="555" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2268" y="598" width="85" height="27" />
+        </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Activity_0nn7nns_di" bpmnElement="ta_resolve">
-        <dc:Bounds x="3590" y="730" width="100" height="80" />
+      <bpmndi:BPMNShape id="ea_rej_di" bpmnElement="ea_rej">
+        <dc:Bounds x="2362" y="475" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2350" y="515" width="60" height="27" />
+        </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Activity_1epeiyr_di" bpmnElement="ta_hours">
-        <dc:Bounds x="3870" y="730" width="100" height="80" />
+      <bpmndi:BPMNShape id="ga_dep_in_di" bpmnElement="ga_dep_in" isMarkerVisible="true">
+        <dc:Bounds x="3225" y="865" width="50" height="50" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Activity_1jnt1mv_di" bpmnElement="ta_deploy">
-        <dc:Bounds x="3340" y="850" width="100" height="80" />
-        <bpmndi:BPMNLabel />
+      <bpmndi:BPMNShape id="ica_chg_appr_di" bpmnElement="ica_chg_appr">
+        <dc:Bounds x="3150" y="872" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3124" y="912" width="89" height="27" />
+        </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Activity_0cneld0_di" bpmnElement="ta_oncall">
-        <dc:Bounds x="3310" y="970" width="100" height="80" />
+      <bpmndi:BPMNShape id="ga_chgreq_di" bpmnElement="ga_chgreq" isMarkerVisible="true">
+        <dc:Bounds x="2915" y="865" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2895" y="919" width="90" height="27" />
+        </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Activity_1kwu1w4_di" bpmnElement="ta_req_chg">
-        <dc:Bounds x="3010" y="850" width="100" height="80" />
+      <bpmndi:BPMNShape id="ga_mod_in_di" bpmnElement="ga_mod_in" isMarkerVisible="true">
+        <dc:Bounds x="2690" y="745" width="50" height="50" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Activity_1b6la4w_di" bpmnElement="ta_recommend">
-        <dc:Bounds x="2890" y="730" width="100" height="80" />
+      <bpmndi:BPMNShape id="ga_reg_in_di" bpmnElement="ga_reg_in" isMarkerVisible="true">
+        <dc:Bounds x="560" y="355" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="sa_phone_bh_di" bpmnElement="sa_phone_bh">
+        <dc:Bounds x="320" y="482" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="293" y="522" width="90" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ea_closed_di" bpmnElement="ea_closed">
+        <dc:Bounds x="4462" y="212" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="4449" y="188" width="62" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ga_res_in_di" bpmnElement="ga_res_in" isMarkerVisible="true">
+        <dc:Bounds x="3475" y="745" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3445" y="799" width="110" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="sa_phone_di" bpmnElement="sa_phone">
+        <dc:Bounds x="3202" y="992" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3175" y="1032" width="90" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ica_applied_di" bpmnElement="ica_applied">
+        <dc:Bounds x="3062" y="752" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3037" y="792" width="87" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ga_model_di" bpmnElement="ga_model" isMarkerVisible="true">
+        <dc:Bounds x="2785" y="745" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2766" y="799" width="88" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ica_vendor_di" bpmnElement="ica_vendor">
+        <dc:Bounds x="3062" y="1112" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3108" y="1123" width="88" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ga_out_di" bpmnElement="ga_out" isMarkerVisible="true">
+        <dc:Bounds x="2595" y="745" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2595" y="799" width="51" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ga_work_in_di" bpmnElement="ga_work_in" isMarkerVisible="true">
+        <dc:Bounds x="2355" y="745" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2325" y="799" width="110" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ga_2d_di" bpmnElement="ga_2d" isMarkerVisible="true">
+        <dc:Bounds x="1655" y="865" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1625" y="919" width="110" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ga_in_di" bpmnElement="ga_in" isMarkerVisible="true">
+        <dc:Bounds x="815" y="355" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="785" y="409" width="110" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="sa_email_di" bpmnElement="sa_email">
+        <dc:Bounds x="480" y="362" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="455" y="402" width="86" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="sa_portal_di" bpmnElement="sa_portal">
+        <dc:Bounds x="262" y="212" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="243" y="252" width="75" height="27" />
+        </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Activity_0urt0eh_di" bpmnElement="ta_estimate">
         <dc:Bounds x="1490" y="850" width="100" height="80" />
@@ -666,57 +704,12 @@
           <dc:Bounds x="1345" y="409" width="110" height="40" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="esp_tpr_di" bpmnElement="esp_tpr" isExpanded="true" bioc:stroke="#0d4372" bioc:fill="#bbdefb" color:background-color="#bbdefb" color:border-color="#0d4372">
-        <dc:Bounds x="2450" y="330" width="430" height="134" />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="tr_start_di" bpmnElement="tr_start">
-        <dc:Bounds x="2480" y="379" width="36" height="36" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="2456" y="419" width="84" height="14" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="tr_win_di" bpmnElement="tr_win">
-        <dc:Bounds x="2712" y="379" width="36" height="36" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="2699" y="419" width="63" height="27" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="tr_end_di" bpmnElement="tr_end">
-        <dc:Bounds x="2812" y="379" width="36" height="36" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="2792" y="419" width="76" height="27" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Activity_1bzoszq_di" bpmnElement="tr_send">
-        <dc:Bounds x="2560" y="357" width="100" height="80" />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNEdge id="sf_fx24_di" bpmnElement="sf_fx24">
-        <di:waypoint x="2516" y="397" />
-        <di:waypoint x="2560" y="397" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="sf_fx25_di" bpmnElement="sf_fx25">
-        <di:waypoint x="2660" y="397" />
-        <di:waypoint x="2712" y="397" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="sf_fx26_di" bpmnElement="sf_fx26">
-        <di:waypoint x="2748" y="397" />
-        <di:waypoint x="2812" y="397" />
-      </bpmndi:BPMNEdge>
       <bpmndi:BPMNShape id="Activity_1yb89tc_di" bpmnElement="Activity_1yb89tc" isExpanded="true" bioc:stroke="#0d4372" bioc:fill="#bbdefb" color:background-color="#bbdefb" color:border-color="#0d4372">
         <dc:Bounds x="790" y="430" width="620" height="245" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Event_0oqsev8_di" bpmnElement="Event_0oqsev8">
-        <dc:Bounds x="822" y="537" width="36" height="36" />
-      </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Activity_1r4f54o_di" bpmnElement="ta_triage">
         <dc:Bounds x="920" y="460" width="100" height="80" />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="ica_reply_di" bpmnElement="ica_reply">
-        <dc:Bounds x="1312" y="602" width="36" height="36" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="1357.5" y="606" width="51" height="27" />
-        </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="ga_form_di" bpmnElement="ga_form" isMarkerVisible="true">
         <dc:Bounds x="1075" y="475" width="50" height="50" />
@@ -724,11 +717,20 @@
           <dc:Bounds x="1065" y="409" width="110" height="40" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Event_1du9z6o_di" bpmnElement="Event_1du9z6o">
-        <dc:Bounds x="1262" y="482" width="36" height="36" />
-      </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Activity_1x8sdgm_di" bpmnElement="ta_missing">
         <dc:Bounds x="1140" y="530" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ica_reply_di" bpmnElement="ica_reply">
+        <dc:Bounds x="1312" y="602" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1357.5" y="606" width="51" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_0oqsev8_di" bpmnElement="Event_0oqsev8">
+        <dc:Bounds x="822" y="537" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_1du9z6o_di" bpmnElement="Event_1du9z6o">
+        <dc:Bounds x="1262" y="482" width="36" height="36" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Gateway_16zhqd4_di" bpmnElement="Gateway_16zhqd4" isMarkerVisible="true">
         <dc:Bounds x="945" y="605" width="50" height="50" />
@@ -771,208 +773,54 @@
         <di:waypoint x="970" y="605" />
         <di:waypoint x="970" y="540" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="proc_apps_f1_di" bpmnElement="proc_apps_f1">
-        <di:waypoint x="298" y="230" />
-        <di:waypoint x="370" y="230" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="proc_apps_f2_di" bpmnElement="proc_apps_f2">
-        <di:waypoint x="470" y="230" />
-        <di:waypoint x="840" y="230" />
-        <di:waypoint x="840" y="355" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="proc_apps_f4_di" bpmnElement="proc_apps_f4">
-        <di:waypoint x="750" y="380" />
-        <di:waypoint x="815" y="380" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="proc_apps_f5_di" bpmnElement="proc_apps_f5">
-        <di:waypoint x="840" y="405" />
-        <di:waypoint x="840" y="425" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="proc_apps_f11_di" bpmnElement="proc_apps_f11">
-        <di:waypoint x="1585" y="380" />
-        <di:waypoint x="1540" y="380" />
-        <di:waypoint x="1540" y="850" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="1545" y="388" width="49" height="27" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="proc_apps_f12_di" bpmnElement="proc_apps_f12">
-        <di:waypoint x="1610" y="405" />
-        <di:waypoint x="1610" y="770" />
-        <di:waypoint x="2355" y="770" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="1587" y="487" width="85" height="14" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="proc_apps_f13_di" bpmnElement="proc_apps_f13">
-        <di:waypoint x="1590" y="890" />
-        <di:waypoint x="1655" y="890" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="proc_apps_f14_di" bpmnElement="proc_apps_f14">
-        <di:waypoint x="1680" y="865" />
-        <di:waypoint x="1680" y="450" />
-        <di:waypoint x="1770" y="450" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="1689" y="811" width="86" height="27" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="proc_apps_f15_di" bpmnElement="proc_apps_f15">
-        <di:waypoint x="1705" y="890" />
-        <di:waypoint x="2380" y="890" />
-        <di:waypoint x="2380" y="795" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="1717" y="906" width="86" height="27" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="proc_apps_f19_di" bpmnElement="proc_apps_f19">
-        <di:waypoint x="2118" y="393" />
-        <di:waypoint x="2430" y="393" />
-        <di:waypoint x="2430" y="670" />
-        <di:waypoint x="2380" y="670" />
-        <di:waypoint x="2380" y="745" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="proc_apps_f21_di" bpmnElement="proc_apps_f21">
-        <di:waypoint x="2405" y="770" />
-        <di:waypoint x="2470" y="770" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="proc_apps_f22_di" bpmnElement="proc_apps_f22">
-        <di:waypoint x="2570" y="770" />
-        <di:waypoint x="2595" y="770" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="proc_apps_f24_di" bpmnElement="proc_apps_f24">
-        <di:waypoint x="2620" y="795" />
-        <di:waypoint x="2620" y="1010" />
-        <di:waypoint x="2750" y="1010" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="2627" y="966" width="86" height="27" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="proc_apps_f25_di" bpmnElement="proc_apps_f25">
-        <di:waypoint x="2620" y="795" />
-        <di:waypoint x="2620" y="1130" />
-        <di:waypoint x="2750" y="1130" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="2627" y="1073" width="86" height="53" />
-        </bpmndi:BPMNLabel>
+      <bpmndi:BPMNEdge id="sf_fx23_di" bpmnElement="sf_fx23">
+        <di:waypoint x="3950" y="730" />
+        <di:waypoint x="3950" y="600" />
+        <di:waypoint x="4020" y="600" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="proc_apps_f26_di" bpmnElement="proc_apps_f26">
         <di:waypoint x="2750" y="1010" />
         <di:waypoint x="2390" y="1010" />
         <di:waypoint x="2390" y="1240" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="proc_apps_f28_di" bpmnElement="proc_apps_f28">
-        <di:waypoint x="2850" y="1130" />
-        <di:waypoint x="3062" y="1130" />
+      <bpmndi:BPMNEdge id="sf_fx5_di" bpmnElement="sf_fx5">
+        <di:waypoint x="1870" y="450" />
+        <di:waypoint x="1975" y="450" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="proc_apps_f30_di" bpmnElement="proc_apps_f30">
-        <di:waypoint x="2835" y="770" />
-        <di:waypoint x="2890" y="770" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="2814" y="716" width="73" height="14" />
-        </bpmndi:BPMNLabel>
+      <bpmndi:BPMNEdge id="proc_apps_f17_di" bpmnElement="proc_apps_f17">
+        <di:waypoint x="2000" y="425" />
+        <di:waypoint x="2000" y="393" />
+        <di:waypoint x="2082" y="393" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="proc_apps_f32_di" bpmnElement="proc_apps_f32">
-        <di:waypoint x="2990" y="770" />
-        <di:waypoint x="3062" y="770" />
+      <bpmndi:BPMNEdge id="sf_fx7_di" bpmnElement="sf_fx7">
+        <di:waypoint x="2000" y="475" />
+        <di:waypoint x="2000" y="573" />
+        <di:waypoint x="2140" y="573" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="proc_apps_f33_di" bpmnElement="proc_apps_f33">
-        <di:waypoint x="3098" y="770" />
-        <di:waypoint x="3475" y="770" />
+      <bpmndi:BPMNEdge id="proc_apps_f18_di" bpmnElement="proc_apps_f18">
+        <di:waypoint x="2000" y="475" />
+        <di:waypoint x="2000" y="493" />
+        <di:waypoint x="2222" y="493" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="proc_apps_f34_di" bpmnElement="proc_apps_f34">
-        <di:waypoint x="3440" y="890" />
-        <di:waypoint x="3500" y="890" />
-        <di:waypoint x="3500" y="795" />
+      <bpmndi:BPMNEdge id="Flow_1p7gf8b_di" bpmnElement="Flow_1p7gf8b">
+        <di:waypoint x="2176" y="573" />
+        <di:waypoint x="2292" y="573" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="proc_apps_f35_di" bpmnElement="proc_apps_f35">
-        <di:waypoint x="3238" y="1010" />
-        <di:waypoint x="3310" y="1010" />
+      <bpmndi:BPMNEdge id="proc_apps_f20_di" bpmnElement="proc_apps_f20">
+        <di:waypoint x="2258" y="493" />
+        <di:waypoint x="2362" y="493" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="proc_apps_f36_di" bpmnElement="proc_apps_f36">
-        <di:waypoint x="3410" y="1010" />
-        <di:waypoint x="3500" y="1010" />
-        <di:waypoint x="3500" y="795" />
+      <bpmndi:BPMNEdge id="sf_fx19_di" bpmnElement="sf_fx19">
+        <di:waypoint x="3275" y="890" />
+        <di:waypoint x="3340" y="890" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="proc_apps_f37_di" bpmnElement="proc_apps_f37">
-        <di:waypoint x="3525" y="770" />
-        <di:waypoint x="3590" y="770" />
+      <bpmndi:BPMNEdge id="sf_fx18_di" bpmnElement="sf_fx18">
+        <di:waypoint x="3186" y="890" />
+        <di:waypoint x="3225" y="890" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="proc_apps_f38_di" bpmnElement="proc_apps_f38">
-        <di:waypoint x="3690" y="770" />
-        <di:waypoint x="3780" y="770" />
-        <di:waypoint x="3780" y="380" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="proc_apps_f40_di" bpmnElement="proc_apps_f40">
-        <di:waypoint x="4095" y="355" />
-        <di:waypoint x="4220" y="355" />
-        <di:waypoint x="4220" y="445" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="4097" y="333" width="85" height="14" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="proc_apps_f41_di" bpmnElement="proc_apps_f41">
-        <di:waypoint x="4120" y="600" />
-        <di:waypoint x="4220" y="600" />
-        <di:waypoint x="4220" y="495" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="proc_apps_f43_di" bpmnElement="proc_apps_f43">
-        <di:waypoint x="4218" y="230" />
-        <di:waypoint x="4290" y="230" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="proc_apps_f44_di" bpmnElement="proc_apps_f44">
-        <di:waypoint x="4340" y="270" />
-        <di:waypoint x="4340" y="330" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="sf_fx1_di" bpmnElement="sf_fx1">
-        <di:waypoint x="516" y="380" />
-        <di:waypoint x="560" y="380" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="sf_fx2_di" bpmnElement="sf_fx2">
-        <di:waypoint x="356" y="500" />
-        <di:waypoint x="585" y="500" />
-        <di:waypoint x="585" y="405" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="sf_fx3_di" bpmnElement="sf_fx3">
-        <di:waypoint x="610" y="380" />
-        <di:waypoint x="650" y="380" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="sf_fx10_di" bpmnElement="sf_fx10">
-        <di:waypoint x="2645" y="770" />
-        <di:waypoint x="2690" y="770" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="2637" y="736" width="65" height="27" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="sf_fx11_di" bpmnElement="sf_fx11">
-        <di:waypoint x="2450" y="1240" />
-        <di:waypoint x="2450" y="960" />
-        <di:waypoint x="2715" y="960" />
-        <di:waypoint x="2715" y="795" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="sf_fx12_di" bpmnElement="sf_fx12">
-        <di:waypoint x="3080" y="1112" />
-        <di:waypoint x="3080" y="960" />
-        <di:waypoint x="2715" y="960" />
-        <di:waypoint x="2715" y="795" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="sf_fx13_di" bpmnElement="sf_fx13">
-        <di:waypoint x="2740" y="770" />
-        <di:waypoint x="2785" y="770" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="sf_fx14_di" bpmnElement="sf_fx14">
-        <di:waypoint x="2810" y="795" />
-        <di:waypoint x="2810" y="890" />
-        <di:waypoint x="2915" y="890" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="2829" y="856" width="63" height="27" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="sf_fx15_di" bpmnElement="sf_fx15">
-        <di:waypoint x="2965" y="890" />
-        <di:waypoint x="3010" y="890" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="2932" y="853" width="76" height="14" />
-        </bpmndi:BPMNLabel>
+      <bpmndi:BPMNEdge id="sf_fx17_di" bpmnElement="sf_fx17">
+        <di:waypoint x="3110" y="890" />
+        <di:waypoint x="3150" y="890" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="sf_fx16_di" bpmnElement="sf_fx16">
         <di:waypoint x="2940" y="915" />
@@ -983,17 +831,35 @@
           <dc:Bounds x="2943" y="916" width="75" height="27" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="sf_fx17_di" bpmnElement="sf_fx17">
-        <di:waypoint x="3110" y="890" />
-        <di:waypoint x="3150" y="890" />
+      <bpmndi:BPMNEdge id="sf_fx15_di" bpmnElement="sf_fx15">
+        <di:waypoint x="2965" y="890" />
+        <di:waypoint x="3010" y="890" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2932" y="853" width="76" height="14" />
+        </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="sf_fx18_di" bpmnElement="sf_fx18">
-        <di:waypoint x="3186" y="890" />
-        <di:waypoint x="3225" y="890" />
+      <bpmndi:BPMNEdge id="sf_fx11_di" bpmnElement="sf_fx11">
+        <di:waypoint x="2450" y="1240" />
+        <di:waypoint x="2450" y="960" />
+        <di:waypoint x="2715" y="960" />
+        <di:waypoint x="2715" y="795" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="sf_fx19_di" bpmnElement="sf_fx19">
-        <di:waypoint x="3275" y="890" />
-        <di:waypoint x="3340" y="890" />
+      <bpmndi:BPMNEdge id="sf_fx3_di" bpmnElement="sf_fx3">
+        <di:waypoint x="610" y="380" />
+        <di:waypoint x="650" y="380" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="sf_fx2_di" bpmnElement="sf_fx2">
+        <di:waypoint x="356" y="500" />
+        <di:waypoint x="585" y="500" />
+        <di:waypoint x="585" y="405" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="proc_apps_f44_di" bpmnElement="proc_apps_f44">
+        <di:waypoint x="4340" y="270" />
+        <di:waypoint x="4340" y="330" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="proc_apps_f43_di" bpmnElement="proc_apps_f43">
+        <di:waypoint x="4088" y="230" />
+        <di:waypoint x="4290" y="230" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="sf_fx22_di" bpmnElement="sf_fx22">
         <di:waypoint x="4070" y="380" />
@@ -1004,37 +870,156 @@
           <dc:Bounds x="4015" y="386" width="49" height="27" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="sf_fx23_di" bpmnElement="sf_fx23">
-        <di:waypoint x="3950" y="730" />
-        <di:waypoint x="3950" y="600" />
-        <di:waypoint x="4020" y="600" />
+      <bpmndi:BPMNEdge id="proc_apps_f38_di" bpmnElement="proc_apps_f38">
+        <di:waypoint x="3690" y="770" />
+        <di:waypoint x="3780" y="770" />
+        <di:waypoint x="3780" y="380" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="proc_apps_f20_di" bpmnElement="proc_apps_f20">
-        <di:waypoint x="2258" y="493" />
-        <di:waypoint x="2362" y="493" />
+      <bpmndi:BPMNEdge id="proc_apps_f37_di" bpmnElement="proc_apps_f37">
+        <di:waypoint x="3525" y="770" />
+        <di:waypoint x="3590" y="770" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_1p7gf8b_di" bpmnElement="Flow_1p7gf8b">
-        <di:waypoint x="2176" y="573" />
-        <di:waypoint x="2292" y="573" />
+      <bpmndi:BPMNEdge id="proc_apps_f36_di" bpmnElement="proc_apps_f36">
+        <di:waypoint x="3410" y="1010" />
+        <di:waypoint x="3500" y="1010" />
+        <di:waypoint x="3500" y="795" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="proc_apps_f18_di" bpmnElement="proc_apps_f18">
-        <di:waypoint x="2000" y="475" />
-        <di:waypoint x="2000" y="493" />
-        <di:waypoint x="2222" y="493" />
+      <bpmndi:BPMNEdge id="proc_apps_f34_di" bpmnElement="proc_apps_f34">
+        <di:waypoint x="3440" y="890" />
+        <di:waypoint x="3500" y="890" />
+        <di:waypoint x="3500" y="795" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="sf_fx7_di" bpmnElement="sf_fx7">
-        <di:waypoint x="2000" y="475" />
-        <di:waypoint x="2000" y="573" />
-        <di:waypoint x="2140" y="573" />
+      <bpmndi:BPMNEdge id="proc_apps_f35_di" bpmnElement="proc_apps_f35">
+        <di:waypoint x="3238" y="1010" />
+        <di:waypoint x="3310" y="1010" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="proc_apps_f17_di" bpmnElement="proc_apps_f17">
-        <di:waypoint x="2000" y="425" />
-        <di:waypoint x="2000" y="393" />
-        <di:waypoint x="2082" y="393" />
+      <bpmndi:BPMNEdge id="proc_apps_f33_di" bpmnElement="proc_apps_f33">
+        <di:waypoint x="3098" y="770" />
+        <di:waypoint x="3475" y="770" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="sf_fx5_di" bpmnElement="sf_fx5">
-        <di:waypoint x="1870" y="450" />
-        <di:waypoint x="1975" y="450" />
+      <bpmndi:BPMNEdge id="proc_apps_f32_di" bpmnElement="proc_apps_f32">
+        <di:waypoint x="2990" y="770" />
+        <di:waypoint x="3062" y="770" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="sf_fx14_di" bpmnElement="sf_fx14">
+        <di:waypoint x="2810" y="795" />
+        <di:waypoint x="2810" y="890" />
+        <di:waypoint x="2915" y="890" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2829" y="856" width="63" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="proc_apps_f30_di" bpmnElement="proc_apps_f30">
+        <di:waypoint x="2835" y="770" />
+        <di:waypoint x="2890" y="770" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2814" y="716" width="73" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="sf_fx13_di" bpmnElement="sf_fx13">
+        <di:waypoint x="2740" y="770" />
+        <di:waypoint x="2785" y="770" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="sf_fx12_di" bpmnElement="sf_fx12">
+        <di:waypoint x="3080" y="1112" />
+        <di:waypoint x="3080" y="960" />
+        <di:waypoint x="2715" y="960" />
+        <di:waypoint x="2715" y="795" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="proc_apps_f28_di" bpmnElement="proc_apps_f28">
+        <di:waypoint x="2850" y="1130" />
+        <di:waypoint x="3062" y="1130" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="sf_fx10_di" bpmnElement="sf_fx10">
+        <di:waypoint x="2645" y="770" />
+        <di:waypoint x="2690" y="770" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2637" y="736" width="65" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="proc_apps_f25_di" bpmnElement="proc_apps_f25">
+        <di:waypoint x="2620" y="795" />
+        <di:waypoint x="2620" y="1130" />
+        <di:waypoint x="2750" y="1130" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2627" y="1073" width="86" height="53" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="proc_apps_f24_di" bpmnElement="proc_apps_f24">
+        <di:waypoint x="2620" y="795" />
+        <di:waypoint x="2620" y="1010" />
+        <di:waypoint x="2750" y="1010" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2627" y="966" width="86" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="proc_apps_f22_di" bpmnElement="proc_apps_f22">
+        <di:waypoint x="2570" y="770" />
+        <di:waypoint x="2595" y="770" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="proc_apps_f21_di" bpmnElement="proc_apps_f21">
+        <di:waypoint x="2405" y="770" />
+        <di:waypoint x="2470" y="770" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="proc_apps_f19_di" bpmnElement="proc_apps_f19">
+        <di:waypoint x="2118" y="393" />
+        <di:waypoint x="2430" y="393" />
+        <di:waypoint x="2430" y="670" />
+        <di:waypoint x="2380" y="670" />
+        <di:waypoint x="2380" y="745" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="proc_apps_f15_di" bpmnElement="proc_apps_f15">
+        <di:waypoint x="1705" y="890" />
+        <di:waypoint x="2380" y="890" />
+        <di:waypoint x="2380" y="795" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1717" y="906" width="86" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="proc_apps_f14_di" bpmnElement="proc_apps_f14">
+        <di:waypoint x="1680" y="865" />
+        <di:waypoint x="1680" y="450" />
+        <di:waypoint x="1770" y="450" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1689" y="811" width="86" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="proc_apps_f13_di" bpmnElement="proc_apps_f13">
+        <di:waypoint x="1590" y="890" />
+        <di:waypoint x="1655" y="890" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="proc_apps_f12_di" bpmnElement="proc_apps_f12">
+        <di:waypoint x="1610" y="405" />
+        <di:waypoint x="1610" y="770" />
+        <di:waypoint x="2355" y="770" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1587" y="487" width="85" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="proc_apps_f11_di" bpmnElement="proc_apps_f11">
+        <di:waypoint x="1585" y="380" />
+        <di:waypoint x="1540" y="380" />
+        <di:waypoint x="1540" y="850" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1545" y="388" width="49" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="proc_apps_f4_di" bpmnElement="proc_apps_f4">
+        <di:waypoint x="750" y="380" />
+        <di:waypoint x="815" y="380" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="proc_apps_f2_di" bpmnElement="proc_apps_f2">
+        <di:waypoint x="470" y="230" />
+        <di:waypoint x="840" y="230" />
+        <di:waypoint x="840" y="355" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="sf_fx1_di" bpmnElement="sf_fx1">
+        <di:waypoint x="516" y="380" />
+        <di:waypoint x="560" y="380" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="proc_apps_f1_di" bpmnElement="proc_apps_f1">
+        <di:waypoint x="298" y="230" />
+        <di:waypoint x="370" y="230" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_1fbdi5t_di" bpmnElement="Flow_1fbdi5t">
         <di:waypoint x="3805" y="355" />
@@ -1043,7 +1028,20 @@
       <bpmndi:BPMNEdge id="Flow_1hwi6nm_di" bpmnElement="Flow_1hwi6nm">
         <di:waypoint x="3780" y="330" />
         <di:waypoint x="3780" y="230" />
-        <di:waypoint x="4182" y="230" />
+        <di:waypoint x="4052" y="230" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="proc_apps_f41_di" bpmnElement="proc_apps_f41">
+        <di:waypoint x="4120" y="600" />
+        <di:waypoint x="4220" y="600" />
+        <di:waypoint x="4220" y="495" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="proc_apps_f40_di" bpmnElement="proc_apps_f40">
+        <di:waypoint x="4095" y="355" />
+        <di:waypoint x="4220" y="355" />
+        <di:waypoint x="4220" y="445" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="4097" y="333" width="85" height="14" />
+        </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_1lopynq_di" bpmnElement="Flow_1lopynq">
         <di:waypoint x="4245" y="470" />
@@ -1054,6 +1052,10 @@
         <di:waypoint x="4365" y="355" />
         <di:waypoint x="4480" y="355" />
         <di:waypoint x="4480" y="248" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="proc_apps_f5_di" bpmnElement="proc_apps_f5">
+        <di:waypoint x="840" y="405" />
+        <di:waypoint x="840" y="425" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_1kth3u2_di" bpmnElement="Flow_1kth3u2">
         <di:waypoint x="1410" y="552" />
