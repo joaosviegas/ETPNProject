@@ -50,7 +50,6 @@ Modelling assumptions: Verify Service and Resolve Ticket are done by the enginee
       <bpmn:lane id="l_sys" name="ITSM platform">
         <bpmn:flowNodeRef>Gateway_02teyx8</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>g_res_ok</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>Event_158t26u</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>t_create</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>t_create_portal</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>ee_alarm</bpmn:flowNodeRef>
@@ -59,6 +58,7 @@ Modelling assumptions: Verify Service and Resolve Ticket are done by the enginee
         <bpmn:flowNodeRef>se_portal</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>t_close_alarm</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Activity_0rel4z3</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Event_158t26u</bpmn:flowNodeRef>
       </bpmn:lane>
       <bpmn:lane id="l_l1" name="Service desk: first line (L1)">
         <bpmn:flowNodeRef>ice_cl1</bpmn:flowNodeRef>
@@ -256,9 +256,6 @@ Modelling assumptions: Verify Service and Resolve Ticket are done by the enginee
       <bpmn:outgoing>Flow_1k9jo2p</bpmn:outgoing>
       <bpmn:outgoing>Flow_00rakxh</bpmn:outgoing>
     </bpmn:exclusiveGateway>
-    <bpmn:endEvent id="Event_158t26u" name="Ticket resolved and closed">
-      <bpmn:incoming>Flow_1k9jo2p</bpmn:incoming>
-    </bpmn:endEvent>
     <bpmn:intermediateCatchEvent id="ice_ciso" name="CISO review slot (17:00h)">
       <bpmn:incoming>sf_fx48</bpmn:incoming>
       <bpmn:outgoing>sf_fx49</bpmn:outgoing>
@@ -805,7 +802,7 @@ DC in 40%. Quick 75% Tri(5, 15, 45), medium 20% Tri(20, 45,
       </bpmn:userTask>
       <bpmn:startEvent id="Event_10qllbg" name="Incident recurred 5 or more times and known solutions did not solve it" isInterrupting="false">
         <bpmn:outgoing>Flow_1x1nr5u</bpmn:outgoing>
-        <bpmn:conditionalEventDefinition id="ConditionalEventDefinition_14b3y55" camunda:variableName="Incident recurred 5 or more times and known solutions did not solve it.">
+        <bpmn:conditionalEventDefinition id="ConditionalEventDefinition_14b3y55" camunda:variableName="">
           <bpmn:condition xsi:type="bpmn:tFormalExpression">Incident recurred 5 or more times and known solutions did not solve it</bpmn:condition>
         </bpmn:conditionalEventDefinition>
       </bpmn:startEvent>
@@ -951,12 +948,8 @@ DC in 40%. Quick 75% Tri(5, 15, 45), medium 20% Tri(20, 45,
     <bpmn:sequenceFlow id="proc_infra_f8" sourceRef="se_email" targetRef="g_l1_in" />
     <bpmn:sequenceFlow id="proc_infra_f6" sourceRef="t_close_alarm" targetRef="ee_alarm" />
     <bpmn:sequenceFlow id="proc_infra_f5" name="alarm cleared by itself" sourceRef="g_alarm" targetRef="t_close_alarm" />
-    <bpmn:userTask id="t_hold_l1" name="Put On Hold (L1)">
-      <bpmn:incoming>sf_fx12</bpmn:incoming>
-      <bpmn:outgoing>sf_fx13</bpmn:outgoing>
-    </bpmn:userTask>
     <bpmn:exclusiveGateway id="Gateway_0oyi3fa" default="proc_infra_f47">
-      <bpmn:documentation>Dsitinguish between incidents (that need to be re-assigned) or raise changes that were not approved, and can be closed.</bpmn:documentation>
+      <bpmn:documentation>Distinguish between incidents (that need to be re-assigned) or raise changes that were not approved, and can be closed.</bpmn:documentation>
       <bpmn:incoming>Flow_1m7r13i</bpmn:incoming>
       <bpmn:outgoing>proc_infra_f47</bpmn:outgoing>
       <bpmn:outgoing>Flow_0iz5ytw</bpmn:outgoing>
@@ -986,6 +979,13 @@ DC in 40%. Quick 75% Tri(5, 15, 45), medium 20% Tri(20, 45,
       <bpmn:messageEventDefinition id="ice_vendor_l2_ed" />
     </bpmn:intermediateCatchEvent>
     <bpmn:sequenceFlow id="sf_fx28" sourceRef="t_vendor_l2" targetRef="ice_vendor_l2" />
+    <bpmn:endEvent id="Event_158t26u" name="Ticket resolved and closed">
+      <bpmn:incoming>Flow_1k9jo2p</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sendTask id="t_hold_l1" name="Put On Hold (L1)">
+      <bpmn:incoming>sf_fx12</bpmn:incoming>
+      <bpmn:outgoing>sf_fx13</bpmn:outgoing>
+    </bpmn:sendTask>
   </bpmn:process>
   <bpmndi:BPMNDiagram id="diagram_tessera">
     <bpmndi:BPMNPlane id="plane_tessera" bpmnElement="collab_tessera">
@@ -1089,12 +1089,6 @@ DC in 40%. Quick 75% Tri(5, 15, 45), medium 20% Tri(20, 45,
           <dc:Bounds x="5144" y="3035" width="73" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Event_158t26u_di" bpmnElement="Event_158t26u">
-        <dc:Bounds x="5252" y="3112" width="36" height="36" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="5233" y="3155" width="74" height="27" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="ice_ciso_di" bpmnElement="ice_ciso">
         <dc:Bounds x="1962" y="137" width="36" height="36" />
         <bpmndi:BPMNLabel>
@@ -1128,7 +1122,7 @@ DC in 40%. Quick 75% Tri(5, 15, 45), medium 20% Tri(20, 45,
       <bpmndi:BPMNShape id="ice_cl1_di" bpmnElement="ice_cl1">
         <dc:Bounds x="2222" y="2627" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="2257" y="2631" width="73" height="27" />
+          <dc:Bounds x="2267.5" y="2631" width="73" height="27" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="g_ver_l1_di" bpmnElement="g_ver_l1" isMarkerVisible="true">
@@ -1327,7 +1321,7 @@ DC in 40%. Quick 75% Tri(5, 15, 45), medium 20% Tri(20, 45,
       <bpmndi:BPMNShape id="se_email_di" bpmnElement="se_email">
         <dc:Bounds x="262" y="2627" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="237" y="2589.5" width="86" height="27" />
+          <dc:Bounds x="237" y="2590" width="86" height="27" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="ee_alarm_di" bpmnElement="ee_alarm">
@@ -1351,7 +1345,7 @@ DC in 40%. Quick 75% Tri(5, 15, 45), medium 20% Tri(20, 45,
       <bpmndi:BPMNShape id="se_portal_di" bpmnElement="se_portal">
         <dc:Bounds x="542" y="2897" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="515" y="2859.5" width="90" height="27" />
+          <dc:Bounds x="515" y="2860" width="90" height="27" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Activity_10sm0cg_di" bpmnElement="t_work_l3">
@@ -1433,6 +1427,15 @@ DC in 40%. Quick 75% Tri(5, 15, 45), medium 20% Tri(20, 45,
           <dc:Bounds x="2836" y="1586" width="88" height="27" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_158t26u_di" bpmnElement="Event_158t26u">
+        <dc:Bounds x="5262" y="3112" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="5243" y="3155" width="74" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1kawl9x_di" bpmnElement="t_hold_l1">
+        <dc:Bounds x="2050" y="2605" width="100" height="80" />
+      </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Activity_04gyhub_di" bpmnElement="Activity_04gyhub" isExpanded="true" bioc:stroke="#0d4372" bioc:fill="#bbdefb" color:background-color="#bbdefb" color:border-color="#0d4372">
         <dc:Bounds x="3240" y="1750" width="515" height="140" />
         <bpmndi:BPMNLabel />
@@ -1509,7 +1512,7 @@ DC in 40%. Quick 75% Tri(5, 15, 45), medium 20% Tri(20, 45,
       <bpmndi:BPMNShape id="ice_survey_di" bpmnElement="ice_survey">
         <dc:Bounds x="4832" y="2997" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="4880" y="3005" width="86" height="27" />
+          <dc:Bounds x="4880" y="3005" width="86" height="40" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="ee_closed_di" bpmnElement="ee_closed">
@@ -1722,7 +1725,7 @@ DC in 40%. Quick 75% Tri(5, 15, 45), medium 20% Tri(20, 45,
       <bpmndi:BPMNShape id="BPMNShape_0rhase9" bpmnElement="Event_0aok0j3">
         <dc:Bounds x="4682" y="2022" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="4676" y="2062" width="49" height="27" />
+          <dc:Bounds x="4676" y="2062" width="49" height="40" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="BPMNShape_15knfxd" bpmnElement="Activity_1jxjg9r">
@@ -1749,9 +1752,6 @@ DC in 40%. Quick 75% Tri(5, 15, 45), medium 20% Tri(20, 45,
         <di:waypoint x="4326" y="2040" />
         <di:waypoint x="4370" y="2040" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNShape id="Activity_0b01qg2_di" bpmnElement="t_hold_l1">
-        <dc:Bounds x="2050" y="2605" width="100" height="80" />
-      </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="proc_infra_f39_di" bpmnElement="proc_infra_f39">
         <di:waypoint x="2850" y="1680" />
         <di:waypoint x="2922" y="1680" />
@@ -1900,9 +1900,9 @@ DC in 40%. Quick 75% Tri(5, 15, 45), medium 20% Tri(20, 45,
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_1k9jo2p_di" bpmnElement="Flow_1k9jo2p">
         <di:waypoint x="5205" y="3130" />
-        <di:waypoint x="5252" y="3130" />
+        <di:waypoint x="5262" y="3130" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="5194" y="3093" width="48" height="27" />
+          <dc:Bounds x="5206" y="3080" width="48" height="40" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_00rakxh_di" bpmnElement="Flow_00rakxh">
@@ -1911,7 +1911,7 @@ DC in 40%. Quick 75% Tri(5, 15, 45), medium 20% Tri(20, 45,
         <di:waypoint x="1455" y="3220" />
         <di:waypoint x="1455" y="2010" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="5105" y="3173" width="90" height="14" />
+          <dc:Bounds x="5085" y="3187" width="90" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="sf_fx48_di" bpmnElement="sf_fx48">
@@ -2076,7 +2076,7 @@ DC in 40%. Quick 75% Tri(5, 15, 45), medium 20% Tri(20, 45,
         <di:waypoint x="1960" y="2645" />
         <di:waypoint x="2050" y="2645" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1981" y="2530" width="78" height="14" />
+          <dc:Bounds x="1981" y="2530" width="78" height="27" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="sf_fx11_di" bpmnElement="sf_fx11">

@@ -364,11 +364,6 @@
       <bpmn:incoming>proc_apps_f44</bpmn:incoming>
       <bpmn:outgoing>Flow_1q31bhu</bpmn:outgoing>
     </bpmn:parallelGateway>
-    <bpmn:userTask id="ta_vendor" name="Open Vendor Case">
-      <bpmn:documentation>Document-capture components.</bpmn:documentation>
-      <bpmn:incoming>proc_apps_f25</bpmn:incoming>
-      <bpmn:outgoing>proc_apps_f28</bpmn:outgoing>
-    </bpmn:userTask>
     <bpmn:userTask id="ta_prod" name="Work on Issue (App L3)">
       <bpmn:documentation>Product development team. Tri(2, 4, 16) h.</bpmn:documentation>
       <bpmn:incoming>proc_apps_f26</bpmn:incoming>
@@ -431,6 +426,11 @@
         <bpmn:timeDuration xsi:type="bpmn:tFormalExpression">P7D</bpmn:timeDuration>
       </bpmn:timerEventDefinition>
     </bpmn:intermediateCatchEvent>
+    <bpmn:sendTask id="ta_vendor" name="Open Vendor Case">
+      <bpmn:documentation>Document-capture components.</bpmn:documentation>
+      <bpmn:incoming>proc_apps_f25</bpmn:incoming>
+      <bpmn:outgoing>proc_apps_f28</bpmn:outgoing>
+    </bpmn:sendTask>
   </bpmn:process>
   <bpmndi:BPMNDiagram id="diagram_tessera">
     <bpmndi:BPMNPlane id="plane_tessera" bpmnElement="collab_tessera">
@@ -458,6 +458,9 @@
         <bpmndi:BPMNLabel>
           <dc:Bounds x="4041" y="252" width="58" height="27" />
         </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1vrqx1z_di" bpmnElement="ta_vendor">
+        <dc:Bounds x="2750" y="1090" width="100" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="esp_tpr_di" bpmnElement="esp_tpr" isExpanded="true" bioc:stroke="#0d4372" bioc:fill="#bbdefb" color:background-color="#bbdefb" color:border-color="#0d4372">
         <dc:Bounds x="2450" y="330" width="430" height="134" />
@@ -691,9 +694,6 @@
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Gateway_1985mvy_di" bpmnElement="Gateway_0px5l3v">
         <dc:Bounds x="4315" y="330" width="50" height="50" />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Activity_14yr2c7_di" bpmnElement="ta_vendor">
-        <dc:Bounds x="2750" y="1090" width="100" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Activity_000fetz_di" bpmnElement="ta_prod">
         <dc:Bounds x="2370" y="1240" width="100" height="80" />
@@ -934,7 +934,7 @@
         <di:waypoint x="2645" y="770" />
         <di:waypoint x="2690" y="770" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="2637" y="736" width="65" height="27" />
+          <dc:Bounds x="2637" y="720" width="65" height="40" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="proc_apps_f25_di" bpmnElement="proc_apps_f25">
@@ -942,7 +942,7 @@
         <di:waypoint x="2620" y="1130" />
         <di:waypoint x="2750" y="1130" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="2627" y="1073" width="86" height="53" />
+          <dc:Bounds x="2627" y="1073" width="86" height="66" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="proc_apps_f24_di" bpmnElement="proc_apps_f24">
