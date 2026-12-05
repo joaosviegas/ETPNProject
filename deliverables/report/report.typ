@@ -133,14 +133,36 @@
 == (a) Quality assessment of the AI-generated models
 
 === Syntactic quality
-#todo[Infrastructure and applications models. State the method used.]
+Both files are valid BPMN 2.0: every node is connected, each gateway either
+splits or merges, and event-based gateways lead only to catch events. However,
+every task is untyped, so the model does not show who or what performs it
+(Exhibit 9), and of the nine timer events only the two 7-day timers have a time
+definition. The infrastructure model is also not sound: a ticket sampled for the
+survey waits for _Satisfaction Survey Answered_ with no alternative, and since
+only 25% of clients answer, most of these cases never complete.
 
 === Semantic quality
-#todo[Validity and completeness against the case text.]
+The models are largely valid: channels, support levels, the 2-day estimate rule,
+the adapted and full managed models, tacit acceptance and the problem and
+reporting cycles match the case. The gaps are edge cases. In the infrastructure
+line, a change can only be raised at dispatch, a rejected change ends the whole
+ticket even for an incident, and a single _Verify Service_ and _Resolve Ticket_
+in the L2 lane stand for work at every level, so a failed test after a change or
+on-call work returns to L2. In the applications line, a deferred estimate loops
+back to wait again (case DOCF-1006 ends at the deferral), bookkeeping runs
+before the 7-day wait (the log closes cases exactly 7 days after the fix), and
+the vendor is not a participant. Section (d) lists the corrections.
 
 === Pragmatic quality
-#todo[Understandability: labels, layout, size, structuredness.]
-
+Task labels follow the verb-object style (7PMG G6), lanes follow the roles of the
+case and each element's documentation carries the Exhibit 7 data. Readability
+suffers in three ways. Split gateways are named as questions ("Outcome?", "Route
+to?", "Approved?") with "yes" and "no" flows, so the condition is not visible on
+the flow. Labels repeat (three _Put On Hold_, three _Verify Service_, two _Open
+Vendor Case_, two _Close Ticket_), so a label does not identify one element. And
+the infrastructure model is one flat diagram of 44 activities, 37 gateways and
+131 arcs with many crossing flows, far above the 30 elements after which 7PMG G7
+advises decomposition.
 == (b) Improved AS-IS model
 
 #figure(
