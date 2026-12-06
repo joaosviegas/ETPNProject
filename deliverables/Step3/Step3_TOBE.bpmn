@@ -500,7 +500,7 @@
         <bpmn:outgoing>Flow_0p6y5s4</bpmn:outgoing>
       </bpmn:userTask>
       <bpmn:userTask id="t_oncall" name="Assess &#38; Perform Authorised On-call Work">
-        <bpmn:documentation>Confirms severity, entitlement and contractual coverage and records the first substantive response. Performs only authorised non-change infrastructure work. Application cases retain urgent status and return for specialist handling under the applicable operating model and time-pool controls. Routes security incidents and controlled changes to the appropriate procedures. AS-IS response delay: Tri(10, 30, 90) min; intervention effort: Tri(30, 60, 180) min.</bpmn:documentation>
+        <bpmn:documentation>Confirms severity, entitlement and contractual coverage and records the first substantive response. Performs only authorised non-change infrastructure work. Application cases retain urgent status and return for qualified specialist handling without bypassing time-pool estimation, approval or operating-model controls. Routes security incidents and controlled changes to the appropriate procedures. AS-IS response delay: Tri(10, 30, 90) min; intervention effort: Tri(30, 60, 180) min.</bpmn:documentation>
         <bpmn:incoming>Flow_1xrm6l9</bpmn:incoming>
         <bpmn:outgoing>proc_infra_f52</bpmn:outgoing>
       </bpmn:userTask>
@@ -690,7 +690,7 @@
       <bpmn:outgoing>Flow_1kf8gbm</bpmn:outgoing>
     </bpmn:exclusiveGateway>
     <bpmn:exclusiveGateway id="Gateway_OnCallSplit">
-      <bpmn:documentation>Prioritises urgent security assessment. Routes Infrastructure P4–P5 incidents and Application critical outages to on-call support when the applicable contractual coverage is active. Other cases follow their normal service calendar. On-call eligibility is independent of the intake channel.</bpmn:documentation>
+      <bpmn:documentation>Prioritises urgent security assessment. Routes Infrastructure P4–P5 incidents and critical application outages of contracted 24x7 clients to on-call support outside their normal service hours, regardless of intake channel. The redesigned duty roster covers the former 08:00–09:00 and 13:00–14:00 infrastructure coverage gaps. Other requests follow their contractual service calendar.</bpmn:documentation>
       <bpmn:incoming>Flow_PriorityToOnCall</bpmn:incoming>
       <bpmn:outgoing>Flow_OnCallOtherwise</bpmn:outgoing>
       <bpmn:outgoing>Flow_OnCallYes</bpmn:outgoing>
@@ -713,7 +713,7 @@
       <bpmn:outgoing>Flow_111tjb3</bpmn:outgoing>
     </bpmn:exclusiveGateway>
     <bpmn:exclusiveGateway id="ga_form" name="Triage outcome?">
-      <bpmn:documentation>Urgent security assessment takes precedence over form completion. Other cases proceed to contractual validation or request missing information. AS-IS application incompleteness rate: 30%.</bpmn:documentation>
+      <bpmn:documentation>Urgent security assessment takes precedence. Requests proceed to contractual validation when the required information is complete or existing evidence is sufficient to determine requester entitlement. Missing information is requested only when necessary. AS-IS application incompleteness rate: 30%.</bpmn:documentation>
       <bpmn:incoming>Flow_1omodwx</bpmn:incoming>
       <bpmn:outgoing>proc_apps_f7</bpmn:outgoing>
       <bpmn:outgoing>proc_apps_f10</bpmn:outgoing>
@@ -849,7 +849,7 @@
       <bpmn:outgoing>proc_infra_f39</bpmn:outgoing>
     </bpmn:sendTask>
     <bpmn:userTask id="t_work_l2" name="Work on Ticket (L2)">
-      <bpmn:documentation>Diagnoses and resolves infrastructure cases within validated skills and permissions. Uses known errors and approved runbooks, records effort and identifies escalation or controlled-change requirements before implementation. AS-IS effort: quick 75% Tri(5, 15, 45), medium 20% Tri(20, 45, 120), long 5% Tri(60, 150, 360) min.</bpmn:documentation>
+      <bpmn:documentation>Searches the shared knowledge base for matching known errors and approved runbooks before deep diagnosis. Reuses validated solutions within the engineer's skills and permissions. If no suitable match exists, investigates the cause and identifies the required technical, escalation or change path. Records effort and evidence. Client-system changes require controlled approval. AS-IS effort: quick 75% Tri(5, 15, 45), medium 20% Tri(20, 45, 120), long 5% Tri(60, 150, 360) min.</bpmn:documentation>
       <bpmn:incoming>proc_infra_f31</bpmn:incoming>
       <bpmn:outgoing>proc_infra_f32</bpmn:outgoing>
     </bpmn:userTask>
@@ -873,7 +873,7 @@
       <bpmn:incoming>Flow_1f0bwme</bpmn:incoming>
     </bpmn:endEvent>
     <bpmn:userTask id="ta_work" name="Work on Issue (App L2)">
-      <bpmn:documentation>Diagnoses application requests, uses validated knowledge, assesses vendor and product-team solutions and records actual effort. Adapted contracts permit diagnosis and advice but not client-system operation. Stops before exceeding applicable effort approval or authorised scope. AS-IS effort: quick 50% Tri(15, 30, 90) min; medium 35% Tri(60, 180, 480) min; long 15% Tri(1, 2, 4) hours of work over 1–4 elapsed days.</bpmn:documentation>
+      <bpmn:documentation>Searches the shared knowledge base for validated application solutions before deep diagnosis. Reuses approved runbooks, investigates unmatched cases and assesses vendor and product-team findings. Records actual effort. Adapted contracts permit diagnosis and advice but not client-system operation. Stops before exceeding applicable effort approval or authorised scope. AS-IS effort: quick 50% Tri(15, 30, 90) min; medium 35% Tri(60, 180, 480) min; long 15% Tri(1, 2, 4) hours of work over 1–4 elapsed days.</bpmn:documentation>
       <bpmn:extensionElements>
         <zeebe:userTask />
       </bpmn:extensionElements>
@@ -1175,7 +1175,7 @@
       <bpmn:outgoing>Flow_12uyhtd</bpmn:outgoing>
     </bpmn:exclusiveGateway>
     <bpmn:userTask id="t_register" name="Log Call">
-      <bpmn:documentation>Records telephone requests during the call. L1 handles business-hours calls; qualified on-call staff handle eligible urgent calls outside business hours. Baseline effort: Tri(4, 7, 15) min.</bpmn:documentation>
+      <bpmn:documentation>Records telephone requests during the call. Existing L1 staff handle calls during normal service hours; qualified duty engineers handle eligible urgent calls outside those hours without waiting for L1 availability. Preserves the original arrival time. AS-IS registration effort: Tri(4, 7, 15) min.</bpmn:documentation>
       <bpmn:incoming>proc_infra_f10</bpmn:incoming>
       <bpmn:outgoing>Flow_LogToCreate</bpmn:outgoing>
     </bpmn:userTask>
@@ -1756,7 +1756,7 @@
     </bpmn:intermediateThrowEvent>
     <bpmn:sequenceFlow id="Flow_0uosr38" name="Urgent security assessment required" sourceRef="ga_form" targetRef="Event_1ygui21" />
     <bpmn:sendTask id="ta_missing" name="Request Missing Information">
-      <bpmn:documentation>Requests only the information needed for classification or processing. Records the waiting reason and applicable SLA status.</bpmn:documentation>
+      <bpmn:documentation>Requests only the information required for classification or processing. Records the waiting reason, case owner and contractual SLA status. The ITSM schedules follow-up reminders and alerts the case owner when a response remains outstanding. The case is not recorded as resolved solely because the client has not replied.</bpmn:documentation>
       <bpmn:incoming>proc_apps_f7</bpmn:incoming>
       <bpmn:outgoing>proc_apps_f8</bpmn:outgoing>
     </bpmn:sendTask>
@@ -2102,18 +2102,6 @@
       <bpmndi:BPMNShape id="Lane_06fm4mh_di" bpmnElement="Lane_06fm4mh" isHorizontal="true">
         <dc:Bounds x="390" y="4270" width="6560" height="430" />
         <bpmndi:BPMNLabel />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Event_0bkipzh_di" bpmnElement="Event_1qq73lu">
-        <dc:Bounds x="5032" y="1530" width="36" height="36" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="5006" y="1573" width="88" height="27" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Event_1wrdvsw_di" bpmnElement="Event_1wrdvsw">
-        <dc:Bounds x="5732" y="1530" width="36" height="36" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="5711" y="1573" width="79" height="40" />
-        </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="BPMNShape_1ksytr6" bpmnElement="Activity_04gyhub" isExpanded="true" bioc:stroke="#205022" bioc:fill="#c8e6c9" color:background-color="#c8e6c9" color:border-color="#205022">
         <dc:Bounds x="2462" y="2570" width="738" height="190" />
@@ -3609,6 +3597,12 @@
         <dc:Bounds x="4790" y="6130" width="100" height="80" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_0bkipzh_di" bpmnElement="Event_1qq73lu">
+        <dc:Bounds x="5032" y="1530" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="5006" y="1573" width="88" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Activity_1ktecmx_di" bpmnElement="Activity_0pnxi5c" isExpanded="true" bioc:stroke="#0d4372" bioc:fill="#bbdefb" color:background-color="#bbdefb" color:border-color="#0d4372">
         <dc:Bounds x="5140" y="1448" width="520" height="200" />
       </bpmndi:BPMNShape>
@@ -3632,14 +3626,20 @@
         <di:waypoint x="5500" y="1543" />
         <di:waypoint x="5572" y="1543" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="BPMNEdge_0l8ipin" bpmnElement="Flow_1y5xe2k">
-        <di:waypoint x="5216" y="1543" />
-        <di:waypoint x="5260" y="1543" />
-      </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BPMNEdge_1hd6kx7" bpmnElement="Flow_1564zkp">
         <di:waypoint x="5360" y="1543" />
         <di:waypoint x="5400" y="1543" />
       </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_0l8ipin" bpmnElement="Flow_1y5xe2k">
+        <di:waypoint x="5216" y="1543" />
+        <di:waypoint x="5260" y="1543" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Event_1wrdvsw_di" bpmnElement="Event_1wrdvsw">
+        <dc:Bounds x="5732" y="1530" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="5711" y="1573" width="79" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="Flow_1l4g643_di" bpmnElement="Flow_1l4g643">
         <di:waypoint x="4390" y="4605" />
         <di:waypoint x="4390" y="1588" />
@@ -4973,6 +4973,14 @@
           <dc:Bounds x="6763" y="4404" width="54" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0tbdlxl_di" bpmnElement="Flow_0tbdlxl">
+        <di:waypoint x="5068" y="1548" />
+        <di:waypoint x="5140" y="1548" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_18pt6x6_di" bpmnElement="Flow_18pt6x6">
+        <di:waypoint x="5660" y="1548" />
+        <di:waypoint x="5732" y="1548" />
+      </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Association_1i8dai9_di" bpmnElement="Association_1i8dai9">
         <di:waypoint x="1285" y="6280" />
         <di:waypoint x="1293" y="6232" />
@@ -4984,14 +4992,6 @@
       <bpmndi:BPMNEdge id="Association_1fmwum9_di" bpmnElement="Association_1fmwum9">
         <di:waypoint x="3062" y="4460" />
         <di:waypoint x="3081" y="4396" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_0tbdlxl_di" bpmnElement="Flow_0tbdlxl">
-        <di:waypoint x="5068" y="1548" />
-        <di:waypoint x="5140" y="1548" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_18pt6x6_di" bpmnElement="Flow_18pt6x6">
-        <di:waypoint x="5660" y="1548" />
-        <di:waypoint x="5732" y="1548" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNShape id="Participant_1uqo9mj_di" bpmnElement="Participant_1ylb2ij" isHorizontal="true">
         <dc:Bounds x="2090" y="6860" width="2330" height="60" />
