@@ -898,51 +898,337 @@ The starting values for Part 3 are a process capacity of 61 tickets/day for
 utilisation of the applications engineers.
 // =====================================================================
 = Part 3: Process Redesign
-
-#todo[A single TO-BE model, with three levels, serving both lines.]
-
+ 
 == (a) Redesign method
-#todo[
-  Name and justify the method: redesign heuristics, Lean, BPR, product-based
-  design, or an ITIL 4 / APQC reference.
-]
-
+ 
+We used *Business Process Reengineering* (Dumas et al., Ch. 8): two service
+desks with separate tools, roles and vocabularies have to become one unit, so
+improving each line on its own would not be enough. *ITIL 4* incident, service
+request, change and problem management gave the reference life cycle
+(Section 2.2.3). Inside that frame we applied the *redesign heuristics* of
+Ch. 8 to the Part 2 findings (F1–F8):
+ 
+- task elimination
+- triage and case types
+- task composition
+- specialist–generalist balance
+- integration and centralisation
+- split responsibilities
+- exception handling
+- parallelism
+- extra control only where a standard requires it
+ 
+The redesign assumes no new hires (Exhibit 11) and no AI agents; the agents are
+added in Part 4 on top of this process. That way the gain from the redesign and
+the gain from automation can be measured separately.
+ 
 == (b) Changes
-
-#todo[
-  Justify each change with a Part 2 finding. Assess it with the Devil's
-  Quadrangle, including what gets worse.
-]
-
+ 
+Each change answers a finding of Part 2. The Devil's Quadrangle columns show
+the expected effect: + better, − worse, = no change.
+ 
 #grid-table(
-  columns: (auto, 1.5fr, auto, 0.8fr, 0.8fr, 0.8fr, 0.8fr),
-  header: ([\#], [Change], [Finding], [Time], [Cost], [Quality], [Flex.]),
-  [C1], [], [], [], [], [], [],
-  [C2], [], [], [], [], [], [],
-  [C3], [], [], [], [], [], [],
+  columns: (auto, 1.7fr, auto, 0.9fr, 0.9fr, 0.9fr, 0.9fr),
+  header: ([\#], [Change (heuristic)], [Finding], [Time], [Cost (effort)], [Quality], [Flex.]),
+ 
+  [C1], [One intake, one ITSM tool and one catalogue for both lines; e-mails
+   registered once (_integration, task elimination_).],
+  [F5, F7], [+ no retyping delay], [+ less retyping; − integration cost],
+  [+ one case record], [+ shared intake],
+ 
+  [C2], [Filter self-clearing alarms; check required data at intake
+   (_task elimination, triage_).],
+  [F4, F5], [+ non-critical alarms wait ≤ 60 min], [+ less needless work],
+  [*alarm evidence kept*], [+ channel rules],
+ 
+  [C3], [Assign by skills, scope and access, with evidence prepared beforehand;
+   no dispatcher rounds (_triage, case assignment_).],
+  [F1–F3], [+ no fixed rounds], [+ less searching; − rule upkeep],
+  [+ misrouting 9% → 4.5% (target)], [+ qualified alternatives],
+ 
+  [C4], [Separate L1, functional and technical work; business consultants take
+   functional requests (_specialist–generalist_).],
+  [F1, F7], [+ shorter technical queue], [+ engineer load falls; − L1 and
+   consultant load rises], [− risk of wrong routing], [+ more routes],
+ 
+  [C5], [Pre-filled time-pool estimates; a senior engineer confirms each new
+   or revised one (_task composition_).],
+  [F7], [+ faster estimates], [+ less repeated work; − template upkeep],
+  [*senior and client decisions kept*], [+ standard or custom],
+ 
+  [C6], [Reuse verified solutions at L2; problem investigation by the right
+   specialist; publish validated runbooks (_specialist–generalist_).],
+  [F1, F3], [+ less repeat diagnosis], [− cost of failed attempts and
+   upkeep], [− risk of stale knowledge], [+ less dependence on one person],
+ 
+  [C7], [One waiting mechanism for client and vendor waits: _Deadline Action
+   Due_ sends a reminder after 1 working day (client) or 2 (vendor) and alerts
+   the owner at 75% of the SLA. Vendor cases recorded in the ticket
+   (_exception handling, integration_).],
+  [F2, F4], [+ less internal delay; = contract waits], [+ less re-entry],
+  [+ visible deadlines], [+ resume at the right stage],
+ 
+  [C8], [Change assessment and implementation by domain; one approval and
+   rollback control for all (_split responsibilities_).],
+  [F1, F6], [+ fewer handovers], [− extra controls],
+  [+ risk, access and rollback checked], [+ domain work],
+ 
+  [C9], [Escalate significant security incidents at once, without waiting
+   for the CISO window; add NIS2 reporting to the CNCS (_parallelism_).],
+  [F6], [+ no fixed security slot], [− more reporting work],
+  [+ notification within 24 h, 72 h and 1 month], [+ reporting in parallel],
+ 
+  [C10], [Measure the verified outcome against contract calendars; keep
+   acceptance, rejection and reopening (_extra control_).],
+  [F4], [+ real resolution time], [+ less duplicate recording],
+  [− reported SLA may fall], [+ contract calendars],
+ 
+  [C11], [Settle time-pool effort from recorded effort; managers confirm
+   debits; monthly reports from the ITSM (_task elimination_).],
+  [F5, F7], [+ less reconciliation], [+ no spreadsheets; − dispute cost],
+  [+ auditable balances], [+ per-contract reports],
+ 
+  [C12], [Check entitlement and quotes once; Contract B keeps its resident
+   team and client ITSM; on-call starts from the assessed severity of every
+   channel (_case types_).],
+  [F3, F7, F8], [+ fewer scope handovers], [+ no out-of-scope work],
+  [*contract authority kept*], [− resident limits remain],
 )
-
+ 
+#todo[F8 (on-call by phone only): the model still routes application on-call
+  only for "telephone activation" (`Gateway_OnCallSplit`, `Activity_PageOnCall`).
+  Change both documentation texts to "critical outage with contracted 24x7
+  on-call, any channel", or remove "on-call from any channel" from C12 and give
+  F8 as a contract limit.]
+ 
 === Exhibit 11 checks
-
+ 
+One line per check for every change. CNCS: National Cybersecurity Centre;
+SM: service manager.
+ 
 #grid-table(
-  columns: (1fr, 2fr),
+  columns: (0.9fr, 3fr),
   header: ([Check], [How the redesign meets it]),
-  [Same headcount], [],
-  [Records], [],
-  [Change control], [],
-  [Access], [],
-  [Security incidents (NIS2)], [],
-  [AI agents (AI Act)], [],
+ 
+  [Same headcount],
+  [C1–C3: existing intake staff, ITSM and resolver groups. C4: junior and
+   business consultants. C5: senior engineers. C6: L2, L3 and product
+   specialists. C7: managers and on-call staff. C8: domain engineers, SM and
+   CAB. C9: security specialist and CISO. C10: resolvers. C11: operational
+   managers. C12: account managers and the resident team. No new role needs a
+   new hire.],
+ 
+  [Records (ISO 20000, 27001)],
+  [C1: arrival time and request. C2: alarm and validation evidence. C3:
+   evidence and assignment. C4: service outcome. C5: estimates and client
+   decisions. C6: problem, validation and runbook history. C7: wait states,
+   reminders and vendor replies. C8: risk, rollback, approval and execution.
+   C9: awareness time and notifications. C10: resolution and reopening. C11:
+   effort, balances and disputes. C12: quote, scope and resident records. No
+   step records less than today.],
+ 
+  [Change control],
+  [C1–C3, C5, C7, C10, C11 approve nothing. C4, C6: changes to systems enter
+   the controlled route; a known solution cannot bypass approval. C8: risk
+   assessment, rollback plan, approval by an authorised person, and the
+   implementer of a high-risk change does not approve it. C9: containment
+   changes are controlled. C12: out-of-scope work needs commercial authority.],
+ 
+  [Access (ISO 27001)],
+  [C1: client and role scope. C2: read-only monitoring. C3, C4, C6: skills and
+   permissions checked. C5: senior confirmation. C7: vendor evidence only. C8:
+   domain permissions within the approved scope. C9: specialist access. C10:
+   authorised updates. C11: restricted financial data. C12: adapted clients keep
+   their keys; resident access stays separate.],
+ 
+  [Security incidents (NIS2)],
+  [C1–C3: security cases bypass intake and filtering and get priority routing.
+   C4–C6: specialists keep security work; estimates never delay escalation.
+   C7: the reporting clock ignores waits. C8: emergency review keeps approval.
+   C9: immediate escalation; CNCS early warning in 24 h, notification in 72 h,
+   final report in one month; affected clients informed. C10–C12: closure,
+   monthly reports and commercial approval never cancel or delay reporting.],
+ 
+  [AI agents (AI Act)],
+  [Part 3 adds no AI agents. Assignment (C3), filtering (C2), reminders (C7)
+   and settlement (C11) are fixed rules, not AI. Every judgement stays with a
+   person: diagnosis, estimates, approvals, security and verification. Part 4
+   checks the agents it adds.],
 )
-
+ 
+These checks show that the design covers each constraint. They do not prove
+compliance in operation: permissions, records and deadlines must be verified
+in practice.
+ 
 == (c) TO-BE model
-#figure-box(height: 7cm)[TO-BE model]
-
+ 
+#figure(
+  image("diagram_tobe.png", width: 100%),
+  caption: [Unified TO-BE model (`ETPN-G14-TO-BE.bpmn`)],
+)
+ 
+One process serves both lines on three levels:
+ 
+- *L1:* unified service desk.
+- *L2:* technical operations (on-call, infrastructure, application engineering).
+- *L3:* specialised engineering (DocFlow product, infrastructure and security).
+ 
+Business consultants handle functional support and contract operations, and
+senior engineers confirm estimates. Engineers assess and implement changes in
+their own lane, the SM or the CAB approves, and the CISO governs security.
+Contract B keeps its resident team and client ITSM, and adapted clients still
+implement their own changes. The ITSM platform lane holds the shared
+mechanisms: intake, waits and reminders, records, reports and settlement.
+ 
+*Syntactic quality.* The model has:
+ 
+- 91 activities: 48 user tasks, 33 service tasks, 6 business-rule tasks and 4
+  sub-processes;
+- 100 gateways;
+- 139 events;
+- 363 sequence flows;
+- 32 message flows, all named.
+ 
+A script found no duplicate ids. Every node is in a lane, is reachable from a
+start event and can reach an end event, following links by name. All 15 link
+names are paired.
+ 
+*Semantic quality.* Every exception path of Part 1(c) is kept:
+ 
+- reassignment and incomplete forms;
+- waits, vendors and escalation;
+- estimates and change approval;
+- rollback;
+- security and rejection, reopening and tacit closure;
+- on-call and out-of-scope quotes.
+ 
+A failed change follows "Rollback required" → _Check Change Authorisation_ →
+_Implement & Verify_, which carries out the approved rollback plan. NIS2
+reporting runs in parallel with technical handling.
+ 
+*Pragmatic quality.*
+ 
+- Labels follow verb–object.
+- Each task type shows its executor (Exhibit 9).
+- Lanes match the teams of Exhibit 5.
+- Data objects and stores show what each task reads and writes.
+- Links keep the diagram readable.
+- Shared steps appear once.
+ 
+*Design decisions and trade-offs.*
+ 
+#grid-table(
+  columns: (1fr, 2.2fr),
+  header: ([Decision], [Reason and cost]),
+  [One deadline mechanism instead of a timer on every wait],
+  [It covers client reminders, vendor chasing and the 75% SLA warning in one
+   place, and keeps the diagram lighter. The cost is that the wait is not drawn
+   at each task; the documentation of the waiting tasks says so.],
+  [Tacit acceptance after 7 days kept],
+  [62% of clients never reply, and those who do reply within about a day
+   (median 0.8 days). A longer window would only keep cases open longer. The
+   cost is that silence is not satisfaction (F4). Verified outcomes are recorded
+   apart from closure (C10), and the survey is sampled.],
+  [Effort settled when the outcome is recorded, in parallel with closure],
+  [In a time pool, effort that was spent is consumed whether or not the client
+   accepts the result. A disputed charge goes to _Resolve Billing Exception_,
+   and a reopened case keeps the settled effort.],
+  [Linking to a master incident dropped],
+  [The case does not require it; related incidents go through normal
+   assignment and problem management.],
+)
+ 
 == (d) Capacity
-#todo[
-  Compare the AS-IS and TO-BE measures and estimate how many more clients can be
-  served. State the assumptions and a sensitivity analysis. BIMP is optional.
-]
+ 
+*Method.* We used flow analysis (Ch. 7) on the volumes of Exhibit 3 and the
+parameters of Exhibit 7, as in Part 2:
+ 
+- *Volumes:* 1,291 infrastructure tickets a month (peak 1,576) and 300
+  application requests.
+- *Expected effort per case:* $E = sum p times T$, with the triangular mean
+  $(a + m + b) slash 3$ and loops as $T slash (1 - r)$.
+- *Available time:* 152 h per person a month (228 days × 8 h ÷ 12), minus 15%
+  project time at L2 and L3, with 60/40 for the shared engineer.
+- Utilisation $= H slash A$.
+ 
+Process capacity is set by the busiest resource. Before comparing, we corrected
+the AS-IS by adding verification rework, vendor work and the change budget.
+Every TO-BE value is a design estimate with a limited (L), central (C) and
+strong (H) value. We give no credit for runbook execution, and client and
+vendor waits stay as they are.
+ 
+#grid-table(
+  columns: (1.3fr, 0.8fr, 2fr),
+  header: ([Parameter], [L / C / H], [Basis]),
+  [E-mail registration removed], [50 / 100 / 100%], [Only retyping is removed (22% of tickets are e-mails); phone capture stays.],
+  [Misrouting], [9 / 4.5 / 2%], [Original 9%; skills rules aim to halve it.],
+  [Estimate template coverage], [25 / 50 / 60%], [Senior check Tri(5, 10, 15) min; custom estimates unchanged.],
+  [Known solution: attempt / success], [10/80, 25/90, 40/95%], [Eligible cases only; a failed attempt costs time.],
+  [Evidence saving, infrastructure quick / medium], [2/5, 5/15, 7/20 min], [No credit for long cases.],
+  [Evidence saving, applications medium], [15 / 30 / 45 min], [12.5% of the 240-min mean.],
+  [Template upkeep], [12 / 8 / 4 h a month], [About one senior workday a month.],
+)
+ 
+#grid-table(
+  columns: (1.2fr, 0.8fr, 1fr, 1fr, 1fr),
+  header: ([Resource], [Available h/month], [Part 2 AS-IS], [Corrected AS-IS], [TO-BE (central)]),
+  [Infrastructure L1], [456], [88.7%], [89.7%], [83.5%#super[\*]],
+  [Infrastructure L2], [594], [101.6%], [101.2%], [90.0%],
+  [Infrastructure L3], [310], [83.8%], [93.1%], [89.6%],
+  [Service manager], [152], [33.6%], [34.0%], [47.1%#super[\*]],
+  [App consultants], [304], [27.4%], [27.4%], [39.2%#super[\*]],
+  [App engineers], [669], [118.9%], [118.9%], [93.1%#super[\*]],
+)
+#text(size: 9pt)[\* With added duties: application phone capture at L1, SLA
+exceptions for the SM, entitlement and debits for the consultants. Core effort
+falls from 2,229 to 1,969 h a month (−11.7%).]
+ 
+#grid-table(
+  columns: (1fr, 0.8fr, 0.8fr, 0.8fr, 1fr, 1fr),
+  header: ([Scenario], [L2], [L3], [App eng.], [Infra cases/month], [App cases/month]),
+  [Corrected AS-IS], [101%], [93%], [119%], [1,276], [247],
+  [Limited], [97.6%], [100.2%], [108.2%], [1,288], [277],
+  [Central], [90.0%], [89.6%], [93.1%], [1,435], [323],
+  [Strong], [85.8%], [83.7%], [81.4%], [1,505], [369],
+)
+ 
+*How many more clients.* At the same client mix, the central scenario reaches
+1,435 infrastructure and 323 application cases a month. That is about *10 more
+infrastructure clients and 6 more application clients* at full utilisation. At
+a planning ceiling of 85%, capacity falls to 1,219 and 274, below today's
+demand; the strong scenario allows 3 more application clients and no more
+infrastructure clients. The result is sensitive to four things:
+ 
+- the October peak, which takes L2 to 110% and L3 to 109%;
+- the share of changes handled at L3 (0% or 30% gives 1,372 or 1,319
+  infrastructure cases a month);
+- the share of application changes (20% or 50% takes engineers to 102% or
+  120%);
+- a 15% project allowance for application engineers, which gives 110%.
+ 
+#grid-table(
+  columns: (0.8fr, 1.4fr, 1.8fr),
+  header: ([Dimension], [AS-IS (Part 2)], [TO-BE (expected)]),
+  [Time], [88% of cycle time waiting; cycle-time efficiency 12% (infra), 22% and 49% (apps)],
+  [No dispatcher rounds (≈60 business min less per non-urgent assignment);
+   eligible medium work: infra 69 → 49 min, apps 240 → 178 min. Client and
+   vendor waits unchanged, but chased.],
+  [Cost], [61.3 min per infra ticket, 175.7 min per app request],
+  [57.4 and 146.7 min (−8.5% and −16.5% against the corrected AS-IS), same headcount.],
+  [Quality], [99.57% SLA reported, 6 of 8 late; no app SLA],
+  [Verified outcomes on contract clocks; misrouting target 4.5%; 75% SLA
+   warning. No SLA rate predicted.],
+  [Flexibility], [Two tools, one dispatcher, two single specialists, a shared engineer],
+  [One tool and record, skills routing, functional support, knowledge reuse;
+   contract and specialist limits remain.],
+)
+ 
+*Conclusion.* The redesign removes the L2 and application engineer overloads
+and saves about 12% of effort. On its own, though, it does not create safe
+headroom: at 85% utilisation, capacity stays below demand. The extra clients
+have to come from the agents of Part 4, which start from this central scenario
+(Part 4e). The estimate should be checked against real change demand, actual
+work times, specialist capacity and peak resolution times.
 
 // =====================================================================
 = Part 4: Automation with Agents
