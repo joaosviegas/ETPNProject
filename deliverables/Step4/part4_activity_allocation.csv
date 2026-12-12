@@ -1,0 +1,88 @@
+TO-BE activity,Element id,BPMN type in Step3_TOBE,Executor in Part 4,Agent,Autonomy / note
+Refer to Client L2,Activity_1426isl,userTask,Person,,
+Capture Phone Request,t_register,userTask,Person with agent support,AG1,AG1 drafts fields from call notes; L1 confirms
+Handle Resident Request,Activity_1o3qprf,userTask,Person,,
+Investigate Product Issue,ta_prod,userTask,Person with agent support,AG3,
+Review Security Incident,t_committee,userTask,Person,,
+Analyse Security Alert,t_sec,userTask,Person with agent support,AG6,recommends
+Resolve Complex Ticket,t_work_l3,userTask,Person with agent support,AG3,
+Determine Authorised Security Response,Activity_076k4c6,userTask,Person,,
+Match Known Solution,Activity_1ugrpye,serviceTask,AI agent,AG3,recommends; replaces fixed-rule matching
+Resolve Infrastructure Ticket,t_work_l2,userTask,Person with agent support,AG3,engineer confirms diagnosis and approves runbook; engine executes
+Triage & Complete Request,ta_triage,userTask,Person with agent support,AG1,L1 reviews only what AG1 flags (15%)
+Verify Security Outcome,t_verify_l3,userTask,Person,,
+Contain & Remediate,t_contain,userTask,Person,,SOAR playbooks triggered by the analyst
+Submit Early Warning to CNCS (24h),Activity_0oua47w,userTask,Person with agent support,AG6,drafts
+Submit Incident Notification to CNCS (72h),Activity_05d26v3,userTask,Person with agent support,AG6,drafts
+Submit Final Report to CNCS,Activity_0tkn5eq,userTask,Person with agent support,AG6,drafts
+Inform Affected Clients,Activity_0pis3gn,userTask,Person with agent support,AG6,
+Notify Security Specialist,Task_NotifySecurity,serviceTask,Script / system,,
+CISO Assessment & Decision,t_ciso,userTask,Person,,
+Trigger Business Continuity Plan,Task_ActivateBCP,serviceTask,Script / system,,
+Resolve On-call Incident,t_oncall,userTask,Person with agent support,AG3,
+Estimate Effort (Senior),ta_estimate,userTask,Person with agent support,AG8,
+Resolve Application Issue,ta_work,userTask,Person with agent support,AG3,
+Resolve Standard Request,t_work_l1,userTask,Person with agent support,AG3,copilot proposes known solution
+Resolve SLA Exception,Task_ResolveSLAException,userTask,Person,,
+Evaluate Deadline Action,Task_EvaluateDeadline,businessRuleTask,Decision table,,
+Capture On-call Request,Task_CaptureOnCallRequest,userTask,Person with agent support,AG1,
+Review Application Entitlement,Activity_0tl9ut2,userTask,Person,,
+Review & Update Entitlement,Activity_064g668,userTask,Person,,
+Request Approval of Estimate,ta_approval,serviceTask,Script / system,,
+Validate Request Data,Activity_051ttsu,serviceTask,AI agent,AG1,executes and reports: fixed-rule check becomes AG1 classification; L1 reviews below 0.85
+Resolve Billing Exception,ta_debit,userTask,Person,,
+Settle Time-pool Effort,Activity_029upci,userTask,Person,,
+Prepare and Send Quote,t_quote,userTask,Person,,
+Record Deferred Status,Task_RecordDeferral,serviceTask,Script / system,,
+Page On-call Engineer,Activity_PageOnCall,serviceTask,Script / system,,
+Assess Alarm Severity,Activity_0ov2ap5,businessRuleTask,Decision table,,
+Assess Request & Draft Estimate,Activity_1kku44u,businessRuleTask,AI agent,AG8,drafts; senior confirms
+Log cleared alarm,Activity_1pczq2a,serviceTask,Script / system,,
+Request Customer Information,Activity_098wwr3,serviceTask,Script / system,AG2,text drafted by AG2
+Record External Response,Task_RecordExternalReply,serviceTask,Script / system,,
+Assess Initial Severity & Coverage,Activity_SetPriority,businessRuleTask,Decision table,,
+Retrieve Client & Contract Details,Activity_1dvcr6t,serviceTask,Script / system,,
+Create Ticket,Activity_1jmdbl6,serviceTask,Script / system,,
+Send Reminder or Notify Owner,Task_SendDeadlineNotification,serviceTask,Script / system,AG2,text drafted by AG2
+Review Routing Exception,Activity_0y1zpau,userTask,Person,,
+Enrich & Assign Case,t_assign,serviceTask,Decision table,AG1,resolver group by skills table; enrichment by AG1; never a named person
+Record Outcome & Draft Knowledge,t_resolve,serviceTask,AI agent,AG7,system records; AG7 drafts the article
+Triage Application Request,Activity_1tddc64,userTask,Person with agent support,AG1,AG1 checks the standard form at intake
+Resolve Functional Request,Activity_0an4jm5,userTask,Person with agent support,AG3,
+Triage On-call Request,Task_OnCallTriage,userTask,Person with agent support,AG3,
+Register & Escalate Significant Incident,Activity_1oubodl,serviceTask,Script / system,,
+Record Change Outcome,Activity_1ff8q2o,serviceTask,Script / system,,
+Register Vendor Submission,t_vendor_l2,serviceTask,AI agent,AG4,executes with approval: engineer confirms
+Check Change Authorisation,Task_CheckImplementationApproval,businessRuleTask,Decision table,,
+Verify Client Change,Activity_0lyfyk4,userTask,Person,,
+Implement & Verify Application Change,Task_ImplementApplicationChange,userTask,Person,,
+Assess Application Change,Task_AssessApplicationChange,userTask,Person with agent support,AG5,
+Assess Infrastructure Change,t_raise,userTask,Person with agent support,AG5,
+Request Client Approval of Change,ta_req_chg,serviceTask,Script / system,,
+CAB / Emergency Approval,Activity_0bof7ys,userTask,Person,,
+Register Problem,Activity_0lr3uzo,serviceTask,AI agent,AG7,AG7 detects 5+ similar incidents; system registers
+Investigate Infrastructure Problem,Activity_0cxmlju,userTask,Person with agent support,AG3,
+Investigate Application Problem,Task_InvestigateAppProblem,userTask,Person with agent support,AG3,
+Approve Change,Activity_1ki7vk9,userTask,Person,,
+Investigate Product Problem,Task_InvestigateProductProblem,userTask,Person with agent support,AG3,
+Publish Validated Known Error,Activity_07k0h5f,serviceTask,Script / system,,
+Record Open Problem & Next Review,Task_RecordOpenProblem,serviceTask,Script / system,,
+Publish Validated Runbook,Activity_0hvcln9,serviceTask,Script / system,,
+Close Case,t_close,serviceTask,Script / system,,
+Reopen Case,t_reopen,serviceTask,Script / system,,
+Notify Customer,t_notify,serviceTask,Script / system,AG2,summary drafted by AG2
+Assess Specialist Change,Task_AssessSpecialistChange,userTask,Person with agent support,AG5,
+Send Recommendation,Activity_0p8no0d,serviceTask,Script / system,AG2,
+Implement & Verify Specialist Change,Activity_1nfzuqs,userTask,Person,,
+Implement & Verify Infrastructure Change,t_implement,userTask,Person,,runbook engine for standard changes
+Review Problem Management,Activity_1k3ynah,userTask,Person,,
+Resolve Settlement Exceptions,Activity_1gbx68j,userTask,Person,,
+Generate & Send Time-pool Report,tr_send,serviceTask,Script / system,,
+Check Settlement Exceptions,Activity_0nrs869,businessRuleTask,Decision table,,
+Correct & Resend Report,Activity_0l1yo2l,serviceTask,Script / system,,
+Generate & Validate Service Reports,Activity_16bg4bo,serviceTask,Script / system,,
+Review Monthly Indicators,Activity_1jxjg9r,userTask,Person,,
+Release Service Reports,Task_ReleaseReport,serviceTask,Script / system,,
+Coordinate Data Correction,Task_CorrectSourceRecord,userTask,Person,,
+Record Unresolved Outcome,Activity_0yoi6wf,serviceTask,Script / system,AG2,
+Send Satisfaction Survey,Activity_0nymfmf,serviceTask,Script / system,,
