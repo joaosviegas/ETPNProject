@@ -659,7 +659,7 @@ itself; the sub-processes (T11, T12, H4) keep each level readable.
 
 // =====================================================================
 // =====================================================================
-= Part 2 -- Process Analysis
+= Part 2: Process Analysis
 
 == (a) Performance measures
 
@@ -669,11 +669,11 @@ itself; the sub-processes (T11, T12, H4) keep each level readable.
 
   table.cell(rowspan: 2)[Time],
   [Tickets in the extract that miss the resolution target (business hours)],
-  [6 of 8 (1 reported as breached)],
+  [6 of the 8 resolved (1 reported as breached)],
   [2 of 2 (44 h vs. 32 h; 9.2 h vs. 4 h)],
   [Cycle-time efficiency (processing ÷ cycle time)],
-  [12% (137.5 h waiting in 155.7 h)],
-  [22% and 49%],
+  [12% (18.2 h of work in 155.7 h)],
+  [22% (DOCF-3418) and 49% (DOCF-3702)],
 
   table.cell(rowspan: 2)[Cost (effort)],
   [Work per ticket (people, minutes)],
@@ -689,9 +689,9 @@ itself; the sub-processes (T11, T12, H4) keep each level readable.
   [No value reported],
   [Closure without client confirmation],
   [62% tacit acceptance after 7 days; 5% reopened],
-  [--],
+  [Closed automatically 7 days after resolution],
   [Other indicators],
-  [First-contact resolution 38% (client C requires 80%); satisfaction 2.90 on a 25% sample],
+  [L1 resolves 38% (client C requires 80% first-contact resolution); satisfaction 2.90 on a 25% sample],
   [Satisfaction 0.88 (amber); 30% of forms incomplete],
 
   [Flexibility],
@@ -705,8 +705,8 @@ itself; the sub-processes (T11, T12, H4) keep each level readable.
 *Method.* Time was measured on the ticket extract (Exhibit 8) in business
 hours: 9:00h-13:00h and 14:00h-18:00h on working days, excluding 2025 national
 holidays; for applications, the hours of each tier, with the SLA clock stopped
-while waiting for the client (Exhibit 4). Effort is the expected work per
-ticket from the Exhibit 7 durations: the triangular mean, weighted by the
+while waiting for the client (Exhibit 4). Effort comes from *flow analysis*: the expected work per ticket is the triangular mean of
+the Exhibit 7 durations, weighted by the
 fraction of tickets that reach each activity ($p times T$), with rework loops
 as $T slash (1 - r)$. Capacity per team is $N times 8 "h"$ divided by the
 work per ticket, where $N$ discounts 22 days of holidays and, for L2 and L3,
@@ -723,8 +723,8 @@ the monthly volume and the share of time-pool (43%) and full-managed (43%)
 requests are not measured.
 
 == (b) Value-added analysis
-
-- *VA: *the client would pay for it. 
+Each step is classified as:
+- *VA:* the client would pay for it. 
 - *BVA:* the client does not value it, but the company needs it (contract, ISO, control).
 - *NVA:* neither.
 
@@ -751,7 +751,7 @@ requests are not measured.
   [L1 retypes what the client already wrote or said (31% of tickets).],
   [_Reclassify Priority_], [NVA], [Corrects the client's choice, with no reason recorded.],
   [_Work on Ticket (L1)_ that passes the ticket on], [NVA],
-  [An attempt that ends in a handover (62% of tickets).],
+  [An attempt that ends in a handover (62% of the tickets L1 handles).],
   [_Reassign Ticket_, _Escalate to L3_], [NVA], [Rework (9% misrouted) and handovers.],
   [_Put On Hold_ until the client responds; _Auto-Accept (7 days)_], [NVA],
   [Waiting: nobody chases the client; tacit closure in 62% of tickets.],
@@ -778,13 +778,13 @@ work is VA, 19% BVA and 3% NVA. In both lines, the waste is mostly in the
 waits, not in the work.
 
 == (c) Waste analysis
-
+Each issue is grouped by the seven types of waste.
 #grid-table(
   columns: (1fr, 1.5fr, 1.5fr),
   header: ([Waste], [Infrastructure], [Applications]),
 
   [Transportation],
-  [Handovers L1 → dispatcher → L2 → L3 → vendor: 62% of tickets leave L1.
+  [Handovers L1 → dispatcher → L2 → L3 → vendor: 62% of the tickets L1 handles move on.
    Vendor cases live in the vendor's portal (T-2025-01622 waited 17.4 h).
    E-mails and calls retyped into the tool.],
   [Escalation to the product team (DOCF-3702 waited 3.1 h). Two tools that
@@ -829,11 +829,11 @@ Waiting is the main waste, followed by handovers and rework.
 
 == (d) Findings
 
-The issues below most limit the number of clients, in order of impact.
+The *issue register* below lists the issues that most limit the number of clients, in order of impact.
 
 #grid-table(
   columns: (auto, 1.6fr, 1fr, 1.2fr),
-  header: ([\#], [Issue], [Measure], [Evidence]),
+  header: ([\#], [Issue], [Measure], [Evidence (quantitative impact)]),
 
   [F1],
   [L2 is the bottleneck: it receives 75% of dispatched tickets and every
@@ -862,7 +862,7 @@ The issues below most limit the number of clients, in order of impact.
    work, priorities are lowered, 24x7 clients are counted in business hours.],
   [Quality],
   [99.57% reported vs. 6 of 8 late; 62% tacit closures (≈9,600 tickets a year
-   unconfirmed); 38% first-contact resolution vs. 80% for client C.],
+   unconfirmed); L1 resolves 38% vs. 80% first-contact resolution required by client C.],
 
   [F5],
   [Work without value at intake: retyping e-mails and calls, reviewing every
@@ -1665,5 +1665,4 @@ once, at step 6; every step is recorded and the client gets an AI notice
   [10-12], [Record, Notify, Await Acceptance, Close], [ITSM, client], [notes, verification], [outcome with AI notice; accepted or tacit; closed], [0.1 + 4.8 d wait],
   [], [*Work per case*], [], [], [5.7 min by a person (40 without agents)], [*12 (41)*],
 )
-
 
