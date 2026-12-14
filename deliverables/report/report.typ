@@ -619,7 +619,7 @@ the criterion behind each change.
 
   [H8],
   [Renamed _Estimate Effort_ to _Estimate Effort (Senior Engineer)_.],
-  [#text(fill: luma(110))[_\[criterion to add\]_]],
+  [Pragmatic quality: the label states which role performs the step],
 
   [H9],
   [Corrected the long case of _Work on Issue (App L2)_ in its documentation: 1 to 4
@@ -906,7 +906,18 @@ desks with separate tools, roles and vocabularies have to become one unit, so
 improving each line on its own would not be enough. *ITIL 4* incident, service
 request, change and problem management gave the reference life cycle
 (Section 2.2.3). Inside that frame we applied the *redesign heuristics* of
-Ch. 8 to the Part 2 findings (F1–F8):
+Ch. 8 to the Part 2 findings (F1–F8). The four BPR principles guide the design:
+
+- *capture information at its source:* e-mails create tickets directly and work
+  results are recorded once;
+- *integrate information processing with real work:* engineers verify their work
+  and confirm technical knowledge, and the ITSM publishes the results;
+- *let stakeholders drive the process:* clients approve or defer estimates,
+  implement adapted changes and accept or reject results;
+- *place decisions where work is performed:* consultants clarify scope, senior
+  engineers confirm estimates and domain engineers assess changes.
+
+The heuristics applied are:
  
 - task elimination
 - triage and case types
@@ -989,17 +1000,16 @@ the expected effect: + better, − worse, = no change.
   [+ auditable balances], [+ per-contract reports],
  
   [C12], [Check entitlement and quotes once; Contract B keeps its resident
-   team and client ITSM; on-call starts from the assessed severity of every
-   channel (_case types_).],
-  [F3, F7, F8], [+ fewer scope handovers], [+ no out-of-scope work],
+   team and client ITSM; the severity of every request is assessed once, and
+   on-call keeps its contract rule (_case types_).],
+  [F3, F7; F8 limit], [+ fewer scope handovers], [+ no out-of-scope work],
   [*contract authority kept*], [− resident limits remain],
 )
  
-#todo[F8 (on-call by phone only): the model still routes application on-call
-  only for "telephone activation" (`Gateway_OnCallSplit`, `Activity_PageOnCall`).
-  Change both documentation texts to "critical outage with contracted 24x7
-  on-call, any channel", or remove "on-call from any channel" from C12 and give
-  F8 as a contract limit.]
+Contract rules remain: senior estimates for all time-pool requests, client
+approval above two days, adapted-client implementation and resident support. F8
+remains a contract limit: application on-call is telephone-only for eligible
+critical outages (Exhibit 4).
  
 === Exhibit 11 checks
  
@@ -1060,6 +1070,16 @@ These checks show that the design covers each constraint. They do not prove
 compliance in operation: permissions, records and deadlines must be verified
 in practice.
  
+=== Operating rules
+
+#grid-table(
+  columns: (1fr, 3fr),
+  header: ([Rule], [Application]),
+  [One deadline mechanism], [Client reminder after 1 working day; vendor chase after 2 unless contracted otherwise. SLA warning at 75%; escalation at 90% if at risk. Replies clear obsolete reminders.],
+  [Tacit acceptance after 7 days], [Close after 7 days without rejection (62% tacit closures in the case). Record actual resolution separately; silence is not satisfaction.],
+  [Time-pool settlement and closure], [Managers confirm verified, unsettled effort. Monthly reports cover the previous month; clients have five days to raise objections in the portal, recorded in ITSM.],
+)
+
 == (c) TO-BE model
  
 #figure(
@@ -1084,10 +1104,10 @@ mechanisms: intake, waits and reminders, records, reports and settlement.
  
 - 91 activities: 48 user tasks, 33 service tasks, 6 business-rule tasks and 4
   sub-processes;
-- 100 gateways;
-- 139 events;
-- 363 sequence flows;
-- 32 message flows, all named.
+- 109 gateways;
+- 126 events;
+- 372 sequence flows;
+- 33 message flows, all named.
  
 A script found no duplicate ids. Every node is in a lane, is reachable from a
 start event and can reach an end event, following links by name. All 15 link
@@ -1148,11 +1168,20 @@ parameters of Exhibit 7, as in Part 2:
 - *Expected effort per case:* $E = sum p times T$, with the triangular mean
   $(a + m + b) slash 3$ and loops as $T slash (1 - r)$.
 - *Available time:* 152 h per person a month (228 days × 8 h ÷ 12), minus 15%
-  project time at L2 and L3, with 60/40 for the shared engineer.
-- Utilisation $= H slash A$.
+  project time at L2 and L3, with 60/40 for the shared engineer. This gives
+  4.6 people at L2, 2 plus 0.4 (director) at L3 and 4.4 application engineers.
+- Utilisation $= H slash A$. Capacity is the lowest value, across the relevant
+  resources, of the cases that fit in the available time, at the other line's
+  current demand.
  
 Process capacity is set by the busiest resource. Before comparing, we corrected
 the AS-IS by adding verification rework, vendor work and the change budget.
+The Part 2 active-ticket and routing approximations are kept (95.5% active,
+59.21% dispatched, 44.4% to L2, 14.2% to L3). Ordinary verification rework
+adds $0.04 slash 0.96 times (0.5 T + V)$ per verified case, with $V = 7.33$
+min. L2 vendor work is 3% of L2 cases. The change budget is corrected to 4.159%
+of arrivals, split 79.2% service manager and 20.8% CAB (independent risk and
+impact), with 10% CAB rejection; both models allocate changes 85/15% to L2/L3.
 Every TO-BE value is a design estimate with a limited (L), central (C) and
 strong (H) value. We give no credit for runbook execution, and client and
 vendor waits stay as they are.
@@ -1167,6 +1196,11 @@ vendor waits stay as they are.
   [Evidence saving, infrastructure quick / medium], [2/5, 5/15, 7/20 min], [No credit for long cases.],
   [Evidence saving, applications medium], [15 / 30 / 45 min], [12.5% of the 240-min mean.],
   [Template upkeep], [12 / 8 / 4 h a month], [About one senior workday a month.],
+  [Manager intervention], [15 / 10 / 5%], [One review per ten assignments for broader exceptions; 16.67 min reassignment proxy.],
+  [Applications L1 / functional routing], [5/10, 10/15, 15/20%], [10% + 15% uses half of the original 50% quick work; 15/30 min anchored to its minimum and mode. No technical changes or escalations.],
+  [Vendor submission assistance], [0 / 50 / 100%], [L3 and applications: half of the submissions pre-filled, 10 min against 23.33 min. No L2 saving.],
+  [L3 knowledge upkeep], [10 / 5 / 3 min per case], [One in four verified L3 cases needs a substantive edit (20 min budget); routine validation retained.],
+  [Change controls], [15% of infrastructure changes at L3; 5% formal application changes], [L3 direct-routing proxy (Part 2); Exhibit 7: 5% formal application changes; infrastructure proxy of 35 + 7.33 min for assessment and verification.],
 )
  
 #grid-table(
@@ -1176,8 +1210,8 @@ vendor waits stay as they are.
   [Infrastructure L2], [594], [101.6%], [101.2%], [90.0%],
   [Infrastructure L3], [310], [83.8%], [93.1%], [89.6%],
   [Service manager], [152], [33.6%], [34.0%], [47.1%#super[\*]],
-  [App consultants], [304], [27.4%], [27.4%], [39.2%#super[\*]],
-  [App engineers], [669], [118.9%], [118.9%], [93.1%#super[\*]],
+  [App consultants], [304], [27.4%], [41.6%], [39.2%#super[\*]],
+  [App engineers], [669], [118.9%], [121.4%], [93.1%#super[\*]],
 )
 #text(size: 9pt)[\* With added duties: application phone capture at L1, SLA
 exceptions for the SM, entitlement and debits for the consultants. Core effort
@@ -1186,20 +1220,22 @@ falls from 2,229 to 1,969 h a month (−11.7%).]
 #grid-table(
   columns: (1fr, 0.8fr, 0.8fr, 0.8fr, 1fr, 1fr),
   header: ([Scenario], [L2], [L3], [App eng.], [Infra cases/month], [App cases/month]),
-  [Corrected AS-IS], [101%], [93%], [119%], [1,276], [247],
+  [Corrected AS-IS], [101%], [93%], [121%], [1,276], [247],
   [Limited], [97.6%], [100.2%], [108.2%], [1,288], [277],
   [Central], [90.0%], [89.6%], [93.1%], [1,435], [323],
   [Strong], [85.8%], [83.7%], [81.4%], [1,505], [369],
 )
  
-*How many more clients.* At the same client mix, the central scenario reaches
+*How many more clients.* Extra clients $= ("capacity" - "demand") slash ("demand" slash "clients")$,
+with about 90 infrastructure and 86 application clients today. At the same
+client mix, the central scenario reaches
 1,435 infrastructure and 323 application cases a month. That is about *10 more
 infrastructure clients and 6 more application clients* at full utilisation. At
 a planning ceiling of 85%, capacity falls to 1,219 and 274, below today's
 demand; the strong scenario allows 3 more application clients and no more
 infrastructure clients. The result is sensitive to four things:
  
-- the October peak, which takes L2 to 110% and L3 to 109%;
+- the October peak, which takes L1 to 101%, L2 to 110% and L3 to 109%;
 - the share of changes handled at L3 (0% or 30% gives 1,372 or 1,319
   infrastructure cases a month);
 - the share of application changes (20% or 50% takes engineers to 102% or
@@ -1213,7 +1249,7 @@ infrastructure clients. The result is sensitive to four things:
   [No dispatcher rounds (≈60 business min less per non-urgent assignment);
    eligible medium work: infra 69 → 49 min, apps 240 → 178 min. Client and
    vendor waits unchanged, but chased.],
-  [Cost], [61.3 min per infra ticket, 175.7 min per app request],
+  [Cost], [61.3 min per infra ticket (62.8 corrected), 175.7 min per app request],
   [57.4 and 146.7 min (−8.5% and −16.5% against the corrected AS-IS), same headcount.],
   [Quality], [99.57% SLA reported, 6 of 8 late; no app SLA],
   [Verified outcomes on contract clocks; misrouting target 4.5%; 75% SLA
@@ -1229,6 +1265,11 @@ headroom: at 85% utilisation, capacity stays below demand. The extra clients
 have to come from the agents of Part 4, which start from this central scenario
 (Part 4e). The estimate should be checked against real change demand, actual
 work times, specialist capacity and peak resolution times.
+
+The central scenario removes the estimated average overload, but the October
+peak still exceeds capacity, so growth while meeting service levels is not
+established. The six-pool capacity estimate excludes unquantified product,
+production management, on-call, rollback, problem, CAB and NIS2 workloads.
 
 // =====================================================================
 // =====================================================================
@@ -1316,7 +1357,7 @@ attempt (our assumption, not a measurement).
 
 All 87 tasks of the TO-BE appear below, grouped by executor and criterion; the
 activity-level file is `part4_activity_allocation.csv` (executor, agent and autonomy per
-activity). Result: 27 scripts or integrations, 6 decision tables, 6 AI agents, 24 people
+activity). Result: 27 scripts or integrations, 6 decision tables, 6 tasks executed with AI agents, 24 people
 with agent support and 24 people alone. Criteria use the letters of (a); "L" cites the check
 of Exhibit 11.
 
@@ -1654,12 +1695,12 @@ scenarios bracket the uncertainty.
 ]
 
 *The two gains.* At 100% load the current organisation (AS-IS corrected: L2 101%, L3 93%,
-app engineers 119%) can only take 1,276 infrastructure tickets and 247 application requests.
+app engineers 121%) can only take 1,276 infrastructure tickets and 247 application requests.
 The *redesign* raises this to 1,435 and 323 (+159 and +76); the *agents* add a further 262
 and 58 in the central scenario. For the infrastructure line, therefore, the agents bring more
 capacity than the redesign; for the applications line the redesign brings more. A safe
 operation, at 85%, is what Part 3 could not reach: without agents the redesign would have
-only 1,219 infrastructure tickets and 273 application requests, below today's load of 1,291
+only 1,219 infrastructure tickets and 274 application requests, below today's load of 1,291
 and 300. With agents the central scenario has 1,442 and 323: about 10 more infrastructure
 clients and 6 more application clients (90 and 86 clients today).
 
