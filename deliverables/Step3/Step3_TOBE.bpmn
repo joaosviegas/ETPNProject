@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bioc="http://bpmn.io/schema/bpmn/biocolor/1.0" xmlns:color="http://www.omg.org/spec/BPMN/non-normative/color/1.0" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:zeebe="http://camunda.org/schema/zeebe/1.0" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_1" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Web Modeler" exporterVersion="31908a5" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.10.0">
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bioc="http://bpmn.io/schema/bpmn/biocolor/1.0" xmlns:color="http://www.omg.org/spec/BPMN/non-normative/color/1.0" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:zeebe="http://camunda.org/schema/zeebe/1.0" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_1" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.54.0" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.10.0">
   <bpmn:collaboration id="Collaboration_16tahj3">
     <bpmn:participant id="p_client" name="Client" />
     <bpmn:participant id="p_infraTobe" name="Unified Managed Services Unit" processRef="Process_mvtgqsj" />
@@ -37,8 +37,7 @@
     <bpmn:messageFlow id="Flow_Msg_Reminder" name="reminder" sourceRef="Task_SendDeadlineNotification" targetRef="p_client" />
     <bpmn:messageFlow id="Flow_Msg_VendorChase" name="vendor chase" sourceRef="Task_SendDeadlineNotification" targetRef="Participant_1ylb2ij" />
     <bpmn:messageFlow id="Flow_1fna2jv" name="change applied confirmation" sourceRef="p_client" targetRef="ica_applied" />
-    <bpmn:messageFlow id="Flow_1bc5bz7" sourceRef="esp_tpr" targetRef="p_client" />
-    <bpmn:messageFlow id="Flow_0n6hy6d" name="send report" sourceRef="esp_tpr" targetRef="p_client" />
+    <bpmn:messageFlow id="Flow_1bc5bz7" name="send report" sourceRef="esp_tpr" targetRef="p_client" />
   </bpmn:collaboration>
   <bpmn:process id="Process_mvtgqsj" name="Unified Managed Services — TO-BE Process" isExecutable="false">
     <bpmn:documentation>Unified managed-services process for infrastructure and applications using existing personnel. Preserves contractual SLA calendars, operating models, time-pool controls, authorised change approval and security obligations. Records response, advice delivery, confirmed restoration and administrative closure separately. Application SLA clocks pause during client or third-party waiting; infrastructure pauses apply only where contractually established. Supporting processes are triggered independently. Part 3 excludes AI-agent efficiency gains.</bpmn:documentation>
@@ -8420,12 +8419,8 @@ Updates the pool balance only when required and sends the corrected report.</bpm
       <bpmndi:BPMNEdge id="Flow_1bc5bz7_di" bpmnElement="Flow_1bc5bz7">
         <di:waypoint x="7115" y="2590" />
         <di:waypoint x="7115" y="120" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_0n6hy6d_di" bpmnElement="Flow_0n6hy6d">
-        <di:waypoint x="7115" y="2590" />
-        <di:waypoint x="7115" y="120" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="7082" y="2023" width="56" height="14" />
+          <dc:Bounds x="7102" y="1352" width="56" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>
@@ -8488,6 +8483,10 @@ Updates the pool balance only when required and sends the corrected report.</bpm
         <di:waypoint x="665" y="79" />
         <di:waypoint x="350" y="191" />
       </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DataOutputAssociation_1yz84j1_di" bpmnElement="DataOutputAssociation_1yz84j1">
+        <di:waypoint x="350" y="192" />
+        <di:waypoint x="665" y="79" />
+      </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="DataInputAssociation_1tc1s80_di" bpmnElement="DataInputAssociation_1tc1s80">
         <di:waypoint x="710" y="95" />
         <di:waypoint x="857" y="275" />
@@ -8495,6 +8494,10 @@ Updates the pool balance only when required and sends the corrected report.</bpm
       <bpmndi:BPMNEdge id="DataOutputAssociation_09qvb2d_di" bpmnElement="DataOutputAssociation_09qvb2d">
         <di:waypoint x="858" y="275" />
         <di:waypoint x="711" y="95" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DataInputAssociation_0fc3b0z_di" bpmnElement="DataInputAssociation_0fc3b0z">
+        <di:waypoint x="690" y="95" />
+        <di:waypoint x="690" y="275" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="DataOutputAssociation_12t6z00_di" bpmnElement="DataOutputAssociation_12t6z00">
         <di:waypoint x="690" y="275" />
@@ -8533,14 +8536,6 @@ Updates the pool balance only when required and sends the corrected report.</bpm
       <bpmndi:BPMNEdge id="Flow_0888hmj_di" bpmnElement="Flow_0888hmj">
         <di:waypoint x="300" y="435" />
         <di:waypoint x="300" y="250" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="DataOutputAssociation_1yz84j1_di" bpmnElement="DataOutputAssociation_1yz84j1">
-        <di:waypoint x="350" y="192" />
-        <di:waypoint x="665" y="79" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="DataInputAssociation_0fc3b0z_di" bpmnElement="DataInputAssociation_0fc3b0z">
-        <di:waypoint x="690" y="95" />
-        <di:waypoint x="690" y="275" />
       </bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>
