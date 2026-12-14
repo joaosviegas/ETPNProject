@@ -592,7 +592,7 @@ No vendor submission saving credited.</bpmn:documentation>
     </bpmn:intermediateThrowEvent>
     <bpmn:exclusiveGateway id="Gateway_OnCallSplit" name="Initial handling route?">
       <bpmn:documentation>Infrastructure: P4–P5 with contracted out-of-hours coverage during the applicable on-call period.
-Applications: critical outage, contracted on-call coverage and telephone activation.
+Applications: critical outage with contracted on-call coverage, any channel.
 Urgent security escalation takes precedence.</bpmn:documentation>
       <bpmn:incoming>Flow_PriorityToOnCall</bpmn:incoming>
       <bpmn:outgoing>Flow_OnCallOtherwise</bpmn:outgoing>
